@@ -36,7 +36,7 @@ const resourceTitles = Object.fromEntries((await getAllResources()).map((resourc
           </div>
           <div class="contact-submit-row">
             <div>
-              <div class="contact-dropzone" role="button" tabindex="0" aria-label="Upload brief or files" data-dropzone><Icon name="upload" /><span><strong>Upload brief or files (optional)</strong><small>Drag and drop or <b>click to browse</b></small></span></div>
+              <div class="contact-dropzone" role="button" tabindex="0" aria-label="Upload brief or files" data-dropzone><Icon name="upload" /><span><strong>Upload brief or files (optional)</strong><small>Up to 3 files · 3 MB each · 4 MB total</small></span></div>
               <input class="contact-file-input" type="file" multiple aria-label="Choose project files" data-file-input />
               <ul class="contact-file-list" aria-label="Selected files" data-file-list hidden></ul>
             </div>
@@ -59,20 +59,26 @@ const resourceTitles = Object.fromEntries((await getAllResources()).map((resourc
     const fileList = card.querySelector<HTMLUListElement>("[data-file-list]");
     const sendButton = card.querySelector<HTMLButtonElement>("[data-contact-send]");
     const formError = card.querySelector<HTMLElement>("[data-form-error]");
-    const resourceSlug = new URL(window.location.href).searchParams.get("resource");
+    const query = new URLSearchParams(window.location.search);
+    const work = query.get("work")?.trim().slice(0, 150);
+    const resourceSlug = query.get("resource");
     const resourceTitles: Record<string, string> = JSON.parse(card.dataset.resourceTitles ?? "{}");
     const resourceTitle = resourceSlug && Object.hasOwn(resourceTitles, resourceSlug) ? resourceTitles[resourceSlug] : undefined;
     const applicationId = new URL(window.location.href).searchParams.get("application");
     const applicationContexts: Record<string, { title: string; projectType: string; channel: string }> = JSON.parse(card.dataset.applicationContexts ?? "{}");
     const application = applicationId && Object.hasOwn(applicationContexts, applicationId) ? applicationContexts[applicationId] : undefined;
     const applyResourceContext = () => {
-      const title = application?.title ?? resourceTitle;
+      const title = application?.title ?? resourceTitle ?? work;
       if (!title) return;
       const context = card.querySelector<HTMLElement>("[data-resource-context]");
       const message = form?.querySelector<HTMLTextAreaElement>("[name='message']");
       if (context) { context.textContent = `Enquiring about: ${title}`; context.hidden = false; }
       if (message && !message.value) message.value = `I'd like to discuss a custom visual project related to ${title}.\n\nProject details: `;
       const projectType = form?.querySelector<HTMLSelectElement>("[name='projectType']");
+      if (work && projectType && !projectType.value) {
+        const service = query.get("service");
+        if (service && Array.from(projectType.options).some(option => option.value === service)) projectType.value = service;
+      }
       const channel = form?.querySelector<HTMLInputElement>("[name='channel']");
       if (application && projectType && !projectType.value) { if (![...projectType.options].some(option => option.value === application.projectType)) projectType.add(new Option(application.projectType, application.projectType)); projectType.value = application.projectType; }
       if (application && channel && !channel.value) channel.value = application.channel;

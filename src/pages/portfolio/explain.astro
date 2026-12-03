@@ -482,7 +482,8 @@ const jsonLd = [
             <p data-explain-category></p>
             <h2 data-explain-title></h2>
             <p data-explain-descriptor></p>
-            <small>Use the arrow keys to move through the selected work.</small>
+            <a class="figure-original" data-explain-original target="_blank" rel="noopener">Open full-size image ↗</a>
+            <p><a class="portfolio-lightbox-cta" href="/#contact" data-explain-enquire>Discuss a similar project →</a></p>
           </aside>
         </div>
         <footer>
@@ -500,6 +501,7 @@ const jsonLd = [
 </BaseLayout>
 
 <script>
+  import { workEnquiryUrl } from "@/lib/work-enquiry";
   type ExplainWork = {
     id: string;
     title: string;
@@ -520,6 +522,8 @@ const jsonLd = [
     const category = dialog.querySelector<HTMLElement>("[data-explain-category]");
     const title = dialog.querySelector<HTMLElement>("[data-explain-title]");
     const descriptor = dialog.querySelector<HTMLElement>("[data-explain-descriptor]");
+    const enquire = dialog.querySelector<HTMLAnchorElement>("[data-explain-enquire]");
+    const original = dialog.querySelector<HTMLAnchorElement>("[data-explain-original]");
     const position = dialog.querySelector<HTMLElement>("[data-explain-position]");
     let activeIndex = 0;
     let returnFocus: HTMLElement | null = null;
@@ -534,6 +538,8 @@ const jsonLd = [
       }
       if (category) category.textContent = work.category;
       if (title) title.textContent = work.title;
+      if (enquire) enquire.href = workEnquiryUrl(work.title, work.category);
+      if (original) original.href = work.src;
       if (descriptor) descriptor.textContent = work.descriptor;
       if (position) position.textContent = `${activeIndex + 1} / ${works.length}`;
     };
@@ -779,6 +785,7 @@ const jsonLd = [
     position: relative;
     display: grid;
     width: 100%;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     aspect-ratio: var(--work-ratio);
     place-items: center;
     overflow: hidden;

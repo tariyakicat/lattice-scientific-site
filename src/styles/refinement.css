@@ -40,7 +40,7 @@ section[id], article[id] { scroll-margin-top: 7rem; }
 .portfolio-featured-list article:nth-child(even) { margin-top: 0; }
 .portfolio-filter-bar { flex-wrap: wrap; overflow: visible; gap: .5rem; }
 .portfolio-filter-bar button { min-height: 2.75rem; border-radius: 4px; font-weight: 500; }
-.portfolio-card-media { border-radius: 4px; background: #fff; box-shadow: none; border: 1px solid var(--color-line); }
+.portfolio-card-media { grid-template: minmax(0, 1fr) / minmax(0, 1fr); border-radius: 4px; background: #fff; box-shadow: none; border: 1px solid var(--color-line); }
 .portfolio-card-media img { object-fit: contain; padding: 1rem; }
 .portfolio-card-caption :is(h2,h3) { font-family: var(--font-body); font-weight: 600; font-size: 1.2rem; }
 .portfolio-lightbox-copy h2 { letter-spacing: -.025em; overflow-wrap: anywhere; }
@@ -72,3 +72,7 @@ section[id], article[id] { scroll-margin-top: 7rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.figure-original { display: inline-block; margin-top: 1rem; padding-block: .4rem; color: var(--color-blue); text-underline-offset: .2em; }
+.portfolio-lightbox-thumbs[hidden] { display: none; }
+.site-footer nav { flex-wrap: wrap; }

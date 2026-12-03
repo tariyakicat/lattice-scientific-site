@@ -34,5 +34,5 @@ import UiIcon from './UiIcon.astro';
   dialog?.addEventListener('click', event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } });
   dialog?.addEventListener('close', () => { document.body.classList.remove('enquiry-open'); start?.querySelector<HTMLButtonElement>('button')?.focus(); });
   const query = new URLSearchParams(window.location.search);
-  if (query.has('resource') || query.has('application')) openEnquiry();
+  if (query.has('resource') || query.has('application') || query.get('work')?.trim()) openEnquiry();
 </script>

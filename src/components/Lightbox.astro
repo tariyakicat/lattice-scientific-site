@@ -53,6 +53,7 @@ const lightboxProjects = projects.map((project) => ({
           <h2 data-lightbox-title></h2>
           <p class="portfolio-lightbox-field" data-lightbox-field></p>
           <p class="portfolio-lightbox-summary" data-lightbox-summary></p>
+          <a class="figure-original" data-original target="_blank" rel="noopener">Open full-size image ↗</a>
           <dl>
             <div data-lightbox-tools-row><dt>Tools</dt><dd data-lightbox-tools></dd></div>
             <div data-lightbox-client-row><dt>Client</dt><dd data-lightbox-client></dd></div>
@@ -70,6 +71,7 @@ const lightboxProjects = projects.map((project) => ({
 </div>
 
 <script>
+  import { workEnquiryUrl } from "@/lib/work-enquiry";
   document.querySelectorAll<HTMLElement>("[data-portfolio-lightbox]").forEach((root) => {
     if (root.dataset.ready === "true") return;
     root.dataset.ready = "true";
@@ -93,6 +95,8 @@ const lightboxProjects = projects.map((project) => ({
     const final = dialog.querySelector<HTMLImageElement>("[data-lightbox-final]");
     const range = dialog.querySelector<HTMLInputElement>("[data-lightbox-range]");
     const thumbs = dialog.querySelector<HTMLElement>("[data-lightbox-thumbs]");
+    const enquire = dialog.querySelector<HTMLAnchorElement>(".portfolio-lightbox-cta");
+    const original = dialog.querySelector<HTMLAnchorElement>("[data-original]");
     const position = dialog.querySelector<HTMLElement>("[data-lightbox-position]");
     let activeSlug = projects[0]?.slug ?? "";
     let returnFocus: HTMLElement | null = null;
@@ -102,12 +106,14 @@ const lightboxProjects = projects.map((project) => ({
       .map((card) => card.dataset.projectSlug ?? "");
 
     const showImage = (src: string, alt: string) => {
+      if (original) original.href = src;
       if (compare) compare.hidden = true;
       if (image) { image.hidden = false; image.src = src; image.alt = alt; }
     };
 
     const showComparison = (project: LightboxProject) => {
       if (!project.draftImage || !compare || !draft || !final) return showImage(project.finalImage, project.finalAlt);
+      if (original) original.href = project.finalImage;
       if (image) image.hidden = true;
       compare.hidden = false;
       compare.style.setProperty("--compare-position", "50%");
@@ -120,6 +126,7 @@ const lightboxProjects = projects.map((project) => ({
       const project = bySlug.get(slug);
       if (!project) return;
       activeSlug = slug;
+      if (enquire) enquire.href = workEnquiryUrl(project.title, project.category);
       if (title) title.textContent = project.title;
       if (category) category.textContent = project.category;
       if (field) field.textContent = project.field;
@@ -132,6 +139,7 @@ const lightboxProjects = projects.map((project) => ({
       if (thumbs) {
         thumbs.innerHTML = "";
         const gallery = [{ src: project.finalImage, alt: project.finalAlt, comparison: Boolean(project.draftImage) }, ...project.gallery.map((src, index) => ({ src, alt: `${project.title} additional view ${index + 1}`, comparison: false }))];
+        thumbs.hidden = gallery.length < 2;
         gallery.forEach((item, index) => {
           const button = document.createElement("button");
           button.type = "button"; button.setAttribute("aria-label", index === 0 && item.comparison ? "Show Draft and Final comparison" : `Show project image ${index + 1}`);

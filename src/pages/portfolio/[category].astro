@@ -1,17 +1,15 @@
 ---
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import BeforeAfterSlider from "@/components/BeforeAfterSlider.astro";
 import PortfolioGrid from "@/components/PortfolioGrid.astro";
 import { portfolioCategories } from "@/lib/portfolio-categories";
-import { getPublicPortfolio, portfolioAlt } from "@/lib/portfolio";
+import { getPublicPortfolio } from "@/lib/portfolio";
 
 export const getStaticPaths = (async () => portfolioCategories.map((category) => ({ params: { category: category.slug }, props: { category } }))) satisfies GetStaticPaths;
 
 const { category } = Astro.props;
 const allProjects = await getPublicPortfolio();
 const projects = allProjects.filter((project) => project.data.category === category.name);
-const comparisons = projects.filter((project) => project.data.draftImage).slice(0, 3);
 const canonical = `https://sci.latticevisual.com/portfolio/${category.slug}/`;
 const title = `${category.heading} | Lattice Visual`;
 const description = `${category.intro} Explore selected ${category.name.toLowerCase()} by Lattice Visual.`;
@@ -52,20 +50,6 @@ const jsonLd = [
     <h1>{category.heading}</h1>
     <p>{category.intro}</p>
   </header>
-
-  {comparisons.length > 0 && (
-    <section class="portfolio-featured is-category" aria-labelledby="category-comparison-title">
-      <div class="portfolio-section-heading is-compact"><div><p class="section-label">Draft → Final</p><h2 id="category-comparison-title">From structure to finished visual.</h2></div></div>
-      <div class="portfolio-featured-list">
-        {comparisons.map((project) => (
-          <article>
-            <BeforeAfterSlider draftImage={project.data.draftImage!} finalImage={project.data.finalImage} draftAlt={portfolioAlt(project, "draft artwork before refinement")} finalAlt={portfolioAlt(project)} label={`Compare Draft and Final for ${project.data.title}`} />
-            <div><h3>{project.data.title}</h3><p>{project.data.field}</p></div>
-          </article>
-        ))}
-      </div>
-    </section>
-  )}
 
   <section class="portfolio-category-body">
     {projects.length ? <PortfolioGrid projects={projects} lightboxId={`portfolio-${category.slug}`} /> : (

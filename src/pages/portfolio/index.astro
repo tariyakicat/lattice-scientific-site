@@ -1,11 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import BeforeAfterSlider from "@/components/BeforeAfterSlider.astro";
 import PortfolioGrid from "@/components/PortfolioGrid.astro";
-import { getPublicPortfolio, portfolioAlt } from "@/lib/portfolio";
+import { getPublicPortfolio } from "@/lib/portfolio";
 
 const projects = await getPublicPortfolio();
-const comparisons = projects.filter((project) => project.data.draftImage).slice(0, 2);
 const canonical = "https://sci.latticevisual.com/portfolio/";
 const itemList = projects.map((project, index) => ({
   "@type": "ListItem",
@@ -43,43 +41,15 @@ const jsonLd = [
 >
   <header class="portfolio-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Portfolio</span></nav>
-    <p class="section-label">Portfolio</p>
     <h1>Selected work</h1>
     <p>Scientific illustration, visual explanations and research stories. Explore the collection by format, or open a project for a closer look.</p>
     <p><a class="communication-case-link" href="/portfolio/explain/">Explore the full visual explanation collection →</a></p>
-    <div class="portfolio-hero-proof"><strong>{projects.length}</strong><span>selected projects</span></div>
   </header>
 
   <section id="collection" class="portfolio-index" aria-labelledby="portfolio-grid-title">
-    <div class="portfolio-section-heading is-compact">
-      <div><p class="section-label">Browse by type</p><h2 id="portfolio-grid-title">Find your visual direction.</h2></div>
-      <p>Filter the collection by deliverable. Every image opens into a focused project viewer.</p>
-    </div>
+    <h2 id="portfolio-grid-title" class="sr-only">Browse projects by type</h2>
     <PortfolioGrid projects={projects} filters />
   </section>
-
-  {comparisons.length > 0 && (
-    <section class="portfolio-featured" aria-labelledby="portfolio-featured-title">
-      <div class="portfolio-section-heading">
-        <div><p class="section-label">Draft → Final</p><h2 id="portfolio-featured-title">See the thinking become visible.</h2></div>
-        <p>Move each divider to compare the working draft with the refined visual.</p>
-      </div>
-      <div class="portfolio-featured-list">
-        {comparisons.map((project) => (
-          <article>
-            <BeforeAfterSlider
-              draftImage={project.data.draftImage!}
-              finalImage={project.data.finalImage}
-              draftAlt={portfolioAlt(project, "draft artwork before refinement")}
-              finalAlt={portfolioAlt(project)}
-              label={`Compare Draft and Final for ${project.data.title}`}
-            />
-            <div><h3>{project.data.title}</h3><p>{project.data.category} · {project.data.field}</p></div>
-          </article>
-        ))}
-      </div>
-    </section>
-  )}
 
   <section class="portfolio-bottom-cta">
     <p class="section-label">Have a project in mind?</p>
