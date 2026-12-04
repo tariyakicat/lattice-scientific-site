@@ -33,8 +33,6 @@ type Work = {
   descriptor: string;
   alt: string;
   image: ImageMetadata;
-  layout: "feature" | "wide" | "portrait" | "standard";
-  ratio: string;
 };
 
 type WorkSection = {
@@ -57,73 +55,57 @@ const sections: WorkSection[] = [
         id: "nanovaccine-delivery",
         title: "Nanovaccine delivery and immune activation",
         descriptor: "Nanomedicine · cancer immunotherapy",
-        alt: "Graphical abstract showing nanovaccine delivery, lymph-node targeting and tumour immune activation",
+        alt: "The figure follows the nanovaccine from injection to the lymph node, where antigen presentation activates T cells. A separate panel shows the tumour site.",
         image: graphicalNanovaccine,
-        layout: "feature",
-        ratio: "2.12 / 1",
       },
       {
         id: "residual-cancer",
-        title: "Post-surgical residual cancer therapy",
-        descriptor: "Oncology · immune response",
-        alt: "Graphical abstract illustrating treatment of residual tumour cells after surgery and subsequent immune response",
+        title: "Immune responses in residual liver tumours",
+        descriptor: "Oncology · postoperative immune response",
+        alt: "The left panel follows neutrophils in residual tumour tissue after surgery. The right panel illustrates the immune response to a lipid-particle intervention.",
         image: graphicalResidualCancer,
-        layout: "wide",
-        ratio: "1.96 / 1",
       },
       {
         id: "peptide-therapy",
-        title: "Targeted peptide therapy",
-        descriptor: "Drug delivery · tumour microenvironment",
-        alt: "Graphical abstract showing targeted peptide delivery and cellular response in a tumour microenvironment",
+        title: "Macrophage-based targeted drug delivery",
+        descriptor: "Oncology · targeted delivery",
+        alt: "The diagram follows peptide-decorated macrophage carriers to a tumour and shows the immune cells and tumour cells at the target site.",
         image: graphicalPeptideTherapy,
-        layout: "standard",
-        ratio: "1 / 1",
       },
       {
         id: "microalgae-treatment",
-        title: "Microalgae photocatalytic water treatment",
+        title: "Microalgae and photocatalysts for wastewater treatment",
         descriptor: "Environmental biotechnology",
-        alt: "Graphical abstract showing microalgae preparation, photocatalytic treatment and wastewater response",
+        alt: "The upper panels show two bead formulations. The lower panels connect antibiotic oxidation under visible light with the response of the microalgae.",
         image: graphicalMicroalgae,
-        layout: "portrait",
-        ratio: "0.8 / 1",
       },
       {
         id: "nanobubble-delivery",
-        title: "Nanobubble-assisted cellular delivery",
-        descriptor: "Nanomedicine · cellular therapy",
-        alt: "Graphical abstract showing nanobubble preparation and a cellular therapeutic pathway",
+        title: "ER-targeted photodynamic therapy",
+        descriptor: "Nanomedicine · photodynamic therapy",
+        alt: "The panels connect a photosensitiser targeting the endoplasmic reticulum with oxidative stress, mitochondrial dysfunction and cell death.",
         image: graphicalNanobubble,
-        layout: "portrait",
-        ratio: "0.92 / 1",
       },
       {
         id: "pregnancy-coagulation",
         title: "Coagulation profiles across pregnancy",
         descriptor: "Clinical research · pregnancy",
-        alt: "Graphical abstract summarising the study design and changing coagulation profiles across pregnancy",
+        alt: "The study compares coagulation markers in pregnant and non-pregnant groups and tracks their variation by gestational stage, parity and blood type.",
         image: dataPregnancyCoagulation,
-        layout: "wide",
-        ratio: "1.43 / 1",
       },
       {
         id: "vitamin-k-map",
-        title: "Vitamin K functional evidence map",
-        descriptor: "Biochemistry · functional diversity",
-        alt: "Graphical abstract summarising the biological functions and molecular relationships of vitamin K",
+        title: "The vitamin K family",
+        descriptor: "Biochemistry · biosynthesis and applications",
+        alt: "Three linked circles map the physiological roles of vitamin K, its biosynthesis and proposed applications of artificial intelligence.",
         image: dataVitaminKMap,
-        layout: "feature",
-        ratio: "1.92 / 1",
       },
       {
         id: "bone-regeneration",
-        title: "Controlled delivery for bone regeneration",
+        title: "A composite scaffold for bone regeneration",
         descriptor: "Regenerative medicine",
-        alt: "Graphical abstract showing a controlled drug-delivery platform, inflammatory response and bone regeneration",
+        alt: "The scaffold is shown alongside three responses at the bone defect site: inflammation, blood vessel growth and new bone formation.",
         image: graphicalBoneRegeneration,
-        layout: "portrait",
-        ratio: "0.72 / 1",
       },
     ],
   },
@@ -136,102 +118,80 @@ const sections: WorkSection[] = [
     works: [
       {
         id: "vascular-healing",
-        title: "Vascular injury and healing pathway",
-        descriptor: "Vascular biology",
-        alt: "Mechanism diagram comparing vascular injury and healing responses under different interventions",
+        title: "Endothelial glycocalyx injury",
+        descriptor: "Vascular biology · endothelial barrier",
+        alt: "Before-and-after views show the loss of the glycocalyx lining the vessel wall. The lower panel follows changes in the endothelium and blood flow.",
         image: mechanismVascularHealing,
-        layout: "wide",
-        ratio: "1.26 / 1",
       },
       {
         id: "ecmo-hydrogel",
-        title: "ECMO-assisted hydrogel wound treatment",
-        descriptor: "Biomedical engineering · wound repair",
-        alt: "Mechanism diagram showing an ECMO-assisted hydrogel system and stages of tissue repair",
+        title: "Hydrogels for liver cell differentiation",
+        descriptor: "Tissue engineering · liver regeneration",
+        alt: "Stem cells are shown in a liver-derived matrix hydrogel. The lower panels follow their differentiation into hepatocyte-like cells and transplantation in a mouse model of acute liver failure.",
         image: graphicalEcmOHydrogel,
-        layout: "portrait",
-        ratio: "0.87 / 1",
       },
       {
         id: "photothermal-bacteria",
-        title: "Photothermal bacterial treatment",
-        descriptor: "Antimicrobial therapy · biofilm",
-        alt: "Mechanism diagram showing photothermal bacterial treatment and downstream biological responses",
+        title: "Light-responsive bacteria in tumour immunotherapy",
+        descriptor: "Oncology · tumour microenvironment",
+        alt: "The illustration links a light-responsive bacterial system with changes in the tumour matrix, macrophages, dendritic cells and T cells.",
         image: graphicalPhotothermalBacteria,
-        layout: "portrait",
-        ratio: "0.91 / 1",
       },
       {
         id: "ecmo-monitoring",
-        title: "ECMO monitoring and thrombogenesis",
-        descriptor: "Biomedical sensing · thrombogenesis",
-        alt: "Mechanism diagram combining an ECMO monitoring system with the process of thrombogenesis",
+        title: "Monitoring clot formation in ECMO",
+        descriptor: "Biomedical sensing · terahertz monitoring",
+        alt: "The upper panels place a terahertz sensor in the extracorporeal blood circuit. Below, a sequence of clot formation sits between two approaches to monitoring.",
         image: dataEcmoMonitoring,
-        layout: "standard",
-        ratio: "1.35 / 1",
       },
       {
         id: "osteoarthritis",
-        title: "Osteoarthritis progression and intervention",
+        title: "Cell signalling in osteoarthritis",
         descriptor: "Musculoskeletal biology",
-        alt: "Mechanism diagram showing osteoarthritis progression, joint tissues and cellular intervention pathways",
+        alt: "The knee and synovial tissue panels map interactions between macrophages and fibroblasts, including SPP1 signalling, senescence and apoptosis.",
         image: mechanismOsteoarthritis,
-        layout: "feature",
-        ratio: "1.43 / 1",
       },
       {
         id: "neurovascular-unit",
-        title: "Neurovascular unit and barrier function",
+        title: "The neurovascular unit and blood–brain barrier",
         descriptor: "Neuroscience",
-        alt: "Scientific mechanism diagram showing neural cells, blood vessels and barrier junctions",
+        alt: "The image moves from the neurovascular unit to endothelial cells and astrocyte endfeet, then enlarges the tight and adherens junctions.",
         image: mechanismNeurovascularUnit,
-        layout: "feature",
-        ratio: "2.5 / 1",
       },
       {
         id: "eps-antibacterial",
         title: "EPS composite antibacterial mechanism",
         descriptor: "Biomaterials · microbiology",
-        alt: "Mechanism diagram showing an EPS-based composite and its effects on bacterial membranes and electron transport",
+        alt: "A bacterial cross-section and three detail panels show how the composite affects the cell membrane, intracellular components and electron transport.",
         image: mechanismEpsAntibacterial,
-        layout: "wide",
-        ratio: "1.46 / 1",
       },
       {
         id: "lmp-response",
-        title: "LMP synthesis and intracellular response",
-        descriptor: "Molecular therapeutics",
-        alt: "Mechanism diagram showing LMP synthesis, cellular uptake and intracellular therapeutic responses",
+        title: "Lysosomal membrane permeabilisation",
+        descriptor: "Nanomedicine · intracellular signalling",
+        alt: "Three panels connect nanoparticle formulation with lysosomal membrane permeabilisation and downstream cell responses, including ferroptosis.",
         image: mechanismLmpResponse,
-        layout: "portrait",
-        ratio: "0.8 / 1",
       },
       {
         id: "composite-repair",
-        title: "Ocular drug-retention mechanism",
+        title: "Ocular drug retention with a viscoelastic gel",
         descriptor: "Ophthalmic delivery · biomaterials",
-        alt: "Mechanism diagram comparing conventional ocular medicines with a gel-based drug-retention system",
+        alt: "Gel structure and recovery under shear appear on the left. On the right, an eye model compares conventional medicines with a viscoelastic formulation.",
         image: mechanismCompositeRepair,
-        layout: "feature",
-        ratio: "2.6 / 1",
       },
       {
         id: "urological-procedure",
-        title: "Anatomy and procedural pathway",
-        descriptor: "Clinical illustration",
-        alt: "Four-part clinical illustration showing anatomy and stages in a urological procedure",
+        title: "Male urethral anatomy and repair",
+        descriptor: "Urology · procedural illustration",
+        alt: "Four sagittal views locate the affected urethral segment in the male pelvis and illustrate the repair site.",
         image: mechanismUrologicalProcedure,
-        layout: "standard",
-        ratio: "1 / 1",
       },
       {
         id: "plant-lineage",
-        title: "Plant cell-lineage hierarchy",
+        title: "Development of plant secretory structures",
         descriptor: "Plant biology",
-        alt: "Scientific mechanism diagram organising plant cell origins and developmental relationships",
+        alt: "A branching diagram traces the cell origins of glandular trichomes, secretory cavities, pigment glands, resin ducts and laticifers.",
         image: mechanismPlantLineage,
-        layout: "wide",
-        ratio: "1.7 / 1",
       },
     ],
   },
@@ -246,46 +206,36 @@ const sections: WorkSection[] = [
         id: "syngenome-landscape",
         title: "Protein sequence and function landscape",
         descriptor: "Genomics · multi-panel evidence",
-        alt: "Multi-panel genomic data visualization comparing generated and reference protein sequences, functional families and structures",
+        alt: "A circular plot, protein-family comparisons and structural examples compare generated protein sequences with reference sequences.",
         image: dataSynGenome,
-        layout: "feature",
-        ratio: "1.15 / 1",
       },
       {
         id: "lung-gut-study",
-        title: "Lung-gut experimental evidence",
+        title: "Lung and colon responses to particulate exposure",
         descriptor: "Histology · injury scoring · study design",
-        alt: "Multi-panel lung and gut study figure combining experimental design, tissue histology and quantitative injury scores",
+        alt: "A mouse study compares filtered air with fine particulate exposure. Paired lung and colon sections sit alongside injury scores and tissue staining.",
         image: dataLungGutHistology,
-        layout: "portrait",
-        ratio: "0.9 / 1",
       },
       {
         id: "metabolomics-comparison",
         title: "Metabolomics group comparison",
         descriptor: "Score plots · VIP ranking · pathway enrichment",
-        alt: "Metabolomics data visualization with group-separation plots, ranked VIP scores and enrichment bar charts",
+        alt: "Two rows compare group separation, rank individual metabolites by VIP score and show enriched pathways.",
         image: dataMetabolomicsComparison,
-        layout: "wide",
-        ratio: "1.38 / 1",
       },
       {
         id: "metabolite-network-flow",
         title: "Metabolite networks and pathway flow",
         descriptor: "Networks · circular correlation · Sankey",
-        alt: "Scientific data visualization combining a metabolite tree, association network, circular correlation diagram and Sankey flow plot",
+        alt: "Four panels link a metabolite map, an association network, a circular correlation plot and a flow diagram of tissue and pathway relationships.",
         image: dataMetaboliteNetwork,
-        layout: "standard",
-        ratio: "1.1 / 1",
       },
       {
         id: "microbiome-correlation-atlas",
         title: "Microbiome-metabolite correlation atlas",
         descriptor: "Bubble matrices · correlation networks",
-        alt: "Multi-panel microbiome and metabolite correlation atlas using diverging bubble matrices and network diagrams",
+        alt: "Two bubble matrices compare bacterial genera and metabolites. The lower panels link metabolite patterns with inflammatory markers in the lung and gut.",
         image: dataCorrelationAtlas,
-        layout: "portrait",
-        ratio: "0.84 / 1",
       },
     ],
   },
@@ -388,11 +338,7 @@ const jsonLd = [
 
           <div class={`explain-gallery is-${section.id}`}>
             {section.works.map((work) => (
-              <figure
-                id={work.id}
-                class:list={["explain-work", `is-${work.layout}`]}
-                style={`--work-ratio: ${work.ratio}`}
-              >
+              <figure id={work.id} class="explain-work">
                 <button
                   type="button"
                   class="explain-work-open"
@@ -412,13 +358,12 @@ const jsonLd = [
                       }
                       loading="lazy"
                     />
+                  </span>
+                  <span class="explain-caption">
+                    <span><strong>{work.title}</strong><small>{work.descriptor}</small></span>
                     <span class="explain-expand" aria-hidden="true">↗</span>
                   </span>
                 </button>
-                <figcaption>
-                  <strong>{work.title}</strong>
-                  <span>{work.descriptor}</span>
-                </figcaption>
               </figure>
             ))}
           </div>
@@ -461,7 +406,6 @@ const jsonLd = [
         works.map((work) => ({
           id: work.id,
           title: work.title,
-          descriptor: work.descriptor,
           category: work.category,
           alt: work.alt,
           src: work.image.src,
@@ -501,11 +445,11 @@ const jsonLd = [
 </BaseLayout>
 
 <script>
+  import { setViewerImage } from "@/lib/viewer-image";
   import { workEnquiryUrl } from "@/lib/work-enquiry";
   type ExplainWork = {
     id: string;
     title: string;
-    descriptor: string;
     category: string;
     alt: string;
     src: string;
@@ -532,15 +476,13 @@ const jsonLd = [
       activeIndex = (index + works.length) % works.length;
       const work = works[activeIndex];
       if (!work) return;
-      if (image) {
-        image.src = work.src;
-        image.alt = work.alt;
-      }
+      dialog.querySelector(".explain-lightbox-layout")?.scrollTo(0, 0);
+      if (image) setViewerImage(image, work.src, work.alt);
       if (category) category.textContent = work.category;
       if (title) title.textContent = work.title;
       if (enquire) enquire.href = workEnquiryUrl(work.title, work.category);
       if (original) original.href = work.src;
-      if (descriptor) descriptor.textContent = work.descriptor;
+      if (descriptor) descriptor.textContent = work.alt;
       if (position) position.textContent = `${activeIndex + 1} / ${works.length}`;
     };
 
@@ -735,29 +677,6 @@ const jsonLd = [
     columns: 1;
   }
 
-  .explain-gallery.is-data-visualization .explain-work-media {
-    display: block;
-    aspect-ratio: auto;
-  }
-
-  .explain-gallery.is-data-visualization .explain-work-media :global(picture) {
-    display: block;
-    width: 100%;
-  }
-
-  .explain-gallery.is-data-visualization .explain-work-media :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .explain-gallery.is-data-visualization
-    .explain-work-open:hover
-    .explain-work-media
-    :global(img) {
-    transform: none;
-  }
-
   .explain-work {
     display: inline-block;
     width: 100%;
@@ -783,11 +702,8 @@ const jsonLd = [
 
   .explain-work-media {
     position: relative;
-    display: grid;
+    display: block;
     width: 100%;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-    aspect-ratio: var(--work-ratio);
-    place-items: center;
     overflow: hidden;
     border: 1px solid rgba(147, 166, 184, 0.28);
     border-radius: 0.5rem;
@@ -797,15 +713,14 @@ const jsonLd = [
   }
 
   .explain-work-media :global(picture) {
-    display: contents;
+    display: block;
   }
 
   .explain-work-media :global(img) {
     width: 100%;
-    height: 100%;
+    display: block;
+    height: auto;
     object-fit: contain;
-    object-position: center;
-    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .explain-work-open:hover .explain-work-media {
@@ -813,44 +728,16 @@ const jsonLd = [
     box-shadow: 0 28px 70px rgba(50, 76, 99, 0.14);
   }
 
-  .explain-work-open:hover .explain-work-media :global(img) {
-    transform: scale(1.015);
-  }
-
-  .explain-expand {
-    position: absolute;
-    right: 0.8rem;
-    bottom: 0.8rem;
-    display: grid;
-    width: 2.25rem;
-    height: 2.25rem;
-    place-items: center;
-    border: 1px solid rgba(224, 229, 236, 0.9);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.92);
-    color: var(--color-ink);
-    font-size: 0.9rem;
-    box-shadow: 0 8px 22px rgba(26, 36, 51, 0.1);
-    opacity: 0;
-    transform: translateY(0.35rem);
-    transition: opacity 180ms ease, transform 180ms ease;
-  }
-
-  .explain-work-open:hover .explain-expand,
-  .explain-work-open:focus-visible .explain-expand {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .explain-work figcaption {
+  .explain-caption {
     display: flex;
     align-items: start;
     justify-content: space-between;
-    gap: 1.5rem;
-    padding-top: 0.9rem;
+    gap: 1rem;
+    padding-top: .85rem;
   }
 
-  .explain-work figcaption strong {
+  .explain-caption strong {
+    display: block;
     color: var(--color-ink);
     font-family: var(--font-display);
     font-size: clamp(1.05rem, 1.7vw, 1.35rem);
@@ -858,13 +745,18 @@ const jsonLd = [
     line-height: 1.25;
   }
 
-  .explain-work figcaption span {
-    flex: 0 0 auto;
-    max-width: 12rem;
-    color: #7a8794;
-    font-size: 0.7rem;
+  .explain-caption small {
+    display: block;
+    margin-top: .3rem;
+    color: var(--color-muted);
+    font-size: .78rem;
     line-height: 1.45;
-    text-align: right;
+  }
+
+  .explain-expand {
+    flex: none;
+    color: var(--color-blue);
+    font-size: 1.15rem;
   }
 
   .explain-next {
@@ -1195,22 +1087,6 @@ const jsonLd = [
       columns: 1;
     }
 
-    .explain-work figcaption {
-      display: block;
-    }
-
-    .explain-work figcaption span {
-      display: block;
-      margin-top: 0.4rem;
-      max-width: none;
-      text-align: left;
-    }
-
-    .explain-expand {
-      opacity: 1;
-      transform: none;
-    }
-
     .explain-next nav {
       grid-template-columns: 1fr;
       margin-top: 2.5rem;
@@ -1226,26 +1102,40 @@ const jsonLd = [
       display: none;
     }
 
+    .explain-lightbox-shell {
+      height: 100dvh;
+      min-height: 0;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+
     .explain-lightbox-layout {
-      width: min(calc(100% - 1.5rem), 1500px);
-      gap: 1.5rem;
-      padding-block: 1rem 2rem;
+      display: block;
+      overflow-y: auto;
+      width: 100%;
+      padding: 1rem .75rem 2rem;
     }
 
     .explain-lightbox-stage {
-      height: min(52vh, 30rem);
-      min-height: 16rem;
+      display: block;
+      height: auto;
+      min-height: 0;
     }
 
+    .explain-lightbox-stage img {
+      display: block;
+      height: auto;
+      max-height: 58svh;
+    }
+
+    .explain-lightbox aside { margin-top: 1.25rem; }
+
     .explain-lightbox aside h2 {
-      font-size: 2rem;
+      font-size: clamp(1.65rem, 7.6vw, 2rem);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .explain-work-media,
-    .explain-work-media :global(img),
-    .explain-expand {
+    .explain-work-media {
       transition: none;
     }
   }

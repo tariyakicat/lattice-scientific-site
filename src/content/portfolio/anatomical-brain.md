@@ -5,7 +5,7 @@ field: Neuroscience
 finalImage: ../../assets/portfolio/poster-collection/anatomical-brain.webp
 draftImage: null
 gallery: []
-summary: "An anatomical cutaway of the brain, using shape, texture and colour to distinguish its internal regions."
+summary: "A lateral view shows the cerebral hemisphere, cerebellum and brainstem, with a pathway highlighted in yellow."
 tools: []
 featured: false
 date: 2026-11-05
@@ -13,4 +13,4 @@ displayPermission: true
 client: null
 ---
 
-An anatomical cutaway of the brain, using shape, texture and colour to distinguish its internal regions.
+A lateral view shows the cerebral hemisphere, cerebellum and brainstem, with a pathway highlighted in yellow.

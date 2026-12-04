@@ -1592,7 +1592,6 @@ img {
   box-shadow: 0 24px 48px rgba(50, 92, 132, 0.13);
 }
 
-.portfolio-card-open:hover .portfolio-card-media > img { transform: scale(1.025); }
 
 .portfolio-compare-badge {
   position: absolute;
@@ -1607,45 +1606,6 @@ img {
   font-size: 0.65rem;
   font-weight: 800;
   backdrop-filter: blur(8px);
-}
-
-.portfolio-card-overlay {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 3;
-  display: grid;
-  min-height: 48%;
-  align-content: end;
-  background: linear-gradient(180deg, transparent, rgba(18, 34, 49, 0.82));
-  padding: 2.75rem 1rem 1rem;
-  color: white;
-  opacity: 0;
-  transform: translateY(0.6rem);
-  transition: opacity 240ms ease, transform 240ms ease;
-}
-
-.portfolio-card-overlay > span {
-  font-size: 0.65rem;
-  font-weight: 750;
-  text-transform: uppercase;
-}
-
-.portfolio-card-overlay strong {
-  margin-top: 0.25rem;
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-}
-
-.portfolio-card-overlay em {
-  margin-top: 0.55rem;
-  font-size: 0.72rem;
-  font-style: normal;
-}
-
-.portfolio-card-open:hover .portfolio-card-overlay,
-.portfolio-card-open:focus-visible .portfolio-card-overlay {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .portfolio-card-caption {
@@ -1827,6 +1787,7 @@ html.has-dialog { overflow: hidden; }
 .portfolio-lightbox-field { color: var(--color-muted); font-size: 0.8rem; }
 .portfolio-lightbox-summary { margin-top: 1.5rem; color: var(--color-muted); line-height: 1.75; }
 .portfolio-lightbox-copy dl { display: grid; gap: 0; margin: 2rem 0; border-top: 1px solid var(--color-line); }
+.portfolio-lightbox-copy dl:not(:has(div:not([hidden]))) { display: none; }
 .portfolio-lightbox-copy dl div { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; border-bottom: 1px solid var(--color-line); padding: 0.75rem 0; }
 .portfolio-lightbox-copy dt { color: #7b8795; font-size: 0.72rem; }
 .portfolio-lightbox-copy dd { margin: 0; font-size: 0.78rem; font-weight: 650; }
@@ -1933,14 +1894,19 @@ html.has-dialog { overflow: hidden; }
   .portfolio-featured-list p { margin-top: 0.25rem; text-align: left; }
   .portfolio-index { padding: 4rem 0 6rem; }
   .portfolio-grid { grid-template-columns: 1fr; gap: 1.75rem; }
-  .portfolio-card-overlay { display: none; }
+  .portfolio-card-media { display: block; aspect-ratio: auto; }
+  .portfolio-card-media > img { display: block; height: auto; padding: 0; }
   .portfolio-lightbox-brand span { display: none; }
-  .portfolio-lightbox-layout { width: min(calc(100% - 1.5rem), 92rem); }
-  .portfolio-lightbox-stage,
-  .portfolio-lightbox-image,
+  .portfolio-lightbox-shell { height: 100dvh; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .portfolio-lightbox-layout { display: block; overflow-y: auto; width: 100%; padding: 1rem .75rem 1.5rem; }
+  .portfolio-lightbox-stage { display: block; height: auto; }
+  .portfolio-lightbox-image { display: block; height: auto; max-height: 58svh; }
   .portfolio-lightbox-compare { height: min(46vh, 26rem); }
+  .portfolio-lightbox-copy { margin-top: 1.25rem; }
+  .portfolio-lightbox-summary { margin-top: .75rem; }
+  .portfolio-lightbox-copy .figure-original { display: block; width: fit-content; margin-bottom: .6rem; }
   .portfolio-lightbox-copy h2 { font-size: clamp(1.9rem, 10vw, 2.7rem); }
-  .portfolio-lightbox-nav { position: sticky; bottom: 0; background: rgba(255,255,255,.94); }
+  .portfolio-lightbox-nav { background: white; }
   .portfolio-category-hero .breadcrumbs { margin-bottom: 2.5rem; }
   .portfolio-bottom-cta { min-height: 25rem; }
 }

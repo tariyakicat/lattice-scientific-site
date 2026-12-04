@@ -1,11 +1,11 @@
 ---
-title: "Mitochondrial Response"
+title: "Mitochondrial cutaway"
 category: Figures
 field: Cell biology
 finalImage: ../../assets/portfolio/poster-collection/mitochondrial-response.webp
 draftImage: null
 gallery: []
-summary: "A cutaway illustration showing mitochondrial membranes and internal structures with an incoming light beam."
+summary: "A beam of light falls on a sectioned mitochondrion, revealing the folded inner membrane and matrix."
 tools: []
 featured: false
 date: 2026-11-05
@@ -13,4 +13,4 @@ displayPermission: true
 client: null
 ---
 
-A cutaway illustration showing mitochondrial membranes and internal structures with an incoming light beam.
+A beam of light falls on a sectioned mitochondrion, revealing the folded inner membrane and matrix.

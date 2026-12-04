@@ -25,11 +25,6 @@ const categorySlug = categorySlugForProject(project);
         loading="lazy"
       />
       {project.data.draftImage && <span class="portfolio-compare-badge">Draft / Final</span>}
-      <span class="portfolio-card-overlay" aria-hidden="true">
-        <span>{project.data.category}</span>
-        <strong>{project.data.title}</strong>
-        <em>View project <span>↗</span></em>
-      </span>
     </span>
     <span class="portfolio-card-caption">
       <span><Heading>{project.data.title}</Heading><small>{project.data.field}</small></span>

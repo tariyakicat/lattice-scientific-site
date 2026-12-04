@@ -71,6 +71,7 @@ const lightboxProjects = projects.map((project) => ({
 </div>
 
 <script>
+  import { setViewerImage } from "@/lib/viewer-image";
   import { workEnquiryUrl } from "@/lib/work-enquiry";
   document.querySelectorAll<HTMLElement>("[data-portfolio-lightbox]").forEach((root) => {
     if (root.dataset.ready === "true") return;
@@ -108,7 +109,7 @@ const lightboxProjects = projects.map((project) => ({
     const showImage = (src: string, alt: string) => {
       if (original) original.href = src;
       if (compare) compare.hidden = true;
-      if (image) { image.hidden = false; image.src = src; image.alt = alt; }
+      if (image) { image.hidden = false; setViewerImage(image, src, alt); }
     };
 
     const showComparison = (project: LightboxProject) => {
@@ -118,14 +119,15 @@ const lightboxProjects = projects.map((project) => ({
       compare.hidden = false;
       compare.style.setProperty("--compare-position", "50%");
       if (range) range.value = "50";
-      draft.src = project.draftImage; draft.alt = project.draftAlt;
-      final.src = project.finalImage; final.alt = project.finalAlt;
+      setViewerImage(draft, project.draftImage, project.draftAlt);
+      setViewerImage(final, project.finalImage, project.finalAlt);
     };
 
     const render = (slug: string) => {
       const project = bySlug.get(slug);
       if (!project) return;
       activeSlug = slug;
+      dialog.querySelector(".portfolio-lightbox-layout")?.scrollTo(0, 0);
       if (enquire) enquire.href = workEnquiryUrl(project.title, project.category);
       if (title) title.textContent = project.title;
       if (category) category.textContent = project.category;
