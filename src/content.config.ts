@@ -105,6 +105,7 @@ const portfolio = defineCollection({
       featured: z.boolean().default(false),
       date: z.coerce.date(),
       displayPermission: z.boolean().default(true),
+      displayOrder: z.number().int().positive().optional(),
       client: z.string().nullable().default(null),
     }),
 });

@@ -8,7 +8,11 @@ export function portfolioSlug(project: PortfolioEntry) {
 }
 
 export function sortPortfolio(projects: PortfolioEntry[]) {
-  return [...projects].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return [...projects].sort((a, b) => {
+    const first = a.data.displayOrder ?? Number.MAX_SAFE_INTEGER;
+    const second = b.data.displayOrder ?? Number.MAX_SAFE_INTEGER;
+    return first - second || b.data.date.getTime() - a.data.date.getTime();
+  });
 }
 
 export async function getPublicPortfolio() {

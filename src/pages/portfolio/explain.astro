@@ -330,6 +330,9 @@ const jsonLd = [
             <div>
               <h2 id={`${section.id}-title`}>{section.title}</h2>
               <p>{section.summary}</p>
+              {section.id === "data-visualization" && (
+                <a class="communication-case-link" href="/portfolio/multi-panel-figures/">Browse multi-panel research figures →</a>
+              )}
             </div>
             {sectionIndex === 0 && (
               <span>Open any image to inspect the full composition.</span>

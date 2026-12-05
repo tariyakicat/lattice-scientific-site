@@ -76,3 +76,17 @@ section[id], article[id] { scroll-margin-top: 7rem; }
 .figure-original { display: inline-block; margin-top: 1rem; padding-block: .4rem; color: var(--color-blue); text-underline-offset: .2em; }
 .portfolio-lightbox-thumbs[hidden] { display: none; }
 .site-footer nav { flex-wrap: wrap; }
+
+.portfolio-collection-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1.5rem;
+  margin-top: 1rem;
+}
+@media (min-width: 768px) {
+  .portfolio-panels .portfolio-grid { display: block; columns: 2; column-gap: clamp(1.5rem, 3vw, 3rem); }
+  .portfolio-panels .portfolio-card { display: inline-block; width: 100%; margin-bottom: 2.5rem; break-inside: avoid; }
+  .portfolio-panels .portfolio-card-media { display: block; aspect-ratio: auto; }
+  .portfolio-panels .portfolio-card-media img { display: block; height: auto; padding: 0; }
+}

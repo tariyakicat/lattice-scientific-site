@@ -7,17 +7,18 @@ import PortfolioFilters from "@/components/PortfolioFilters.astro";
 interface Props {
   projects: PortfolioEntry[];
   filters?: boolean;
+  imageSizes?: string;
   lightboxId?: string;
 }
 
-const { projects, filters = false, lightboxId = "portfolio-lightbox" } = Astro.props;
+const { projects, imageSizes, filters = false, lightboxId = "portfolio-lightbox" } = Astro.props;
 ---
 
 <section class="portfolio-gallery" data-portfolio-hub={filters ? "true" : undefined}>
   {filters && <PortfolioFilters {projects} />}
   <div class="portfolio-results-line" aria-live="polite"><strong data-portfolio-count>{projects.length}</strong> selected projects</div>
   <div class="portfolio-grid">
-    {projects.map((project) => <PortfolioCard {project} />)}
+    {projects.map((project) => <PortfolioCard {project} sizes={imageSizes} />)}
   </div>
   <div class="portfolio-empty" data-portfolio-empty hidden>
     <h2>No projects in this category yet.</h2>

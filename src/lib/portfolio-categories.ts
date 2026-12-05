@@ -1,4 +1,5 @@
 export const portfolioCategoryNames = [
+  "Multi-panel figures",
   "Graphical Abstracts",
   "Journal Covers",
   "Figures",
@@ -11,6 +12,12 @@ export const portfolioCategoryNames = [
 export type PortfolioCategoryName = (typeof portfolioCategoryNames)[number];
 
 export const portfolioCategories = [
+  {
+    slug: "multi-panel-figures",
+    name: "Multi-panel figures",
+    heading: "Multi-panel research figures",
+    intro: "Explore complete research figures, from microscopy and materials testing to community profiles and environmental data. Open a figure to read its labels at full size.",
+  },
   {
     slug: "graphical-abstracts",
     name: "Graphical Abstracts",

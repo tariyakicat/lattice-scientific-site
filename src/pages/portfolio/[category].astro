@@ -27,7 +27,7 @@ const jsonLd = [
         position: index + 1,
         name: project.data.title,
         image: new URL(project.data.finalImage.src, Astro.site).href,
-        url: canonical,
+        url: new URL(`?project=${project.id}`, canonical).href,
       })),
     },
   },
@@ -51,8 +51,12 @@ const jsonLd = [
     <p>{category.intro}</p>
   </header>
 
-  <section class="portfolio-category-body">
-    {projects.length ? <PortfolioGrid projects={projects} lightboxId={`portfolio-${category.slug}`} /> : (
+  <section class:list={["portfolio-category-body", { "portfolio-panels": category.slug === "multi-panel-figures" }]}>
+    {projects.length ? <PortfolioGrid
+      {projects}
+      lightboxId={`portfolio-${category.slug}`}
+      imageSizes={category.slug === "multi-panel-figures" ? "(max-width: 767px) 100vw, (max-width: 1440px) 48vw, 660px" : undefined}
+    /> : (
       <div class="portfolio-category-empty"><h2>New work is being prepared.</h2><p>This category is part of the studio’s portfolio structure and will be populated as projects are cleared for public display.</p></div>
     )}
   </section>

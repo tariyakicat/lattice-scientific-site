@@ -5,10 +5,11 @@ import { categorySlugForProject, portfolioAlt, portfolioSlug } from "@/lib/portf
 
 interface Props {
   project: PortfolioEntry;
+  sizes?: string;
   headingLevel?: "h2" | "h3";
 }
 
-const { project, headingLevel = "h2" } = Astro.props;
+const { project, headingLevel = "h2", sizes = "(max-width: 767px) 100vw, (max-width: 1099px) 50vw, 33vw" } = Astro.props;
 const Heading = headingLevel;
 const slug = portfolioSlug(project);
 const categorySlug = categorySlugForProject(project);
@@ -20,8 +21,9 @@ const categorySlug = categorySlugForProject(project);
       <Image
         src={project.data.finalImage}
         alt={portfolioAlt(project)}
-        widths={[520, 840, 1120]}
-        sizes="(max-width: 767px) 100vw, (max-width: 1099px) 50vw, 33vw"
+        widths={[520, 840, 1120, 1440]}
+        sizes={sizes}
+        quality={86}
         loading="lazy"
       />
       {project.data.draftImage && <span class="portfolio-compare-badge">Draft / Final</span>}

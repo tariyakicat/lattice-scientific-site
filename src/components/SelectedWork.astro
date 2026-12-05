@@ -1,11 +1,19 @@
 ---
 import { Image } from 'astro:assets';
 import UiIcon from './UiIcon.astro';
+import { getPublicPortfolio, portfolioSlug } from '@/lib/portfolio';
 import nanovaccine from '@/assets/portfolio/explain/graphical-nanovaccine.webp';
 import neurovascular from '@/assets/portfolio/explain/mechanism-neurovascular-unit.webp';
+const additions = (await getPublicPortfolio())
+  .filter(project => ['community-expression-atlas', 'aneurysm-coil'].includes(portfolioSlug(project)))
+  .map(({ id, data }) => ({
+    title: data.title, category: data.category + ' · ' + data.field, image: data.finalImage,
+    alt: data.summary, href: '/portfolio/?project=' + encodeURIComponent(id),
+  }));
 const projects = [
   { title: 'Nanovaccine delivery and immune activation', category: 'Graphical abstract · Immunology', image: nanovaccine, alt: 'Scientific figure connecting nanovaccine preparation, lymph-node delivery and tumour immune activation', href: '/portfolio/?category=graphical-abstracts&project=nanovaccine-delivery' },
   { title: 'The neurovascular unit and blood–brain barrier', category: 'Mechanism diagram · Neuroscience', image: neurovascular, alt: 'Mechanism diagram showing the neurovascular unit, blood–brain barrier and endothelial cell junctions', href: '/portfolio/explain/#neurovascular-unit' },
+  ...additions,
 ];
 ---
 <section id="selected-work" class="sci-work sci-shell" aria-labelledby="work-title">

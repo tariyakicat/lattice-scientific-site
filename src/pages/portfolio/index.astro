@@ -10,7 +10,7 @@ const itemList = projects.map((project, index) => ({
   position: index + 1,
   name: project.data.title,
   image: new URL(project.data.finalImage.src, Astro.site).href,
-  url: canonical,
+  url: new URL(`?project=${project.id}`, canonical).href,
 }));
 const jsonLd = [
   {
@@ -43,7 +43,10 @@ const jsonLd = [
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Portfolio</span></nav>
     <h1>Selected work</h1>
     <p>Scientific illustration, visual explanations and research stories. Explore the collection by format, or open a project for a closer look.</p>
-    <p><a class="communication-case-link" href="/portfolio/explain/">Explore the full visual explanation collection →</a></p>
+    <nav class="portfolio-collection-links" aria-label="Portfolio collections">
+      <a class="communication-case-link" href="/portfolio/multi-panel-figures/">Multi-panel research figures →</a>
+      <a class="communication-case-link" href="/portfolio/explain/">Graphical abstracts and mechanism diagrams →</a>
+    </nav>
   </header>
 
   <section id="collection" class="portfolio-index" aria-labelledby="portfolio-grid-title">
