@@ -11,7 +11,33 @@ function menu(on){
  burger.setAttribute('aria-label',on?'Close menu':'Open menu');burger.innerHTML=ic(on?'X':'Menu')
 }
 burger.onclick=()=>menu(!nav.classList.contains('open'))
-document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.composedPath().includes(burger))menu(false)})
+// A mobile menu link may disappear before Safari follows its default action.
+function goToSection(link){
+ const target=document.getElementById(link.hash.slice(1))
+ if(!target)return
+ requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}))
+}
+document.addEventListener('click',e=>{
+ if(!nav.classList.contains('open')||e.composedPath().includes(burger))return
+ const link=e.target.closest('#navigation a')
+ if(link){
+   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+   if(!anchors.includes(link)){
+     setTimeout(()=>menu(false),0)
+     return
+   }
+   e.preventDefault()
+   menu(false)
+   if(location.hash!==link.hash)history.pushState(null,'',link.hash)
+   goToSection(link)
+ }else menu(false)
+})
+// Mobile address bars sometimes capitalise part of a section name.
+const initialLink=anchors.find(a=>a.hash===location.hash.toLowerCase())
+if(initialLink&&initialLink.hash!==location.hash){
+ history.replaceState(history.state,'',initialLink.hash)
+ goToSection(initialLink)
+}
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 function mark(){
  nav.style.setProperty('--portion',String(scrollY / Math.max(1,root.scrollHeight-innerHeight)))
