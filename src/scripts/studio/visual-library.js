@@ -130,6 +130,7 @@ function show(index){
   $('#modelCount').textContent=pad(position+1)+'  /  '+pad(list.length)
   $('.modelMain').scrollTop=0
   $('.modelCaption').scrollTop=0
+  $('.modelCaption [aria-live]').scrollTop=0
   refresh()
 }
 function inspect(model,collection,target,from){
