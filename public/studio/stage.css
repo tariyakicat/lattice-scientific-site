@@ -159,6 +159,10 @@ h1{font-size:clamp(70px,min(7.88vw,13.6vh),156px);line-height:.98;font-weight:51
  :root{--gutter:4.8vw;--bar:76px}
  .burger{display:inline-flex;width:43px;height:43px}.nav{gap:12px}.navBrief{margin-left:auto}
  #navigation{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;padding:6px var(--gutter) 28px;background:#090a0a;gap:0;border-bottom:1px solid #fff2}
+ /* Keep the open menu inside the fixed header's hit area above WebGL. */
+ .header.open{bottom:0;background:linear-gradient(#090a0a var(--bar),#0005 var(--bar));backdrop-filter:none;transition:none}
+ .header.open:after{bottom:auto;top:calc(var(--bar) - 1px);pointer-events:none}
+ .header.open #navigation{top:calc(var(--bar) - 1px);max-height:calc(100dvh - var(--bar));overflow-y:auto;overscroll-behavior:contain}
  .open #navigation{display:grid}#navigation a{font-size:26px;border-top:1px solid #fff2;padding:15px 0;letter-spacing:-.04em}
  .redDot{position:static;display:inline-block;vertical-align:super;margin-left:5px}
  h1{font-size:7.85vw}.intro .lead{width:43vw;font-size:16px}.scope:after{background:linear-gradient(#0303039e,transparent 25%,transparent 72%,#0009),linear-gradient(90deg,#0304049b,transparent 82%)}

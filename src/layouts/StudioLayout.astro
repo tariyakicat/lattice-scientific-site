@@ -25,7 +25,7 @@ const styles = mode
     <BaseHead {...metadata} type={headType} />
     <meta name="theme-color" content="#060707" />
     <link rel="preload" href="/studio/assets/geist.woff2" as="font" crossorigin />
-    {styles.map(name => <link rel="stylesheet" href={name === "stage" ? "/studio/stage.css?v=lib20261213" : `/studio/${name}.css`} />)}
+    {styles.map(name => <link rel="stylesheet" href={name === "stage" ? "/studio/stage.css?v=nav20261213" : `/studio/${name}.css`} />)}
     <link rel="stylesheet" href="/studio/brand.css" />
     <script is:inline src="/studio/assets/marks.js"></script>
     <script defer is:inline src="/studio/brief.js"></script>

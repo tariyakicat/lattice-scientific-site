@@ -6,11 +6,15 @@ const root=document.documentElement, query=matchMedia('(prefers-reduced-motion:r
 const works=window.SCI_WORKS, by=id=>works.find(x=>x.id===id)
 $$('[data-i]').forEach(el=>el.outerHTML=ic(el.dataset.i))
 const nav=$('.header'),burger=$('.burger'),anchors=$$('#navigation a[href^="#"]')
+const behindMenu=[$('main'),$('footer')]
 function menu(on){
+ // A covered model must not receive a tap or focus through the menu.
+ for(const section of behindMenu)section.inert=on
  nav.classList.toggle('open',on);burger.setAttribute('aria-expanded',on)
  burger.setAttribute('aria-label',on?'Close menu':'Open menu');burger.innerHTML=ic(on?'X':'Menu')
 }
 burger.onclick=()=>menu(!nav.classList.contains('open'))
+matchMedia('(max-width:880px)').addEventListener('change',()=>menu(false))
 // A mobile menu link may disappear before Safari follows its default action.
 function goToSection(link){
  const target=document.getElementById(link.hash.slice(1))
@@ -20,17 +24,14 @@ function goToSection(link){
 document.addEventListener('click',e=>{
  if(!nav.classList.contains('open')||e.composedPath().includes(burger))return
  const link=e.target.closest('#navigation a')
- if(link){
-   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
-   if(!anchors.includes(link)){
-     setTimeout(()=>menu(false),0)
-     return
-   }
-   e.preventDefault()
+ if(!link){menu(false);return}
+ // Keep the actual link in place for Safari's native fragment navigation.
+ const section=anchors.includes(link)&&!e.defaultPrevented&&e.button===0&&
+   !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey
+ requestAnimationFrame(()=>{
    menu(false)
-   if(location.hash!==link.hash)history.pushState(null,'',link.hash)
-   goToSection(link)
- }else menu(false)
+   if(section&&location.hash===link.hash)goToSection(link)
+ })
 })
 // Mobile address bars sometimes capitalise part of a section name.
 const initialLink=anchors.find(a=>a.hash===location.hash.toLowerCase())
