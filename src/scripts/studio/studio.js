@@ -21,7 +21,9 @@ function goToSection(link){
  if(!target)return
  requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}))
 }
-document.addEventListener('click',e=>{
+// The open header covers the viewport. A mirrored iPhone tap may send an
+// extra click on <html> before Safari clicks the link under the finger.
+nav.addEventListener('click',e=>{
  if(!nav.classList.contains('open')||e.composedPath().includes(burger))return
  const link=e.target.closest('#navigation a')
  if(!link){menu(false);return}
