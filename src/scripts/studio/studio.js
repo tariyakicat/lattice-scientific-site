@@ -102,6 +102,12 @@ function library(key,all=false){
  items.slice(0,all?items.length:3).forEach(w=>{
   const entry=document.createElement('a');entry.className='entry';entry.href=w.url;entry.target='_blank';entry.rel='noopener noreferrer'
   entry.innerHTML='<div class="entryArt"><div><img loading="lazy" src="'+w.image+'" alt=""></div></div><div class="mono">'+text((w.concept?'Concept / ':'')+w.category+(w.premium?' / Premium':''))+'</div><strong>'+text(w.shortTitle||w.title)+ic('ArrowUpRight')+'</strong>'
+  if(w.example){
+    const art=$('.entryArt',entry),image=$('img',art)
+    art.classList.add('exampleSheet')
+    art.style.setProperty('--sheet-ratio',w.width+' / '+w.height)
+    image.width=w.width;image.height=w.height;image.alt=w.alt
+  }
   posts.appendChild(entry)
  })
  more.hidden=items.length<=3;more.innerHTML=all?'Show less '+ic('ArrowUp'):'View all '+items.length+' '+(key==='blog'?'articles':'resources')+ic('ArrowDown')

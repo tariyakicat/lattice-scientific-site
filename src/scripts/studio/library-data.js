@@ -57,12 +57,12 @@ window.SCI_LIBRARY = {
     {
       "id": "graphical-abstract-starter",
       "title": "Graphical Abstract Starter",
-      "summary": "A modular visual-story framework for clear graphical abstracts.",
+      "summary": "Editable three-stage layout for your own graphical abstract.",
       "category": "Templates",
       "url": "/resources/graphical-abstract-starter/",
       "image": "/studio/library/resources-graphical-abstract-starter.webp",
-      "width": 1440,
-      "height": 900,
+      "width": 1200,
+      "height": 800,
       "date": "2026-06-15",
       "fileType": "SVG",
       "price": null,
@@ -77,17 +77,18 @@ window.SCI_LIBRARY = {
         "Research figures",
         "Presentations"
       ],
-      "alt": "Graphical Abstract Starter"
+      "alt": "Graphical abstract example with feed water, a porous membrane and the permeate shown from left to right.",
+      "example": true
     },
     {
       "id": "research-poster-grid",
       "title": "Research Poster Grid",
-      "summary": "An editable three-column poster layout for scientific conferences.",
+      "summary": "Editable three-column poster grid for your own figures and text.",
       "category": "Templates",
       "url": "/resources/research-poster-grid/",
       "image": "/studio/library/resources-research-poster-grid.webp",
-      "width": 1185,
-      "height": 1580,
+      "width": 720,
+      "height": 960,
       "date": "2026-06-10",
       "fileType": "SVG",
       "price": null,
@@ -102,7 +103,8 @@ window.SCI_LIBRARY = {
         "Research figures",
         "Presentations"
       ],
-      "alt": "Research Poster Grid"
+      "alt": "Coral reef poster example with three columns showing structure, water flow and habitat.",
+      "example": true
     },
     {
       "id": "journal-cover-layouts",

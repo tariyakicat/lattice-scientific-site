@@ -129,6 +129,10 @@ h1{font-size:clamp(70px,min(7.88vw,13.6vh),156px);line-height:.98;font-weight:51
 .entry:nth-child(3n+2) .entryArt{background:#dbdedf}.entry:nth-child(3n+3) .entryArt{background:#e6dcd1}
 .entryArt>div{position:absolute;inset:12% 13%;transform:rotateX(20deg) rotateY(-12deg) rotateZ(8deg);box-shadow:1px 2px #c5c5c0,2px 4px white,3px 6px #c5c5c0,4px 8px white,5px 10px #afafaa,10px 21px 22px #18171137;transition:transform .6s var(--curve);background:white}
 .entryArt img{width:100%;height:100%;padding:3%;object-fit:contain}.entry:hover .entryArt>div{transform:rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.1)}
+/* Match the printed sheet to the example, including portrait conference posters. */
+.entryArt.exampleSheet>div{inset:auto;height:81%;aspect-ratio:var(--sheet-ratio);transform:translateY(-1.5%) rotateX(14deg) rotateY(-10deg) rotateZ(5deg)}
+.entryArt.exampleSheet img{padding:0;outline:3px solid white}
+.entry:hover .entryArt.exampleSheet>div{transform:rotateX(0) rotateY(0) rotateZ(0) scale(1.08)}
 .entry .mono{font-size:10.5px;margin:21px 0 9px;color:#525550}.entry strong{font-size:clamp(20px,1.7vw,32px);line-height:1.2;letter-spacing:-.034em;font-weight:510;display:flex;align-items:flex-start;gap:16px;justify-content:space-between;text-wrap:pretty}
 .entry strong svg{width:21px;height:22px;margin-top:4px}.entry:hover strong{color:#be4115}
 #libMore{margin-top:42px}

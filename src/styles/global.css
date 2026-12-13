@@ -3772,6 +3772,15 @@ textarea {
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.15);
 }
 
+/* Keep the access badge clear of both example figures, even when zoomed on hover. */
+:is([data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-card-media img {
+  padding: 2% 0;
+}
+[data-resource-slug="graphical-abstract-starter"] .resource-card-badge {
+  top: auto;
+  bottom: 18%;
+  right: 0.35rem;
+}
 .resource-card-badge.is-free {
   background: #238765;
 }
