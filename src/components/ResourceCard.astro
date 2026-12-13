@@ -19,6 +19,7 @@ const access = resource.data.isPremium ? "premium" : "free";
   class="resource-card-host"
   data-resource-card
   data-resource-slug={slug}
+  data-example-card={resource.data.previewCaption ? "" : undefined}
   data-title={resource.data.title.toLowerCase()}
   data-summary={resource.data.summary.toLowerCase()}
   data-subtype={resource.data.subtype.toLowerCase()}

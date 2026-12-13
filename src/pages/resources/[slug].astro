@@ -65,7 +65,7 @@ const breadcrumbJsonLd = {
   <article class="resource-detail">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/resources/">Resources</a><span aria-hidden="true">/</span><span aria-current="page">{resource.data.title}</span></nav>
     <div class="resource-detail-grid">
-      <section class="resource-gallery" aria-label={`${resource.data.title} preview gallery`} data-resource-gallery>
+      <section class:list={["resource-gallery", { "example-gallery": resource.data.previewCaption }]} aria-label={`${resource.data.title} preview gallery`} data-resource-gallery>
         <div class="resource-gallery-stage">
           {resource.data.previewImages.map((preview, index) => (
             <figure class:list={{ "is-active": index === 0 }} data-gallery-slide={index} aria-hidden={index === 0 ? "false" : "true"}>
@@ -78,7 +78,7 @@ const breadcrumbJsonLd = {
               />
             </figure>
           ))}
-          {resource.data.previewImages.length > 1 && (
+          {resource.data.previewImages.length > 1 && !resource.data.previewCaption && (
             <>
               <button class="gallery-arrow gallery-prev" type="button" aria-label="Show previous preview" data-gallery-prev>←</button>
               <button class="gallery-arrow gallery-next" type="button" aria-label="Show next preview" data-gallery-next>→</button>
@@ -86,14 +86,19 @@ const breadcrumbJsonLd = {
           )}
         </div>
         {resource.data.previewImages.length > 1 && (
-          <div class="resource-gallery-thumbs" aria-label="Choose preview image">
-            {resource.data.previewImages.map((preview, index) => (
-              <button type="button" class:list={{ "is-active": index === 0 }} aria-label={`Show preview ${index + 1}`} aria-current={index === 0 ? "true" : undefined} data-gallery-thumb={index}>
-                <Image src={preview} alt="" width={140} height={100} loading="lazy" />
-              </button>
-            ))}
+          <div class:list={{ "example-controls": resource.data.previewCaption }}>
+            {resource.data.previewCaption && <button type="button" aria-label="Show previous preview" data-gallery-prev>←</button>}
+            <div class="resource-gallery-thumbs" aria-label="Choose preview image">
+              {resource.data.previewImages.map((preview, index) => (
+                <button type="button" class:list={{ "is-active": index === 0 }} aria-label={`Show preview ${index + 1}`} aria-current={index === 0 ? "true" : undefined} data-gallery-thumb={index}>
+                  <Image src={preview} alt="" width={140} loading="lazy" />
+                </button>
+              ))}
+            </div>
+            {resource.data.previewCaption && <button type="button" aria-label="Show next preview" data-gallery-next>→</button>}
           </div>
         )}
+        {resource.data.previewCaption && <p class="example-caption">{resource.data.previewCaption}</p>}
       </section>
 
       <aside class="resource-detail-info">

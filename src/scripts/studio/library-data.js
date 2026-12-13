@@ -165,9 +165,9 @@ window.SCI_LIBRARY = {
       "summary": "A presentation system for papers, pitches, and lab meetings.",
       "category": "Templates",
       "url": "/resources/scientific-slide-deck/",
-      "image": "/studio/library/resources-scientific-slide-deck.webp",
-      "width": 1440,
-      "height": 981,
+      "image": "/studio/library/resources-scientific-slide-deck.webp?v=d2807ebf",
+      "width": 980,
+      "height": 672,
       "date": "2026-06-01",
       "fileType": "PPTX",
       "price": 24,
@@ -183,7 +183,8 @@ window.SCI_LIBRARY = {
       "uses": [
         "Presentations"
       ],
-      "alt": "Scientific Slide Deck"
+      "alt": "Magnetic hydrogel presentation slide with a skin cross-section, enlarged polymer network and three response diagrams.",
+      "example": true
     },
     {
       "id": "molecular-icon-sampler",
@@ -191,9 +192,9 @@ window.SCI_LIBRARY = {
       "summary": "A starter set of clean molecular and cellular line icons.",
       "category": "Asset Library",
       "url": "/resources/molecular-icon-sampler/",
-      "image": "/studio/library/resources-molecular-icon-sampler.webp",
-      "width": 1440,
-      "height": 900,
+      "image": "/studio/library/resources-molecular-icon-sampler.webp?v=54ec3663",
+      "width": 980,
+      "height": 549,
       "date": "2026-05-28",
       "fileType": "SVG",
       "price": null,
@@ -209,7 +210,8 @@ window.SCI_LIBRARY = {
         "Research figures",
         "Presentations"
       ],
-      "alt": "Molecular Icon Sampler"
+      "alt": "Six ball-and-stick molecular illustrations arranged in two rows.",
+      "example": true
     },
     {
       "id": "cell-organelle-3d-pack",
@@ -217,9 +219,9 @@ window.SCI_LIBRARY = {
       "summary": "High-resolution cell structures with isolated organelle layers.",
       "category": "Asset Library",
       "url": "/resources/cell-organelle-3d-pack/",
-      "image": "/studio/library/resources-cell-organelle-3d-pack.webp",
-      "width": 1440,
-      "height": 960,
+      "image": "/studio/library/resources-cell-organelle-3d-pack.webp?v=6e38d257",
+      "width": 512,
+      "height": 512,
       "date": "2026-05-22",
       "fileType": "PNG",
       "price": 35,
@@ -237,7 +239,8 @@ window.SCI_LIBRARY = {
         "Research figures",
         "Presentations"
       ],
-      "alt": "Cell & Organelle 3D Pack"
+      "alt": "Cutaway of a cell nucleus with a teal interior, a visible nucleolus and surrounding purple membrane folds.",
+      "example": true
     }
   ],
   "applications": [

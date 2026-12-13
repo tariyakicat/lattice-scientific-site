@@ -2078,6 +2078,14 @@ html.has-dialog { overflow: hidden; }
 .resource-gallery-thumbs button.is-active { border-color: var(--color-blue); }
 .resource-gallery-thumbs img { width: 100%; height: 100%; object-fit: contain; background: #f8fbfd; }
 
+/* Keep gallery navigation below sample artwork so labels at either edge remain readable. */
+.example-gallery .resource-gallery-stage figure { padding: 0.75rem; }
+.example-controls { display: flex; gap: clamp(.35rem, 1.5vw, 1rem); align-items: center; justify-content: center; margin-top: 1rem; }
+.example-controls > button { flex: 0 0 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--color-line); background: white; color: var(--color-ink); cursor: pointer; }
+.example-controls > button:hover { border-color: var(--color-blue); color: var(--color-blue); }
+.example-controls .resource-gallery-thumbs { min-width: 0; gap: .4rem; margin-top: 0; }
+.example-controls .resource-gallery-thumbs button { flex: 0 1 5.5rem; min-width: 0; }
+.example-caption { margin: .85rem 0 0; color: var(--color-muted); line-height: 1.55; font-size: .88rem; }
 .resource-detail-info { display: contents; }
 .resource-detail-intro { grid-area: intro; min-width: 0; }
 .resource-detail-specifications { grid-area: specifications; min-width: 0; }
@@ -3773,21 +3781,21 @@ textarea {
 }
 
 /* Keep the access badge clear of both example figures, even when zoomed on hover. */
-:is([data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-card-media img {
+:is([data-example-card], [data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-card-media img {
   position: absolute;
   inset: 0;
   padding: 2%;
 }
-:is([data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-card-media {
+:is([data-example-card], [data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-card-media {
   overflow: visible;
 }
-:is([data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-card-badge {
+:is([data-example-card], [data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-card-badge {
   top: calc(100% + 1rem);
   right: 1rem;
   padding: 0.28rem 0.6rem;
   box-shadow: none;
 }
-:is([data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-type {
+:is([data-example-card], [data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-type {
   align-self: flex-start;
   max-width: calc(100% - 3.5rem);
 }

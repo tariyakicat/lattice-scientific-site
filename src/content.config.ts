@@ -68,6 +68,7 @@ const resources = defineCollection({
       thumbAlt: z.string().optional(),
       previewImages: z.array(image()).min(1),
       previewAlts: z.array(z.string()).optional(),
+      previewCaption: z.string().optional(),
       formats: z.array(z.string()).min(1),
       fileSize: z.string(),
       license: z.string(),
