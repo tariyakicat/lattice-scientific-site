@@ -1,0 +1,268 @@
+/* Keep an uninterrupted dark canvas between the portfolio and contact. */
+#services.practices,#process.practices,#library.atlas {
+  --line:#fff3;
+  background:#080a0b;
+  border-block-start:1px solid #ffffff20;
+  padding-block:clamp(36px,5.5svh,90px) clamp(48px,7.5svh,115px);
+}
+.practices h2,.atlas h2 {font-size:clamp(48px,min(5.35vw,9svh),94px);letter-spacing:-.054em}
+.practices .cap,.atlas .cap {color:#acb3b5}
+.practices .offer {grid-template-columns: minmax(0, .88fr) minmax(0,1.12fr);gap:clamp(45px,6.8vw,145px);margin-top:12px}
+.practices .offerLeft {width:100%}
+#services #serviceList {margin-top:clamp(23px,4svh,55px)}
+.practices .serviceRow {border-color:#ffffff2c}
+.practices .serviceRow>button {font-weight:450;letter-spacing:-.034em;line-height:1.2;font-size:clamp(20px,min(2vw,3.25svh),37px);padding:clamp(11px,1.8svh,26px) 0;gap:1.3vw;color:#b9bfc0}
+.practices .serviceRow>button:is([aria-expanded=true],:hover) {color:var(--mist)}
+.practices .serviceRow>button .svg {width:19px;height:19px}
+.practices .serviceRow>button .mono {color:#939c9e}
+.practices .serviceRow>button:is(:hover,[aria-expanded=true]) .mono,
+.practices .stepText .mono,.practices .textAction:hover {color:#ff7649}
+.practices .serviceInfo {padding:0 16px clamp(17px,2.5svh,36px) calc(14px + 1.3vw)}
+.practices .serviceInfo p,.practices .stepText p {color:#b9c1c5;line-height:1.52;font-size:clamp(15px,1.18vw,21px);font-weight:410;max-width:42ch;letter-spacing:-.012em}
+.practices .serviceInfo .textAction {font-size:clamp(14px,1vw,18px);margin-top:clamp(14px,2.2svh,26px)}
+.practices .proof {min-width:0;align-self:center;width:100%;margin:clamp(8px,1.75vw,50px) 0 0}
+.sampleStage {width:100%;aspect-ratio:1.39;position:relative;isolation:isolate}
+.samplePlate {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  opacity:0;transform:translateY(5px);transition:opacity .2s,transform .42s var(--curve)
+}
+.samplePlate.front {opacity:1;pointer-events:auto;cursor:zoom-in;transform:none;z-index:1}
+.samplePlate img {width:100%;height:100%;object-fit:contain;display:block;border-radius:4px}
+.practices .proofBar {border-top:1px solid #ffffff28;margin-top:16px;padding-top:14px;gap:15px}
+.practices #proofLabel {margin-right:auto;letter-spacing:-.014em;font-size:clamp(15px,1.25vw,22px);color:#e3e7e8}
+.practices #proofZoom {width:40px;height:40px}
+.practices #proofZoom svg {width:16px}
+#process.practices {background:#0c0e0f}
+.practices .processIntro {margin-top:12px}
+.practices .processIntro .pill {min-height:46px;margin-bottom:2px}
+.practices #steps {margin-top:clamp(30px,5svh,68px)}
+.practices #steps button {padding:clamp(16px,2.4svh,32px) 0;letter-spacing:-.02em;color:#aeb4b6;border-color:#ffffff30}
+.practices #steps button:is(:hover,[aria-pressed=true]) {color:white}
+.practices #steps button[aria-pressed=true] {border-color:var(--flame)}
+.practices #steps button[aria-pressed=true] span {color:#ff7649}
+.practices .stepContent {
+  background:radial-gradient(ellipse 48% 100% at 73% 71%,#101f2b,transparent),#080a0b;
+  border:1px solid #ffffff17;border-radius:6px;
+}
+.practices .stepText {padding:clamp(32px,4vw,84px);padding-right:0}
+.practices .stepText h3 {font-size:clamp(33px,3.1vw,62px);font-weight:480;margin:16px 0}
+.caseArt {position:relative;height:clamp(320px,min(33vw,49svh),600px);min-width:0;overflow:hidden}
+.caseLayers {position:absolute;inset:0;margin:auto;aspect-ratio:1.5;max-height:100%;max-width:100%;width:auto;height:100%;container-type:inline-size}
+.caseLayers img,.casePrint,.caseDetail,.caseFibre {position:absolute;transition:transform .75s var(--curve),opacity .42s}
+.caseVesicle {width:23%;left:12%;top:12%;transform:rotate(-16deg)}
+.caseMat {width:52%;left:36%;top:10%}
+.caseBone {width:85%;left:7%;bottom:-7%}
+.casePrint {inset:5%;width:90%;height:90%;object-fit:contain;opacity:0;transform:translateY(8%)}
+.caseDetail,.caseFibre {font-size:1.85cqw;letter-spacing:.04em;color:#d1d7da;opacity:0}
+.caseDetail {left:5%;top:15%}
+.caseFibre {right:6%;bottom:16%}
+.caseDetail:before,.caseFibre:before {content:"";display:inline-block;width:5px;height:5px;background:var(--flame);margin:0 6px 1px 0}
+[data-step="1"] .caseVesicle {transform:translate(31%,11%) scale(.65)}
+[data-step="1"] .caseMat {transform:translate(-22%,61%) scale(1.15) rotate(13deg)}
+[data-step="1"] .caseBone {transform:translateY(11%)}
+[data-step="2"] .caseVesicle {transform:translate(39%,64%) scale(1.5)}
+[data-step="2"] .caseMat {transform:translate(29%,32%) scale(.95) rotate(7deg)}
+[data-step="2"] .caseBone {transform:translateY(60%);opacity:0}
+[data-step="2"] .caseDetail,[data-step="2"] .caseFibre {opacity:1}
+[data-step="3"] .caseLayers img {opacity:0;transform:scale(.7)}
+[data-step="3"] .casePrint {opacity:1;transform:none}
+#library.atlas {border-bottom:1px solid #ffffff20;background:#07090a;overflow:hidden}
+.atlasHead {align-items:flex-end}
+.atlasHead .pill {min-height:46px;padding:0 20px;gap:12px;font-size:14px}
+.atlasGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(26px,4svh,66px);border-block:1px solid #ffffff2b}
+.atlasGroup {position:relative;min-width:0;padding:0 clamp(18px,2.35vw,46px) clamp(20px,3.5svh,46px)}
+.atlasGroup+.atlasGroup {border-left:1px solid #ffffff26}
+.atlasOpen {display:block;width:100%;text-align:left}
+.atlasArt {
+  height:clamp(210px,min(25vw,36svh),470px);
+  position:relative;display:block;isolation:isolate;
+  --mx:50%;--my:50%;
+}
+.atlasArt:before,.atlasArt:after {content:"";position:absolute;inset:0 -7%;pointer-events:none;z-index:-1}
+.atlasArt:before {background:radial-gradient(ellipse closest-side at 50% 54%,rgb(var(--glow)/.17), transparent)}
+.atlasArt:after {background:radial-gradient(ellipse 34% 35% at var(--mx) var(--my),rgb(var(--glow)/.18),transparent);opacity:0;transition:opacity .45s}
+.atlasOpen:hover .atlasArt:after {opacity:1}
+.atlasArt img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7% 0;
+  opacity:0;transform:scale(.91);transition:transform .62s var(--curve),opacity .26s;
+  filter:drop-shadow(0 13px 15px #0006)
+}
+.atlasArt img.show {opacity:1;transform:scale(1)}
+.atlasArt img[data-code=C01] {padding:11% 0}
+.atlasArt img[data-code=A01] {padding:4% 0}
+.atlasArt img[data-code=B02],.atlasArt img[data-code=B03] {padding:9% 0}
+.atlasOpen:hover .atlasArt img.show {transform:translateY(-3px) scale(1.045)}
+.atlasName {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.atlasName strong {font-size:clamp(22px,2.1vw,39px);font-weight:460;letter-spacing:-.039em}
+.atlasName svg {width:22px;height:22px;transition:transform .3s}
+.atlasOpen:hover .atlasName svg {color:var(--flame);transform:translate(2px,-2px)}
+.atlasPicks {display:flex;gap:8px;margin-top:clamp(13px,2svh,26px)}
+.atlasPicks button {
+  width:clamp(48px,4.75vw,86px);aspect-ratio:1.28;position:relative;
+  border-radius:4px;border:1px solid #ffffff12;background:#ffffff0a;
+  transition:background .22s,border-color .22s
+}
+.atlasPicks img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6px}
+.atlasPicks button[aria-pressed=true] {border-color:var(--flame);background:rgb(var(--glow)/.09)}
+.atlasPicks button:hover {background:#ffffff18}
+.atlasFoot {margin-top:20px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;color:#a9b1b4;font-size:clamp(15px,1.17vw,21px);letter-spacing:-.01em}
+.atlasFoot .textAction {color:#f6f5f1;flex:none}
+.atlasFoot .textAction:hover {color:var(--flame)}
+.atlasGrid.expanded {grid-template-columns:repeat(4,minmax(0,1fr));border:0;gap:clamp(12px,1.35vw,24px)}
+.atlasGrid.expanded .atlasGroup,.atlasAll {display:contents}
+.atlasTile {display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px 18px 20px;border:1px solid #ffffff1a;text-align:left;border-radius:5px;background:radial-gradient(ellipse at center,rgb(var(--glow)/.12),transparent 67%),#0c0f11}
+.atlasTile img {height:clamp(132px,13vw,252px);width:100%;object-fit:contain;transition:transform .4s var(--curve)}
+.atlasTile:hover {border-color:#ffffff50}
+.atlasTile:hover img {transform:scale(1.035)}
+.atlasTile span {display:flex;align-items:baseline;gap:12px;font-weight:470;font-size:clamp(16px,1.27vw,23px);letter-spacing:-.022em}
+.atlasTile small {color:#ff8056}
+:root.still .atlasArt:after {display:none}
+@media(max-width:1020px){
+ .atlasGroup {padding-inline:1.7vw}
+ .atlasPicks {gap:5px}
+ .atlasPicks button {flex:1 1 22%;min-width:0;max-width:61px;min-height:40px}
+ .practices .offer {gap:4vw}
+ .practices .serviceInfo {padding-right:0}
+ .atlasGrid.expanded {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .practices #proofLabel {font-size:14px}
+}
+@media(max-width:760px){
+ #services.practices,#process.practices,#library.atlas {padding-block:34px 45px}
+ .practices h2,.atlas h2 {font-size:clamp(36px,9.75vw,55px)}
+ .practices .offer {display:block;margin-top:9px}
+ .practices .serviceRow>button {gap:12px;padding:15px 0;font-size:clamp(19px,5.1vw,26px)}
+ .practices .serviceInfo {padding:0 0 21px}
+ .practices .serviceInfo p {max-width:55ch}
+ .practices .proof {margin-top:18px}
+ .sampleStage {aspect-ratio:1.39}
+ .sampleStage.portrait {height:clamp(290px,43svh,450px);aspect-ratio:auto}
+ .practices .proofBar {gap:8px;margin-top:10px;padding:0;border:0}
+ .practices #proofZoom {width:38px;height:38px}
+ .practices .processIntro {margin-top:10px}
+ .practices .processIntro .pill {display:none}
+ .practices #steps {margin-top:25px}
+ .practices #steps button {flex-direction:column;align-items:flex-start;gap:5px;font-size:clamp(11px,3.1vw,16px);padding-block:13px}
+ .practices .stepContent {display:flex;flex-direction:column-reverse}
+ .practices .stepText {padding:10px 23px 26px;width:100%}
+ .practices .stepText h3 {font-size:30px;margin:10px 0}
+ .practices .stepText .textAction {margin-top:16px}
+ .caseArt {height:clamp(200px,55vw,345px);width:100%}
+ .atlasHead {gap:9px;align-items:center;position:relative}
+ .atlasHead h2 {margin-top:14px}
+ .atlasHead .pill {position:absolute;top:-7px;right:0;min-height:34px;font-size:12px;padding:0 12px;gap:8px}
+ .atlasHead .pill svg {width:15px}
+ .atlasGrid {grid-template-columns:minmax(0,1fr);margin-top:22px}
+ .atlasGroup {display:grid;grid-template-columns:42% 55%;column-gap:3%;padding:17px 0;align-items:center}
+ .atlasGroup+.atlasGroup {border:0;border-top:1px solid #ffffff28}
+ .atlasOpen {grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:42% 55%;gap:3%;align-items:center}
+ .atlasArt {height:clamp(115px,34vw,190px)}
+ .atlasName {transform:translateY(-26px)}
+ .atlasName strong {font-size:clamp(18px,5vw,26px);line-height:1.1}
+ .atlasName svg {width:17px;height:17px}
+ .atlasPicks {align-self:center;grid-column:2;grid-row:1;transform:translateY(26px);margin:0;gap:5px}
+ .atlasPicks button {min-height:39px;min-width:0;aspect-ratio:1.1}
+ .atlasPicks img {padding:4px}
+ .atlasFoot {margin-top:20px;font-size:14px;align-items:center;line-height:1.4}
+ .atlasFoot .textAction {font-size:13px;gap:7px}
+ .atlasGrid.expanded {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .atlasTile {gap:8px;padding:9px 10px 14px}
+ .atlasTile img {height:31vw}
+ .atlasTile span {font-size:14px;display:block}
+ .atlasTile small {display:block;font-size:9px;margin-bottom:3px}
+}
+@media(max-width:360px){
+ .atlasFoot {display:block}
+ .atlasFoot .textAction {margin-top:16px}
+ .atlasPicks {gap:3px}
+ .atlasPicks button {min-height:37px}
+ .practices #proofLabel {font-size:12px}
+ .practices .proofBar {gap:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .atlasArt img,.caseLayers img,.samplePlate,.casePrint {transition:none}
+ .atlasArt:after {display:none}
+}
+
+/* The images are first-frame renders. One transparent canvas paints the visible models. */
+.atlasGrid {position:relative;isolation:isolate}
+.atlasSurface {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
+.atlasArt {touch-action:pan-y pinch-zoom;cursor:grab}
+.atlasArt.holding,.modelWindow.holding {cursor:grabbing}
+.atlasArt.hasModel img,.modelWindow.hasModel #modelPoster {visibility:hidden}
+.atlasArt:after {display:none}
+.atlasArt img.show {padding:0}
+.atlasPicks img {padding:2px}
+.atlasHint,.modelBack,.modelTools3d,.modelBackground {display:flex;align-items:center;gap:12px}
+.atlasHint .circ {width:35px;height:35px}
+.atlasHint .svg {width:12px;height:12px;fill:currentColor}
+#modelRoom {
+  position:fixed;inset:0;border:0;margin:0;max-width:none;max-height:none;
+  width:100%;height:100dvh;background:#080a0b;color:var(--mist);padding:0;
+  --roomGap:clamp(21px,4vw,76px);
+  overflow:hidden;overscroll-behavior:contain
+}
+#modelRoom[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#modelRoom::backdrop {background:#080a0b}
+.modelBar {padding:0 var(--roomGap);min-height:clamp(64px,8svh,94px);border-block-end:1px solid #ffffff25}
+.modelBar:last-child {border-top:1px solid #ffffff25;border-bottom:0}
+.modelBack {min-height:44px;font-size:16px;letter-spacing:-.015em}
+.modelBack .svg {color:var(--flame)}
+.modelBack:hover {color:var(--flame)}
+.modelMain {display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,27vw,490px);min-height:0;gap:var(--roomGap);padding:clamp(20px,4svh,58px) var(--roomGap) 18px;overflow:auto}
+.modelMedia {display:grid;min-width:0;min-height:0;grid-template-rows:minmax(0,1fr) auto;gap:12px}
+.modelWindow {position:relative;isolation:isolate;touch-action:none;overflow:hidden;user-select:none;cursor:grab;border-radius:6px;background:radial-gradient(ellipse closest-side,rgb(var(--glow)/.17),transparent 98%),#090c0e;outline-offset:-2px}
+#modelPoster {width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none}
+.lightPaper .modelWindow {background:#f2f3f3}
+.modelTools3d {justify-content:center;gap:10px}
+.modelTools3d .circ,#modelClose {width:42px;height:42px}
+.modelTools3d .svg {width:17px;height:17px}
+#modelPlay {margin-right:8px}
+#modelPlay .svg {width:13px;fill:currentColor}
+.modelTools3d .circ:disabled {opacity:.35;cursor:default}
+#modelScale {min-width:48px;text-align:center;font-size:13px}
+#modelCount {font-size:13px;word-spacing:.35em;color:#c5cbcc}
+.modelCaption {overflow:auto;align-self:center;max-height:100%;padding:14px 6px 15px 0}
+#modelCategory {color:#fc8358;font-size:11px}
+#modelName {font-size:clamp(36px,3.46vw,70px);line-height:1.04;margin:20px 0 24px;letter-spacing:-.048em;text-wrap:balance;overflow-wrap:anywhere}
+#modelSummary {color:#c2cacf;line-height:1.58;font-size:clamp(16px,1.26vw,22px);max-width:38ch;text-wrap:pretty}
+.modelBackground {gap:2px;padding:3px;background:#ffffff08;border:1px solid #ffffff26;border-radius:80px;width:fit-content;margin-top:24px}
+.modelBackground button {height:34px;font-size:14px;min-width:72px;border-radius:36px;color:#c1c7c8}
+.modelBackground [aria-pressed=true] {color:var(--ink);background:#f7f8f7}
+#modelBrief {margin-top:32px;min-height:47px}
+@media(max-width:760px){
+  #modelRoom {--roomGap:5vw}
+  .modelBar {min-height:58px}
+  .modelBack {font-size:14px;gap:8px}
+  #modelCount {font-size:11px}
+  #modelClose {width:38px;height:38px}
+  .modelMain {display:block;padding-block:9px 26px}
+  .modelMedia {grid-template-rows:clamp(216px, min(73vw,39svh),430px) 42px;gap:9px}
+  .modelWindow {touch-action:pinch-zoom}
+  .modelCaption {max-height:none;overflow:visible;padding:22px 0 0}
+  #modelName {font-size:clamp(28px,7.75vw,48px);margin:10px 0 12px}
+  #modelSummary {font-size:15px;line-height:1.45;max-width:54ch}
+  .modelBackground,#modelBrief {display:inline-flex;margin-top:20px;vertical-align:middle}
+  .modelBackground button {font-size:12px;min-width:50px}
+  #modelBrief {padding:0 14px;min-height:42px;gap:9px;margin-left:8px;font-size:13px}
+  .modelTools3d {gap:7px}
+  .modelTools3d .circ {width:39px;height:39px}
+  .atlasHint {gap:8px}
+  .atlasPicks img {padding:1.5px}
+}
+@media(max-width:380px){
+  #modelBrief {margin-left:2px;font-size:12px;padding:0 10px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .modelMain {display:grid;grid-template-columns:minmax(0,1fr) 36%;gap:22px;padding:9px 25px}
+  #modelRoom {--roomGap:25px}
+  .modelMedia {grid-template-rows:minmax(0,1fr) 36px}
+  .modelCaption {padding:8px 0;max-height:100%;overflow:auto}
+  .modelBar {min-height:47px}
+  .modelTools3d .circ {width:34px;height:34px}
+  #modelName {font-size:27px;margin:12px 0}
+  #modelSummary {font-size:14px}
+}
+.atlas.previewOnly .atlasArt {cursor:pointer}
+.atlas.previewOnly .modelWindow {cursor:default;touch-action:auto}
+.atlas.previewOnly .modelTools3d::before {content:'Still preview';color:#b9c1c5;font-size:12px;margin-right:4px}
+@media(max-width:380px),(max-height:440px){.atlas.previewOnly .modelTools3d::before{display:none}}

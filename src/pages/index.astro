@@ -1,6 +1,6 @@
 ---
 import StudioLayout from '@/layouts/StudioLayout.astro';
-import StudioLibrary from '@/components/StudioLibrary.astro';
+import VisualLibrary from '@/components/VisualLibrary.astro';
 import StudioBrand from '@/components/StudioBrand.astro';
 
 const description = 'Custom graphical abstracts, mechanism diagrams and scientific illustrations for research communication. Explore our work and discuss your next figure.';
@@ -118,41 +118,42 @@ const organizationJsonLd = {
     <div class="printPaging"><span class="mono" id="printCount"></span><button class="pill outline" id="printsMore"></button></div>
  </div>
 </section>
-<section id="services" class="chapter paper">
- <div class="wrap">
-   <div class="mono cap"><b></b>Services</div>
-   <div class="offer">
-    <div class="offerLeft"><h2>What we do<span>.</span></h2><div id="serviceList"></div></div>
-    <div class="proof">
-     <div class="plinth" id="samples"></div>
-     <div class="proofBar between"><span class="mono" id="proofLabel"></span><button class="circ" id="proofZoom" aria-label="Open example"><i data-i="Maximize2"></i></button></div>
+<section id="services" class="chapter practices" aria-labelledby="serviceHeading">
+  <div class="wrap">
+    <div class="mono cap"><b></b>Services</div>
+    <div class="offer">
+      <div class="offerLeft"><h2 id="serviceHeading">What we do<span>.</span></h2><div id="serviceList"></div></div>
+      <div class="proof">
+        <div class="sampleStage" id="samples"></div>
+        <div class="proofBar between">
+          <span id="proofLabel"></span>
+          <button class="circ" id="proofZoom" aria-label="Open example"><i data-i="Maximize2"></i></button>
+        </div>
+      </div>
     </div>
-   </div>
- </div>
+  </div>
 </section>
-<section id="process" class="chapter paper">
+<section id="process" class="chapter practices" aria-labelledby="processHeading">
  <div class="wrap">
   <div class="mono cap"><b></b>Process</div>
-  <div class="between processIntro"><h2>From paper to picture<span>.</span></h2><button class="pill black" data-brief>Start a project <i data-i="ArrowUpRight"></i></button></div>
+  <div class="between processIntro"><h2 id="processHeading">From paper to picture<span>.</span></h2><button class="pill outline" data-brief>Start a project <i data-i="ArrowUpRight"></i></button></div>
   <div id="steps" role="group" aria-label="Stages of a project"></div>
   <div class="stepContent" data-step="0">
    <div class="stepText" aria-live="polite"><div class="mono"></div><h3></h3><p></p><button class="textAction" id="stepNext"></button></div>
-   <div class="sheets" aria-hidden="true">
-    <div class="stack">
-      <div class="folio blueprint"><div></div></div>
-      <div class="folio brief">
-       <div class="between mono"><span>Figure brief</span><svg><use href="#mark"/></svg></div>
-       <strong>Bone repair</strong><p>Connect the fibrous scaffold to the bone surface and show the cells at the interface.</p>
-       <div class="between mono"><span>Biomaterials</span><span>01 / 01</span></div>
-      </div>
-      <div class="folio artSheet"><img src="/studio/art/composite-fibre-interface-thumb.webp" loading="lazy" alt=""></div>
-      <div class="comments"><span class="mono">01</span><span class="mono">02</span></div>
-    </div>
+   <div class="caseArt" aria-hidden="true">
+     <div class="caseLayers">
+       <img class="caseBone" src="/studio/atlas/C03-thumb.webp" alt="" loading="lazy" />
+       <img class="caseMat" src="/studio/atlas/B01-thumb.webp" alt="" loading="lazy" />
+       <img class="caseVesicle" src="/studio/atlas/C01.webp" alt="" loading="lazy" />
+       <div class="caseDetail mono">Vesicle</div>
+       <div class="caseFibre mono">Fibre scaffold</div>
+     </div>
+     <img class="casePrint" loading="lazy" src="/studio/art/composite-fibre-interface-thumb.webp" alt="" />
    </div>
   </div>
  </div>
 </section>
-<StudioLibrary />
+<VisualLibrary />
 <Fragment slot="viewer">
 <dialog id="cinema" aria-label="Lattice Visual showreel">
  <div class="filmHead between"><span class="word"><StudioBrand /></span><button id="closeFilm" class="circ" aria-label="Close showreel"><i data-i="X"></i></button></div>
@@ -174,6 +175,6 @@ const organizationJsonLd = {
   import '@/scripts/studio/archive.js';
   import '@/scripts/studio/stage.js';
   import '@/scripts/studio/studio.js';
-  import '@/scripts/studio/library.js';
+  import '@/scripts/studio/visual-library.js';
   import '@/scripts/studio/cinema.js';
 </script>

@@ -38,12 +38,13 @@ const services=[
  ['Posters & slides','Build a clear argument for a conference wall or a lecture hall, with a visual hierarchy that reads at a distance.','antimicrobial-peptide-poster','Posters','Poster or slides']
 ]
 const svcWorks=services.map(e=>by(e[2])),svcBox=$('#serviceList')
+const proof=$('#services .proof'), small=matchMedia('(max-width: 760px)')
 let active=0
 const panels=services.map(([,desc,,cat],i)=>{
  const row=document.createElement('div');row.className='serviceRow'
  row.innerHTML='<button aria-controls="detail'+i+'"></button><div class="serviceInfo" id="detail'+i+'"><p>'+desc+'</p><button class="textAction">View examples '+ic('ArrowUpRight')+'</button></div>'
- const plate=document.createElement('button');plate.className='proofSheet';plate.setAttribute('aria-label','Enlarge '+svcWorks[i].title)
- plate.innerHTML='<img loading="lazy" alt="" src="'+svcWorks[i].thumb+'">'
+ const plate=document.createElement('button');plate.className='samplePlate';plate.setAttribute('aria-label','Enlarge '+svcWorks[i].title)
+ plate.innerHTML='<img loading="lazy" alt="" src="'+svcWorks[i].thumb+'" srcset="'+svcWorks[i].thumb+' 1x, '+svcWorks[i].full+' 2x">'
  plate.onclick=()=>active===i?window.openWork(svcWorks[i].id,svcWorks):service(i)
  $('#samples').appendChild(plate);svcBox.appendChild(row)
  $('button',row).onclick=()=>service(i,active===i&&$('button',row).getAttribute('aria-expanded')==='true')
@@ -57,11 +58,18 @@ function service(i,close=false){
   const b=$('button',row);b.setAttribute('aria-expanded',on)
   b.innerHTML='<span class="mono">'+pad(j+1)+'</span>'+services[j][0]+ic(on?'Minus':'Plus')
   $('.serviceInfo',row).hidden=!on;if(on)appear($('.serviceInfo',row))
-  plate.className='proofSheet '+(i===j?'front':j===(i+1)%panels.length?'behind':'gone')
+  plate.className='samplePlate'+(i===j?' front':'')
+  plate.hidden=i!==j
   plate.tabIndex=i===j?0:-1;plate.setAttribute('aria-hidden',i!==j)
  })
+ $('#samples').classList.toggle('portrait',svcWorks[i].height>svcWorks[i].width)
  $('#proofLabel').textContent=svcWorks[i].title
+ if(small.matches){
+   const detail=$('.serviceInfo',panels[i].row)
+   detail.insertBefore(proof,$('.textAction',detail))
+ }else $('.offer').append(proof)
 }
+small.addEventListener('change',()=>service(active))
 $('#proofZoom').onclick=()=>window.openWork(svcWorks[active].id,svcWorks);service(0)
 const motion=$('.motion')
 function motionMode(s){
@@ -73,10 +81,10 @@ motionMode(query.matches);motion.onclick=()=>motionMode(!root.classList.contains
 query.addEventListener('change',e=>motionMode(e.matches))
 // Process
 const steps=[
- ['Brief','Share your research','Send the manuscript, a sketch or a few notes. We agree on your audience, the central finding and where the image will appear.'],
- ['Composition','Map the story','A first layout sets the viewpoint and reading order. Review the science while the composition is still easy to change.'],
- ['Refinement','Review the details','We refine texture, colour and depth. You check the structures, terminology and emphasis against the research.'],
- ['Delivery','Prepare for publication','We check the labels at final size, then prepare your artwork in the dimensions and formats agreed for your journal or conference.']
+ ['Brief','Share your research','Send your manuscript, sketch or notes. Here the brief is to show how a fibre scaffold brings vesicles to the bone surface.'],
+ ['Composition','Map the story','We place the scaffold between the vesicle and the bone. You review the sequence before we add detail.'],
+ ['Refinement','Review the details','We bring the fibre texture and vesicle into focus. You check their structure, scale and labels against your research.'],
+ ['Delivery','Prepare for publication','We check the labels at publication size and prepare the agreed files. Open the full figure to see how the individual elements fit together.']
 ]
 const stepBox=$('#steps'),stepTxt=$('.stepText'),next=$('#stepNext')
 let phase=0

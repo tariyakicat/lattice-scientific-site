@@ -1,0 +1,110 @@
+---
+import {applications} from '@/lib/applications'
+import {getAllResources,resourceSlug} from '@/lib/resources'
+import '@/styles/atlas.css'
+// Product pages and application examples keep their existing enquiry links.
+const library = {
+  resources:(await getAllResources()).map(resource=>({id:resourceSlug(resource),title:resource.data.title})),
+  applications:applications.map(({id,shortTitle})=>({id,shortTitle}))
+}
+const groups = [
+  ['Particle forms', [
+    ['Folded microsphere','Overlapping sheets curl out from a dense core. Turn the particle to see the ridges and the narrow gaps between folds.','255 161 36'],
+    ['Particle cluster','Highlights trace the outer spheres, while the darker spaces between them reveal how the cluster is packed.','190 205 227'],
+    ['Decorated octahedron','Violet particles stand out from the pale crystal faces. Rotate the model to follow their distribution across the edges.','153 221 164'],
+    ['Faceted prism','The two pointed ends frame an elongated crystal. Turn the prism to inspect its facets and internal detail.','115 187 242']
+  ]],
+  ['Biomaterials', [
+    ['Fibrous scaffold','A three-dimensional web of fibres forms a porous scaffold. Turn it edge-on to compare the thickness of the sheet with the texture of its surface.','28 131 231'],
+    ['Particle-loaded sphere','Gold-coloured particles sit among layers of interwoven fibres. The next model shows the network on its own.','71 208 176'],
+    ['Fibre network','Follow the paths of individual strands through the network. The open spaces reveal the depth of the structure.','89 201 191'],
+    ['Hydrogel network','A translucent volume surrounds a network of connected polymer strands. Rotate the model to trace the links between neighbouring chains.','82 178 238']
+  ]],
+  ['Cells & tissues', [
+    ['Vesicle cutaway','A section through the membrane reveals folded proteins and strands of RNA. Turn the vesicle to inspect its outer surface.','122 91 231'],
+    ['Lipid bilayer','Two leaflets of phospholipids surround a membrane protein. Turn the model to compare the exposed head groups with the tails inside the membrane.','57 153 224'],
+    ['Trabecular bone','A section of bone reveals the open spaces between branching trabeculae. Rotate the block to follow the connections in depth.','226 173 101'],
+    ['Skin repair','A cutaway through the skin shows the wound surface, tissue layers and blood vessels beneath the injury.','222 92 100']
+  ]]
+] as const
+const items = groups.map(([category,entries],g)=>entries.map(([title,summary,glow],n)=>{
+  const id='ABC'[g]+'0'+(n+1)
+  return {id,category,title,summary,glow,thumb:'/studio/models/'+id+'.webp'}
+}))
+const entries=items.flat()
+---
+<section id="library" class="chapter atlas" aria-labelledby="atlasTitle">
+  <script is:inline define:vars={{library}}>window.SCI_LIBRARY=library;</script>
+  <div class="wrap">
+    <div class="atlasHead between">
+      <div>
+        <div class="mono cap"><b></b>Studio collections</div>
+        <h2 id="atlasTitle">Visual library<span>.</span></h2>
+      </div>
+      <button id="atlasSwitch" class="pill outline" aria-pressed="false"><i data-i="LayoutGrid"></i><span>View all {entries.length}</span></button>
+    </div>
+    <div class="atlasGrid" id="atlasGrid" data-items={JSON.stringify(entries)}>
+      {items.map((set,group) => (
+        <article class="atlasGroup" data-set={group} style={'--glow:'+set[0].glow}>
+          <button class="atlasOpen" aria-label={'Explore '+set[0].category} aria-haspopup="dialog">
+            <span class="atlasArt" aria-hidden="true">
+              <img class="show" loading="lazy" decoding="async" src={set[0].thumb} alt="" draggable="false"/>
+            </span>
+            <span class="atlasName"><strong>{set[0].category}</strong><i data-i="ArrowUpRight"></i></span>
+          </button>
+          <div class="atlasPicks" role="group" aria-label={set[0].category+' previews'}>
+            {set.map((item,i)=><button title={item.title} aria-label={item.title} data-code={item.id} aria-pressed={i===0?'true':'false'}>
+              <img src={item.thumb} loading="lazy" alt="" draggable="false" />
+            </button>)}
+          </div>
+          <div class="atlasAll" hidden>
+            {set.map((item)=><button class="atlasTile" aria-haspopup="dialog" style={'--glow:'+item.glow}>
+              <img loading="lazy" src={item.thumb} alt="" />
+              <span><small class="mono">{item.id}</small>{item.title}</span>
+            </button>)}
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="atlasFoot">
+      <div class="atlasHint"><button hidden class="circ" id="atlasMotion" aria-label="Pause previews"><i data-i="Pause"></i></button><span id="atlasHint">Select a model to explore it in detail.</span></div>
+      <button class="textAction" data-brief>Start a project <i data-i="ArrowRight"></i></button>
+    </div>
+  </div>
+  <dialog id="modelRoom" aria-labelledby="modelName">
+    <div class="modelBar between">
+      <button class="modelBack"><i data-i="ArrowLeft"></i>Visual library</button>
+      <button class="circ" id="modelClose" aria-label="Close model"><i data-i="X"></i></button>
+    </div>
+    <div class="modelMain">
+      <div class="modelMedia">
+        <div class="modelWindow" tabindex="0" role="group" aria-label="3D model viewer. Drag to rotate, use the arrow keys to turn or press space to pause.">
+          <img alt="" draggable="false" id="modelPoster"/>
+        </div>
+        <div class="modelTools3d" role="group" aria-label="Model controls">
+          <button id="modelPlay" class="circ" aria-label="Pause model"><i data-i="Pause"></i></button>
+          <button id="modelOut" class="circ" title="Zoom out" aria-label="Zoom out"><i data-i="Minus"></i></button>
+          <output class="mono" id="modelScale" aria-label="Magnification">100%</output>
+          <button id="modelIn" class="circ" title="Zoom in" aria-label="Zoom in"><i data-i="Plus"></i></button>
+          <button id="modelReset" class="circ" title="Reset view" aria-label="Reset view"><i data-i="RotateCcw"></i></button>
+        </div>
+      </div>
+      <article class="modelCaption">
+        <div aria-live="polite">
+          <div class="mono cap"><b></b><span id="modelCategory"></span></div>
+          <h2 id="modelName"></h2>
+          <p id="modelSummary"></p>
+        </div>
+        <div class="modelBackground" role="group" aria-label="Model background">
+          <button aria-pressed="true">Dark</button><button aria-pressed="false">Paper</button>
+        </div>
+        <button class="pill orange" id="modelBrief">Use as reference <i data-i="ArrowUpRight"></i></button>
+      </article>
+    </div>
+    <div class="modelBar between">
+      <button class="modelBack" id="modelPrev"><i data-i="ArrowLeft"></i>Previous</button>
+      <div id="modelCount" class="mono"></div>
+      <button class="modelBack" id="modelNext">Next<i data-i="ArrowRight"></i></button>
+    </div>
+  </dialog>
+</section>
