@@ -3774,12 +3774,22 @@ textarea {
 
 /* Keep the access badge clear of both example figures, even when zoomed on hover. */
 :is([data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-card-media img {
-  padding: 2% 0;
+  position: absolute;
+  inset: 0;
+  padding: 2%;
 }
-[data-resource-slug="graphical-abstract-starter"] .resource-card-badge {
-  top: auto;
-  bottom: 18%;
-  right: 0.35rem;
+:is([data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-card-media {
+  overflow: visible;
+}
+:is([data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-card-badge {
+  top: calc(100% + 1rem);
+  right: 1rem;
+  padding: 0.28rem 0.6rem;
+  box-shadow: none;
+}
+:is([data-resource-slug="graphical-abstract-starter"], [data-resource-slug="research-poster-grid"]) .resource-type {
+  align-self: flex-start;
+  max-width: calc(100% - 3.5rem);
 }
 .resource-card-badge.is-free {
   background: #238765;

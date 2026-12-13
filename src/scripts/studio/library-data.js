@@ -60,9 +60,9 @@ window.SCI_LIBRARY = {
       "summary": "Editable three-stage layout for your own graphical abstract.",
       "category": "Templates",
       "url": "/resources/graphical-abstract-starter/",
-      "image": "/studio/library/resources-graphical-abstract-starter.webp?v=6b2247c7",
-      "width": 1200,
-      "height": 800,
+      "image": "/studio/library/resources-graphical-abstract-starter.webp?v=5f7f6831",
+      "width": 920,
+      "height": 502,
       "date": "2026-06-15",
       "fileType": "SVG",
       "price": null,
@@ -77,7 +77,7 @@ window.SCI_LIBRARY = {
         "Research figures",
         "Presentations"
       ],
-      "alt": "Graphical abstract example with feed water, a porous membrane and the permeate shown from left to right.",
+      "alt": "Three-panel graphical abstract showing the study of polysaccharides from Eucommia leaves.",
       "example": true
     },
     {
@@ -86,9 +86,9 @@ window.SCI_LIBRARY = {
       "summary": "Editable three-column poster grid for your own figures and text.",
       "category": "Templates",
       "url": "/resources/research-poster-grid/",
-      "image": "/studio/library/resources-research-poster-grid.webp?v=70f672db",
-      "width": 720,
-      "height": 960,
+      "image": "/studio/library/resources-research-poster-grid.webp?v=dcb8167e",
+      "width": 920,
+      "height": 1301,
       "date": "2026-06-10",
       "fileType": "SVG",
       "price": null,
@@ -103,7 +103,7 @@ window.SCI_LIBRARY = {
         "Research figures",
         "Presentations"
       ],
-      "alt": "Coral reef poster example with three columns showing structure, water flow and habitat.",
+      "alt": "Research poster on antimicrobial peptides from the black soldier fly, organised around three study aims.",
       "example": true
     },
     {
