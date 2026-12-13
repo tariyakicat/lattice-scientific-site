@@ -1,16 +1,15 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import PostCard from "@/components/blog/PostCard.astro";
-import { blogCategories } from "@/lib/blog-categories";
-import { allBlogTags, blogTagSlug, blogUrl, getAllBlogPosts } from "@/lib/blog";
+import { Image } from "astro:assets";
+import StudioLayout from "@/layouts/StudioLayout.astro";
+import StoryRow from "@/components/blog/StoryRow.astro";
+import { blogUrl, getAllBlogPosts, postCategorySlug, readingTime } from "@/lib/blog";
 
 const posts = await getAllBlogPosts();
-const PAGE_SIZE = 9;
-const featured = posts.find((post) => post.data.featured) ?? posts[0];
-const gridPosts = posts.filter((post) => post.id !== featured?.id).slice(0, PAGE_SIZE - 1);
-const pagePosts = featured ? [featured, ...gridPosts] : gridPosts;
-const nextPage = posts.length > PAGE_SIZE ? "/blog/page/2/" : undefined;
-const tags = allBlogTags(posts);
+const [featured] = posts;
+const categories = new Map(posts.map((post) => [postCategorySlug(post), post.data.category]));
+const date = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
 const canonical = new URL("/blog/", Astro.site).href;
 const jsonLd = [
   {
@@ -32,69 +31,67 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title="Illustration & Visual Communication Blog | Lattice Visual" description="Practical guides to graphical abstracts, scientific posters, medical illustration, and clearer research communication." canonical="/blog/" image={featured?.data.ogImage?.src ?? featured?.data.heroImage.src} {jsonLd} next={nextPage}>
-  <header class="blog-index-hero">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
-    <div><p class="section-label">Field notes for visual communication</p><h1>Blog</h1></div>
-    <p>Practical guidance on illustration, information design and visual storytelling, from scientific figures to educational and health communication.</p>
-  </header>
-
-  <aside class="application-callout"><p>Looking for ideas beyond a research figure? Explore three worked examples for health education, plant biology lessons and environmental technology.</p><a href="/applications/">See the application examples →</a></aside>
-
-  <div data-blog-index>
-    {featured && <section class="blog-featured" aria-labelledby="featured-article-title"><p class="section-label" id="featured-article-title">Featured article</p><PostCard post={featured} featured /></section>}
-
-    <section class="blog-index" aria-labelledby="latest-articles-title">
-      <div class="blog-index-heading"><div><p class="section-label">Browse the library</p><h2 id="latest-articles-title">Latest articles</h2></div><p><strong data-blog-results>{pagePosts.length}</strong> articles</p></div>
-      <div class="blog-filter-row" aria-label="Filter blog posts">
-        <button type="button" class="is-active" data-blog-filter="all" aria-pressed="true">All</button>
-        {blogCategories.map((category) => <button type="button" data-blog-filter={category.slug} aria-pressed="false">{category.name}</button>)}
-        {tags.map((tag) => <button type="button" data-blog-tag={blogTagSlug(tag.name)} aria-pressed="false">#{tag.name}</button>)}
+<StudioLayout
+  mode="listPage"
+  title="Illustration & Visual Communication Blog | Lattice Visual"
+  description="Practical guides to graphical abstracts, scientific posters, medical illustration, and clearer research communication."
+  canonical="/blog/"
+  image={featured?.data.ogImage?.src ?? featured?.data.heroImage.src}
+  jsonLd={jsonLd}
+>
+  <section id="blog" class="chapter paper" aria-labelledby="blogTitle">
+    <div class="wrap">
+      <div class="blogHead">
+        <div>
+          <div class="mono cap"><b></b>Studio notes</div>
+          <h1 id="blogTitle">Blog<span>.</span></h1>
+        </div>
+        <div class="findPosts" role="search">
+          <label class="searchPosts">
+            <svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke="currentColor">
+              <circle cx="10" cy="10" r="7.5"></circle><path d="M16 16l5.5 5.5"></path>
+            </svg>
+            <input type="search" id="blogQuery" placeholder="Search articles" aria-label="Search articles" />
+          </label>
+          <label class="topicPick">
+            <select aria-label="Filter blog by topic" id="blogTopic">
+              <option value="">All topics</option>
+              {Array.from(categories, ([slug, name]) => <option value={slug}>{name}</option>)}
+            </select>
+            <i data-i="ChevronDown"></i>
+          </label>
+        </div>
       </div>
-      <div class="blog-card-grid">{gridPosts.map((post) => <PostCard {post} />)}</div>
-      {nextPage && <nav class="blog-pagination" aria-label="Blog pagination"><a href={nextPage}>Older articles <span aria-hidden="true">→</span></a></nav>}
-      <div class="blog-empty" data-blog-empty hidden><h2>No articles match this filter yet.</h2><button type="button" data-blog-reset>Show all articles</button></div>
-    </section>
-  </div>
-</BaseLayout>
-
-<script>
-  const root = document.querySelector<HTMLElement>("[data-blog-index]");
-  if (root) {
-    const cards = [...root.querySelectorAll<HTMLElement>("[data-blog-card]")];
-    const categoryButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-blog-filter]")];
-    const tagButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-blog-tag]")];
-    const count = root.querySelector<HTMLElement>("[data-blog-results]");
-    const empty = root.querySelector<HTMLElement>("[data-blog-empty]");
-    const featuredSection = root.querySelector<HTMLElement>(".blog-featured");
-    const params = new URL(window.location.href).searchParams;
-    let activeCategory = params.get("category") ?? "all";
-    let activeTag = params.get("tag") ?? "";
-
-    const apply = () => {
-      let visible = 0;
-      cards.forEach((card) => {
-        const categoriesMatch = activeCategory === "all" || card.dataset.category === activeCategory;
-        const tagsMatch = !activeTag || (card.dataset.tags ?? "").split("|").some((tag) => tag.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === activeTag);
-        card.hidden = !(categoriesMatch && tagsMatch);
-        if (!card.hidden) visible += 1;
-      });
-      if (featuredSection) {
-        const featuredCard = featuredSection.querySelector<HTMLElement>("[data-blog-card]");
-        featuredSection.hidden = featuredCard?.hidden ?? false;
-      }
-      categoryButtons.forEach((button) => { const selected = button.dataset.blogFilter === activeCategory; button.classList.toggle("is-active", selected); button.setAttribute("aria-pressed", String(selected)); });
-      tagButtons.forEach((button) => { const selected = button.dataset.blogTag === activeTag; button.classList.toggle("is-active", selected); button.setAttribute("aria-pressed", String(selected)); });
-      if (count) count.textContent = String(visible);
-      if (empty) empty.hidden = visible !== 0;
-      const url = new URL(window.location.href);
-      activeCategory === "all" ? url.searchParams.delete("category") : url.searchParams.set("category", activeCategory);
-      activeTag ? url.searchParams.set("tag", activeTag) : url.searchParams.delete("tag");
-      history.replaceState({}, "", url);
-    };
-    categoryButtons.forEach((button) => button.addEventListener("click", () => { activeCategory = button.dataset.blogFilter ?? "all"; apply(); }));
-    tagButtons.forEach((button) => button.addEventListener("click", () => { activeTag = activeTag === button.dataset.blogTag ? "" : button.dataset.blogTag ?? ""; apply(); }));
-    root.querySelector("[data-blog-reset]")?.addEventListener("click", () => { activeCategory = "all"; activeTag = ""; apply(); });
-    apply();
-  }
-</script>
+      <div id="leadPost">
+        {featured && (
+          <a class="leadArticle" href={blogUrl(featured)}>
+            <div class="leadArt">
+              <Image src={featured.data.heroImage} alt={featured.data.heroAlt} widths={[560, 900, 1320]} sizes="(max-width: 720px) 80vw, 38vw" loading="eager" />
+            </div>
+            <div class="leadCopy">
+              <div class="articleMeta mono">
+                <span>{featured.data.category}</span>
+                <time datetime={featured.data.datePublished.toISOString().slice(0, 10)}>{date.format(featured.data.datePublished)}</time>
+                <span>{readingTime(featured).label}</span>
+              </div>
+              <h2>{featured.data.title}</h2>
+              <p>{featured.data.description}</p>
+              <span class="pill black">Read article <i data-i="ArrowRight"></i></span>
+            </div>
+          </a>
+        )}
+      </div>
+      <div class="archiveHeading between">
+        <div class="mono cap"><b></b><span id="indexLabel">Article index</span></div>
+        <span class="mono" id="blogCount" role="status">{posts.length} {posts.length === 1 ? "article" : "articles"}</span>
+      </div>
+      <div id="articleRows">
+        {posts.map((post) => <StoryRow post={post} featured={post === featured} />)}
+      </div>
+      <div class="noEntries" hidden>
+        <h3>No articles found</h3>
+        <button id="clearPosts" class="textAction">Clear search and filters <i data-i="RefreshCcw"></i></button>
+      </div>
+    </div>
+  </section>
+</StudioLayout>

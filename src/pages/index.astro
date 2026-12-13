@@ -1,17 +1,187 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import Hero from '@/components/Hero.astro';
-import ServiceCases from '@/components/ServiceCases.astro';
-import SelectedWork from '@/components/SelectedWork.astro';
-import Process from '@/components/Process.astro';
-import ProjectEnquiry from '@/components/ProjectEnquiry.astro';
-import '@/styles/scientific-home.css';
+import StudioLayout from '@/layouts/StudioLayout.astro';
+import StudioBrand from '@/components/StudioBrand.astro';
+
 const description = 'Custom graphical abstracts, mechanism diagrams and scientific illustrations for research communication. Explore our work and discuss your next figure.';
 const organizationJsonLd = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Lattice Visual',
   url: new URL('/', Astro.site).href, email: 'contact@latticevisual.com', description,
 };
 ---
-<BaseLayout title="Lattice Visual — Scientific Illustration" {description} jsonLd={organizationJsonLd} scientificHome>
-  <Hero /><ServiceCases /><SelectedWork /><Process /><ProjectEnquiry />
-</BaseLayout>
+<StudioLayout title="Lattice Visual — Scientific Illustration" {description} jsonLd={organizationJsonLd}>
+<section id="cover" aria-labelledby="heading">
+ <div class="scope" id="scope">
+   <div class="track" hidden aria-hidden="true">
+    <img class="plate selected" src="/studio/assets/field-0.webp" alt="" draggable="false">
+    <img class="plate" src="/studio/assets/field-1.webp" alt="" draggable="false">
+    <img class="plate" src="/studio/assets/field-2.webp" alt="" draggable="false">
+   </div>
+   <div class="aura" aria-hidden="true"></div>
+   <canvas id="orbit" tabindex="0" aria-label="3D study. Drag to rotate, use the arrow keys to turn, or press space to pause." role="group"></canvas>
+   <canvas id="backup" hidden aria-hidden="true"></canvas>
+ </div>
+ <div class="wrap coverBody" id="home">
+   <div class="intro">
+     <p class="mono identity"><span class="spectrum"></span>Scientific illustration studio</p>
+     <h1 id="heading">Science,<br>made visible<span>.</span></h1>
+     <p class="lead">From neurons to nanomaterials, we turn research into figures and graphical abstracts.</p>
+     <div class="heroButtons"><a class="pill orange" href="#work">Explore work <i data-i="ArrowDownRight"></i></a>
+        <button class="playReel"><span class="playIcon"><i data-i="Play"></i></span>Play showreel</button>
+     </div>
+   </div>
+   <div class="base">
+    <a href="#lab" class="mono scroll"><i data-i="ArrowDown"></i>Scroll to explore</a>
+    <div class="selection" role="group" aria-label="Interactive 3D studies">
+     <div class="specimen">
+       <div class="mono" id="plateNum">3D Study 01 / 06</div>
+       <div id="plateTitle">Carbon nanotube</div>
+     </div>
+     <div class="strip">
+       <button aria-label="Carbon nanotube" title="Carbon nanotube" data-frame="0" aria-pressed="true"><canvas width="192" height="140" aria-hidden="true"></canvas></button>
+       <button aria-label="Neuron" title="Neuron" data-frame="1" aria-pressed="false"><canvas width="192" height="140" aria-hidden="true"></canvas></button>
+       <button aria-label="Gold nanocrystal" title="Gold nanocrystal" data-frame="2" aria-pressed="false"><canvas width="192" height="140" aria-hidden="true"></canvas></button>
+       <button aria-label="DNA helix" title="DNA helix" data-frame="3" aria-pressed="false"><canvas width="192" height="140" aria-hidden="true"></canvas></button>
+       <button aria-label="Layered nanosheets" title="Layered nanosheets" data-frame="4" aria-pressed="false"><canvas width="192" height="140" aria-hidden="true"></canvas></button>
+       <button aria-label="Red blood cells" title="Red blood cells" data-frame="5" aria-pressed="false"><canvas width="192" height="140" aria-hidden="true"></canvas></button>
+     </div>
+     <div class="modelTools">
+       <span class="orbitHint mono"><i data-i="Rotate3d"></i> Drag to rotate</span>
+       <button class="circ" id="closer" aria-label="Zoom in" title="Zoom in" aria-pressed="false"><i data-i="Plus"></i></button>
+       <button class="circ" id="homePose" aria-label="Reset model" title="Reset model"><i data-i="RotateCcw"></i></button>
+       <button class="circ" id="run" aria-label="Pause 3D studies" title="Pause 3D studies">
+        <svg aria-hidden="true" class="timer" viewBox="0 0 48 48"><circle id="elapsed" cx="24" cy="24" r="23.25" fill="none" stroke-width="1.6" pathLength="1" stroke-dasharray="1"/></svg>
+        <span><i data-i="Pause"></i></span>
+       </button>
+     </div>
+    </div>
+   </div>
+ </div>
+</section>
+<section id="lab" class="chapter" aria-label="3D Lab">
+ <div class="showFloor">
+  <section class="exhibition wrap" aria-label="Interactive scientific models" aria-roledescription="carousel">
+   <div class="labStage">
+    <div class="labType">
+     <div class="mono cap"><b></b>3D Lab<span id="exSeries"></span></div>
+     <div class="currentStudy" aria-live="off"><h2 id="exTitle"></h2><p id="modelDesc"></p></div>
+     <div class="parameter">
+      <div class="readingValue"><label id="paramName" for="amount"></label><span class="mono" id="percentage" aria-hidden="true"></span></div>
+      <input id="amount" type="range" min="0" max="100" step="1">
+     </div>
+     <div class="labActions">
+      <button id="split" class="pill orange"></button>
+      <button id="inspect3d" class="pill outline" aria-label="Full screen" title="Full screen"><i data-i="Maximize2"></i><span>Full screen</span></button>
+     </div>
+    </div>
+    <div id="sculptures">
+     <div class="floorLight" aria-hidden="true"></div>
+     <div class="dial" aria-hidden="true"></div>
+     <canvas id="objects" tabindex="0" role="group" aria-label="Drag to rotate the model"></canvas>
+     <span class="mono turnNote"><i data-i="Rotate3d"></i>Drag to rotate</span>
+     <div class="scopeTools">
+      <button class="circ" id="enlarge" aria-label="Zoom in on model" title="Zoom in"><i data-i="Plus"></i></button>
+      <button class="circ" id="reduce" aria-label="Zoom out from model" title="Zoom out"><i data-i="Minus"></i></button>
+      <button class="circ" id="poseReset" title="Reset model view" aria-label="Reset model view"><i data-i="RotateCcw"></i></button>
+     </div>
+    </div>
+   </div>
+   <div class="labFoot">
+    <div class="indicators" aria-label="Choose a model" role="group"></div>
+    <div class="exControls">
+     <button class="circ" id="exPrev" title="Previous model" aria-label="Previous model"><i data-i="ArrowLeft"></i></button>
+     <button class="circ" id="exPlay" aria-label="Pause model carousel"><i data-i="Pause"></i></button>
+     <button class="circ" id="exNext" title="Next model" aria-label="Next model"><i data-i="ArrowRight"></i></button>
+    </div>
+   </div>
+  </section>
+ </div>
+</section>
+<dialog id="studyDialog" aria-label="3D Lab model viewer">
+ <div class="studyBar between wrap"><div class="mono cap"><b></b>3D Lab</div><button class="circ" id="exClose" aria-label="Close model viewer"><i data-i="X"></i></button></div>
+ <div id="studyMount"></div>
+</dialog>
+
+<section id="work" aria-labelledby="selectedTitle" class="chapter filtered">
+ <div class="wrap workTop between" id="selected-work">
+   <div><div class="mono cap"><b></b>Portfolio</div><h2 id="selectedTitle">Selected work<span>.</span></h2></div>
+   <div class="workFilters" role="group" aria-label="Selected collections">
+     <button aria-pressed="true" data-collection="highlights">Featured</button>
+     <button aria-pressed="false" data-collection="diagrams">Mechanisms</button>
+     <button aria-pressed="false" data-collection="materials">Materials</button>
+     <button aria-pressed="false" data-collection="panels">Multi-panel</button>
+   </div>
+   <button class="pill outline" data-archive><i data-i="LayoutGrid"></i>View all 85</button>
+ </div>
+ <div class="wrap prints">
+    <div id="printGrid"></div>
+    <div class="printPaging"><span class="mono" id="printCount"></span><button class="pill outline" id="printsMore"></button></div>
+ </div>
+</section>
+<section id="services" class="chapter paper">
+ <div class="wrap">
+   <div class="mono cap"><b></b>Services</div>
+   <div class="offer">
+    <div class="offerLeft"><h2>What we do<span>.</span></h2><div id="serviceList"></div></div>
+    <div class="proof">
+     <div class="plinth" id="samples"></div>
+     <div class="proofBar between"><span class="mono" id="proofLabel"></span><button class="circ" id="proofZoom" aria-label="Open example"><i data-i="Maximize2"></i></button></div>
+    </div>
+   </div>
+ </div>
+</section>
+<section id="process" class="chapter paper">
+ <div class="wrap">
+  <div class="mono cap"><b></b>Process</div>
+  <div class="between processIntro"><h2>From paper to picture<span>.</span></h2><button class="pill black" data-brief>Start a project <i data-i="ArrowUpRight"></i></button></div>
+  <div id="steps" role="group" aria-label="Stages of a project"></div>
+  <div class="stepContent" data-step="0">
+   <div class="stepText" aria-live="polite"><div class="mono"></div><h3></h3><p></p><button class="textAction" id="stepNext"></button></div>
+   <div class="sheets" aria-hidden="true">
+    <div class="stack">
+      <div class="folio blueprint"><div></div></div>
+      <div class="folio brief">
+       <div class="between mono"><span>Figure brief</span><svg><use href="#mark"/></svg></div>
+       <strong>Bone repair</strong><p>Connect the fibrous scaffold to the bone surface and show the cells at the interface.</p>
+       <div class="between mono"><span>Biomaterials</span><span>01 / 01</span></div>
+      </div>
+      <div class="folio artSheet"><img src="/studio/art/composite-fibre-interface-thumb.webp" loading="lazy" alt=""></div>
+      <div class="comments"><span class="mono">01</span><span class="mono">02</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="library" class="chapter paper">
+ <div class="wrap">
+  <div class="mono cap"><b></b>Studio resources</div>
+  <div class="between libHead">
+   <h2>Library<span>.</span></h2>
+   <div class="libTabs" role="group" aria-label="Library categories"><button data-key="resources">Resources</button><button data-key="applications">Applications</button></div>
+  </div>
+  <div id="posts"></div><button class="textAction" id="libMore"></button>
+ </div>
+</section>
+<Fragment slot="viewer">
+<dialog id="cinema" aria-label="Lattice Visual showreel">
+ <div class="filmHead between"><span class="word"><StudioBrand /></span><button id="closeFilm" class="circ" aria-label="Close showreel"><i data-i="X"></i></button></div>
+ <div id="sequence"></div>
+ <div class="filmControl">
+  <input id="scrub" type="range" aria-label="Showreel timeline" min="0" max="34" step="0.02" value="0">
+  <div class="between">
+   <button id="toggleFilm" class="circ" aria-label="Pause showreel"><i data-i="Pause"></i></button><span class="mono" id="time">00:00 / 00:34</span>
+   <span class="mono" id="filmSection"></span>
+   <button class="circ" id="fill" aria-label="Fullscreen"><i data-i="Maximize"></i></button>
+  </div>
+ </div>
+</dialog>
+</Fragment>
+</StudioLayout>
+
+<script>
+  import '@/scripts/studio/gallery-data.js';
+  import '@/scripts/studio/library-data.js';
+  import '@/scripts/studio/archive.js';
+  import '@/scripts/studio/stage.js';
+  import '@/scripts/studio/studio.js';
+  import '@/scripts/studio/cinema.js';
+</script>

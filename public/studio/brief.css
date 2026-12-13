@@ -1,0 +1,268 @@
+dialog.lv-brief {
+  --paper: #f6f5f1;
+  --ink: #0b0c0c;
+  --orange: #ff5a25;
+  --line: #d5d4ce;
+  --gutter: clamp(22px, 4vw, 52px);
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 610px);
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  box-shadow: -18px 0 75px rgb(0 0 0 / 19%);
+}
+.lv-brief::backdrop {
+  background: rgb(4 5 6 / 64%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.lv-brief [hidden] { display: none !important; }
+.lv-brief .lv-brief__sheet {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.lv-brief .lv-brief__bar,
+.lv-brief .lv-brief__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: static;
+  width: 100%;
+  padding-inline: var(--gutter);
+  margin: 0;
+  background: var(--paper);
+  color: inherit;
+}
+.lv-brief .lv-brief__bar {
+  border-bottom: 1px solid var(--line);
+  padding-block: max(14px, env(safe-area-inset-top)) 14px;
+}
+.lv-brief .lv-brief__eyebrow,
+.lv-brief .lv-brief__micro,
+.lv-brief .lv-brief__review dt {
+  font-family: var(--mono, monospace);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.lv-brief .lv-brief__eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+.lv-brief .lv-brief__eyebrow svg { color: var(--orange); }
+.lv-brief button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 0;
+  margin: 0;
+  border-radius: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  transition: background-color .2s, color .2s;
+}
+.lv-brief button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.lv-brief .lv-brief__close,
+.lv-brief [data-remove] {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.lv-brief .lv-brief__close:hover, .lv-brief [data-remove]:hover { color: var(--paper); background: var(--ink); }
+.lv-brief .lv-brief__scroll {
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b7b6b2 var(--paper);
+  padding: clamp(28px, 5.5vh, 62px) var(--gutter) 36px;
+}
+.lv-brief h2#lv-brief-title {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: clamp(38px, 7vw, 62px);
+  line-height: 1.01;
+  font-weight: 500;
+  letter-spacing: -.058em;
+  text-transform: none;
+  outline: 0;
+}
+.lv-brief .lv-brief__period { color: var(--orange); }
+.lv-brief #lv-brief-help {
+  max-width: 42ch;
+  margin: 14px 0 clamp(24px, 4.5vh, 40px);
+  font: inherit;
+  color: #575952;
+  font-size: 15px;
+  line-height: 1.48;
+  letter-spacing: -.012em;
+}
+.lv-brief #lv-brief-editor {
+  display: grid;
+  gap: 25px;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lv-brief .lv-brief__reference {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 3px solid var(--orange);
+  background: #ebeae5;
+  padding: 13px 12px 13px 16px;
+}
+.lv-brief .lv-brief__micro { color: #565850; font-size: 10px; }
+.lv-brief [data-reference] {
+  margin: 4px 0 0;
+  font: inherit;
+  line-height: 1.25;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.lv-brief [data-remove] { border: 0; }
+.lv-brief .lv-brief__pair { display: grid; gap: 18px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.lv-brief .lv-brief__field {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  line-height: 1.3;
+}
+.lv-brief .lv-brief__optional { font-weight: 400; color: #66685e; }
+.lv-brief .lv-brief__select { position: relative; display: block; min-width: 0; }
+.lv-brief .lv-brief__select svg {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.lv-brief .lv-brief__field :is(input, textarea, select) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 50px;
+  margin: 0;
+  border: 1px solid #c9c9c2;
+  border-radius: 7px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -.012em;
+  line-height: 1.45;
+  background: #fcfcf9;
+  outline: 0;
+  box-shadow: none;
+}
+.lv-brief .lv-brief__field :is(input, textarea, select):focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.lv-brief .lv-brief__field ::placeholder,
+.lv-brief .lv-brief__field select:invalid { color: #72736c; opacity: 1; }
+.lv-brief .lv-brief__field select {
+  appearance: none;
+  padding-right: 35px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.lv-brief .lv-brief__field option { color: var(--ink); }
+.lv-brief .lv-brief__field textarea { resize: vertical; min-height: 138px; }
+.lv-brief .lv-brief__review { margin: 0; border-top: 1px solid var(--line); }
+.lv-brief .lv-brief__review dt { margin: 0 0 6px; padding-top: 18px; color: #62645b; }
+.lv-brief .lv-brief__review dd {
+  margin: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: -.02em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lv-brief .lv-brief__footer {
+  flex-wrap: wrap;
+  padding-block: 20px max(20px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+.lv-brief .lv-brief__primary {
+  flex: 1 1 auto;
+  padding: 0 22px;
+  min-height: 56px;
+  border-radius: 7px;
+  gap: 12px;
+  justify-content: space-between;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -.02em;
+}
+.lv-brief .lv-brief__primary:hover { color: var(--paper); background: var(--ink); }
+.lv-brief .lv-brief__back { min-height: 44px; gap: 6px; padding-right: 14px; font-size: 15px; }
+.lv-brief .lv-brief__back:hover { text-decoration: underline; }
+.lv-brief .lv-brief__status { flex-basis: 100%; color: #55574f; font-size: 13px; line-height: 1.3; }
+.lv-brief .lv-brief__status:empty { display: none; }
+@media (max-width: 520px) {
+  .lv-brief .lv-brief__pair { grid-template-columns: minmax(0, 1fr); }
+  .lv-brief #lv-brief-editor { gap: 18px; }
+  .lv-brief .lv-brief__primary { padding: 0 14px; min-height: 50px; font-size: 16px; }
+  .lv-brief .lv-brief__back { padding-right: 0; }
+  .lv-brief .lv-brief__footer { padding-block: 13px max(13px, env(safe-area-inset-bottom)); }
+}
+@media (max-height: 640px) {
+  .lv-brief .lv-brief__bar { padding-block: 7px; }
+  .lv-brief .lv-brief__scroll { padding-block: 22px; }
+  .lv-brief .lv-brief__footer { padding-block: 10px max(10px, env(safe-area-inset-bottom)); }
+  .lv-brief .lv-brief__primary { min-height: 46px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.lv-brief[open] { animation: lv-brief-enter .42s cubic-bezier(.2,.85,.24,1) both; }
+  .lv-brief[open]::backdrop { animation: lv-brief-dim .3s both; }
+  @keyframes lv-brief-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes lv-brief-dim { from { opacity: 0; } to { opacity: 1; } }
+}
+.lv-brief .lv-brief__field input[type="file"] { padding: 9px; font-size: 14px; cursor: pointer; }
+.lv-brief input::file-selector-button {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 7px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.lv-brief [data-clear] { justify-self: start; margin-top: -15px; }
+.lv-brief button:disabled { opacity: .6; cursor: wait; }
+.lv-brief .lv-brief__status { overflow-wrap: anywhere; }
+.lv-brief .lv-brief__reference > div { min-width: 0; }

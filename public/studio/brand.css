@@ -1,0 +1,20 @@
+.studio-logo {
+  height: auto;
+  width: clamp(120px, 10.2vw, 158px);
+  filter: url("#brand-on-dark");
+}
+.last .studio-logo, .filmHead .studio-logo { width: 115px; }
+.last { flex-wrap: wrap; gap: 24px min(2.5vw, 42px); }
+#selected-work { scroll-margin-top: 34px; }
+@media (max-width: 1024px) {
+  .last .word, .last span { flex-basis: 45%; }
+  .last span { margin: 0 0 0 auto; text-align: right; }
+  .last .word { justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  .studio-logo, .last .studio-logo, .filmHead .studio-logo { width: 102px; }
+  .last { gap: 20px 16px; }
+}
+@media (max-width: 365px) {
+  .nav .studio-logo { width: 89px; }
+}

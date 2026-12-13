@@ -1,0 +1,30 @@
+---
+import { blogTagSlug, blogUrl, postCategorySlug, readingTime, type BlogEntry } from "@/lib/blog";
+
+interface Props {
+  post: BlogEntry;
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+const { category, datePublished, description, tags, title, tldr } = post.data;
+const date = datePublished.toLocaleDateString("en-GB", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
+---
+
+<a
+  class="storyRow"
+  href={blogUrl(post)}
+  data-category={postCategorySlug(post)}
+  data-tags={tags.map(blogTagSlug).join(" ")}
+  data-keywords={[title, description, category, tldr, ...tags].join(" ")}
+  data-featured={featured || undefined}
+  hidden={featured}
+>
+  <time class="mono" datetime={datePublished.toISOString().slice(0, 10)}>{date}</time>
+  <strong>{title}</strong>
+  <span class="topicName">{category}</span>
+  <span class="duration">{readingTime(post).label}</span>
+  <i data-i="ArrowUpRight"></i>
+</a>

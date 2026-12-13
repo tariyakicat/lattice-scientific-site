@@ -1,0 +1,88 @@
+---
+import BaseHead from "@/components/BaseHead.astro";
+import StudioBrand from "@/components/StudioBrand.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  mode?: 'listPage' | 'singlePage';
+  image?: string;
+  canonical?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  headType?: "website" | "article";
+  prev?: string;
+  next?: string;
+}
+const {mode, headType, ...metadata} = Astro.props;
+const home = mode ? "/" : "";
+const styles = mode
+  ? ["stage", "brief", "blog"]
+  : ["stage", "archive", "brief", "orbit", "deck", "lab"];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead {...metadata} type={headType} />
+    <meta name="theme-color" content="#060707" />
+    <link rel="preload" href="/studio/assets/geist.woff2" as="font" crossorigin />
+    {styles.map(name => <link rel="stylesheet" href={`/studio/${name}.css`} />)}
+    <link rel="stylesheet" href="/studio/brand.css" />
+    <script is:inline src="/studio/assets/marks.js"></script>
+    <script defer is:inline src="/studio/brief.js"></script>
+    {mode && <script defer is:inline src="/studio/journal.js"></script>}
+  </head>
+  <body id="top" class:list={[mode && "journalPage",mode]}>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <!-- Keep the blue ink and transparent pixels of the supplied logo, reversing the dark ink on black. -->
+        <filter id="brand-on-dark" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="
+            0.55 0 -1 0 1.035
+            0 0.97 -1 0 1.045
+            0 0 0 0 1
+            0 0 0 1 0" />
+        </filter>
+        <symbol id="mark" viewBox="0 0 50 55">
+          <path fill="currentColor" d="M7 7.6 25.4.2 43 7.4 25.4 16zM0 11.6l21.5 11.2v14.7l-11.6-7V45L0 39.1zM12.5 39.2l9 5.2v8.3l-9-5.6zM26.5 42.5 43.1 33.6V15.3L50 11.6V39l-8.8 4.7v2.7L26.5 55z"/>
+          <path fill="#095cff" d="M28.2 22.2 41 15.7V32L28.2 38.7z"/>
+        </symbol>
+      </defs>
+    </svg>
+    <a href={mode ? "#journalMain" : "#work"} class="skip">{mode ? "Skip to content" : "Skip to selected work"}</a>
+    <header class:list={["header",mode && "solid"]}>
+      <div class="wrap nav">
+        <a class="word" href={mode ? "/" : "#top"} aria-label="Lattice Visual home"><StudioBrand /></a>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href={home+"#lab"}>3D Lab<span class="redDot"></span></a>
+          <a href={home+"#work"}>Work</a>
+          <a href={home+"#services"}>Services</a>
+          <a href={home+"#process"}>Process</a>
+          <a href="/blog/" aria-current={mode ? "page" : undefined}>Blog</a>
+          <a href={home+"#library"}>Library</a>
+        </nav>
+        <button class="pill navBrief" data-brief>Start a project <i data-i="ArrowUpRight"></i></button>
+        <button class="burger circ" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><i data-i="Menu"></i></button>
+      </div>
+    </header>
+    <main id={mode ? "journalMain" : "main-content"}><slot /></main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="mono cap"><b></b>Get in touch</div>
+        <button class="finale" data-brief>Let’s talk<span>.</span><span class="finalArrow"><i data-i="ArrowUpRight"></i></span></button>
+        <a class="mail" href="mailto:contact@latticevisual.com">contact@latticevisual.com</a>
+        <div class="between last">
+          <a class="word" href={mode ? "/" : "#top"}><StudioBrand /></a>
+          <span>© {new Date().getFullYear()} Lattice Visual</span>
+          <a href="/portfolio/">Portfolio</a>
+          <a href="/blog/">Blog</a>
+          <a href="/resources/">Resources</a>
+          <a href="/applications/">Applications</a>
+          <a href="https://tawk.to/chat/6a5f6bf92e26781d440d8289/1ju2bri39" target="_blank" rel="noopener">Live chat ↗</a>
+          <button class="motion" aria-pressed="false">Reduce motion</button>
+          <a href="#top">Back to top <i data-i="ArrowUp"></i></a>
+        </div>
+      </div>
+    </footer>
+    <slot name="viewer" />
+  </body>
+</html>

@@ -15,7 +15,8 @@
     "@astrojs/sitemap": "3.7.3",
     "@phosphor-icons/core": "^2.1.1",
     "astro": "6.4.8",
-    "stripe": "latest"
+    "stripe": "latest",
+    "three": "0.173.0"
   },
   "devDependencies": {
     "@astrojs/check": "latest",
