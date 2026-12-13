@@ -7,6 +7,9 @@ import {gold} from './gold'
 import {helix} from './helix'
 import {blood} from './blood'
 import {flat} from './portable'
+import {isTouchDevice,isScrolling} from './touch-motion.js'
+
+const touch=isTouchDevice()
 
 const $=s=>document.querySelector(s), cover=$('#cover'), scope=$('#scope')
 const canvas=$('#orbit'),copy=$('#backup'),title=$('#plateTitle')
@@ -109,7 +112,7 @@ function size(w,h){
 }
 function resize(){
  const w=canvas.clientWidth,h=canvas.clientHeight
- const ratio=min(1.85,window.devicePixelRatio||1,Math.sqrt((renderer?1790000:780000)/(w*h)))
+ const ratio=min(touch?1.6:1.85,window.devicePixelRatio||1,Math.sqrt((renderer?1790000:780000)/(w*h)))
  heroW=Math.round(w*ratio);heroH=Math.round(h*ratio)
  if(!heroW||!heroH)return
  size(heroW,heroH)
@@ -120,14 +123,23 @@ function thumb(i){
  const obj=get(i)
  if(model)model.group.visible=false
  obj.group.visible=true
- size(img.width,img.height)
+ // On touch screens, render the small crop without reallocating the live canvas.
+ const crop=touch&&renderer&&canvas.width>=img.width&&canvas.height>=img.height
+ if(crop){
+   renderer.setViewport(0,0,img.width,img.height)
+   camera.aspect=img.width/img.height;camera.updateProjectionMatrix()
+ }else size(img.width,img.height)
  const g=img.getContext('2d')
  const grad=g.createRadialGradient(96,65,0,96,70,106)
  grad.addColorStop(0,'rgba('+spec[i][5]+',.36)');grad.addColorStop(1,'#050708')
  g.fillStyle=grad;g.fillRect(0,0,img.width,img.height)
  pose(i,0,true)
  paint(i,0)
- g.drawImage(canvas,0,0)
+ g.drawImage(canvas,0,canvas.height-img.height,img.width,img.height,0,0,img.width,img.height)
+ if(crop){
+   renderer.setViewport(0,0,heroW,heroH)
+   camera.aspect=heroW/heroH;camera.updateProjectionMatrix()
+ }else if(model)size(heroW,heroH)
  obj.group.visible=false
  if(model)model.group.visible=true
 }
@@ -181,9 +193,10 @@ function hold(){
 const progress=$('#elapsed')
 function tick(now){
  requestAnimationFrame(tick)
- if(!on||document.hidden||document.querySelector('dialog[open]')||(!dirty&&transition===1&&(!playing||down)&&abs(focus-Number(focused))<.001)){last=now;return}
+ if(!on||document.hidden||(!down&&isScrolling())||document.querySelector('dialog[open]')||(!dirty&&transition===1&&(!playing||down)&&abs(focus-Number(focused))<.001)){last=now;return}
  const dt=min(.16,(now-last)*.001)
- if(dt<(renderer ? .012 : .029)&&!down)return
+ const idleAnimation=touch&&!manual&&transition===1&&!dirty&&abs(focus-Number(focused))<.001
+ if(!down&&dt<(idleAnimation ? .031 : renderer ? .012 : .029))return
  last=now
  if(transition<1){transition=min(1,transition+dt*1.1);dirty=true}
  if(abs(focus-Number(focused))>.001){
@@ -207,12 +220,15 @@ function tick(now){
 const strip=$('.strip')
 let scrubbing=null,scrolled=false,debounce=0
 strip.addEventListener('pointerdown',e=>{
- if(e.button!==0||scrubbing)return
- scrolled=false;scrubbing={id:e.pointerId,x:e.clientX,last:active}
+ if(e.button!==0||scrubbing||!e.isPrimary)return
+ scrolled=false;scrubbing={id:e.pointerId,x:e.clientX,y:e.clientY}
 })
 strip.addEventListener('pointermove',e=>{
  if(e.pointerId!==scrubbing?.id)return
- if(!scrolled&&Math.abs(e.clientX-scrubbing.x)>7){
+ if(!scrolled){
+   const x=abs(e.clientX-scrubbing.x),y=abs(e.clientY-scrubbing.y)
+   if(e.pointerType==='touch'&&y>7&&y>=x){scrubbing=null;return}
+   if(x<=7)return
    scrolled=true;strip.classList.add('scrub');strip.setPointerCapture(e.pointerId)
  }
  if(scrolled){
@@ -221,7 +237,10 @@ strip.addEventListener('pointermove',e=>{
    if(i!==active)show(i)
  }
 })
-const stopStrip=e=>{if(e.pointerId===scrubbing?.id){scrubbing=null;strip.classList.remove('scrub')}}
+const stopStrip=e=>{
+ if(e.type==='lostpointercapture'&&e.target!==strip)return
+ if(e.pointerId===scrubbing?.id){scrubbing=null;strip.classList.remove('scrub')}
+}
 strip.onpointerup=strip.onpointercancel=strip.onlostpointercapture=stopStrip
 strip.onpointerleave=e=>{if(!scrolled)stopStrip(e)}
 strip.addEventListener('wheel',e=>{
@@ -245,14 +264,27 @@ canvas.onkeydown=e=>{
  if(e.key==='Home')home.click()
  if(e.key==='+'||e.key==='-'){if(focused===(e.key==='-'))zoom.click()}
 }
-canvas.addEventListener('pointerdown',e=>{
- if(down||e.button!==0)return
- canvas.setPointerCapture(e.pointerId)
- down={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp}
+let pendingTouch=null
+function beginDrag(point){
+ down=point
+ canvas.setPointerCapture(point.id)
  scope.classList.add('grabbed')
  vx=vy=elapsed=0;sync()
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(down||pendingTouch||!e.isPrimary||e.button!==0)return
+ const point={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp}
+ if(e.pointerType==='touch')pendingTouch=point
+ else beginDrag(point)
 })
 canvas.addEventListener('pointermove',e=>{
+ if(pendingTouch?.id===e.pointerId){
+   const point=pendingTouch,x=abs(e.clientX-point.x),y=abs(e.clientY-point.y)
+   if(max(x,y)<8)return
+   pendingTouch=null
+   if(x<=y)return
+   beginDrag(point)
+ }
  if(!down){
    if(playing&&e.pointerType==='mouse'&&!still()){
      const {left,top,width,height}=canvas.getBoundingClientRect()
@@ -269,16 +301,45 @@ canvas.addEventListener('pointermove',e=>{
  down.x=e.clientX;down.y=e.clientY;down.t=e.timeStamp;dirty=true
 })
 function end(e){
+ if(pendingTouch?.id===e.pointerId)pendingTouch=null
  if(down?.id!==e.pointerId)return
- if(e.timeStamp-down.t>100)vx=vy=0
- down=null;manual=1.15;scope.classList.remove('grabbed')
+ const released=e.type==='pointerup'
+ if(!released||e.timeStamp-down.t>100)vx=vy=0
+ down=null;manual=released?1.15:0;scope.classList.remove('grabbed')
 }
 canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=end
-new IntersectionObserver(([e])=>{on=e.isIntersecting&&e.intersectionRatio>=.17;dirty=true;last=performance.now()},{threshold:[0,.17]}).observe(scope)
+new IntersectionObserver(([e])=>{
+ on=e.isIntersecting&&e.intersectionRatio>=.17;dirty=true;last=performance.now()
+ if(on)scheduleThumb()
+},{threshold:[0,.17]}).observe(scope)
 document.addEventListener('motionmode',()=>{playing=!still();sync()})
 new ResizeObserver(resize).observe(canvas)
 canvas.addEventListener('webglcontextrestored',()=>{dirty=true})
 // Generate the scene switcher directly from geometry, rather than stand-in artwork.
-tabs.forEach((_,i)=>thumb(i))
+// Show the first frame before building the remaining five scenes on mobile.
+let nextThumb=1,thumbPending=false
+function scheduleThumb(){
+ if(!touch||thumbPending||nextThumb>=tabs.length||!on||document.hidden)return
+ thumbPending=true
+ requestAnimationFrame(()=>{
+   if(window.requestIdleCallback)window.requestIdleCallback(buildThumb,{timeout:500})
+   else buildThumb()
+ })
+}
+function buildThumb(){
+ thumbPending=false
+ if(!on||document.hidden)return
+ if(isScrolling()||down||pendingTouch||scrubbing||transition<1||document.querySelector('dialog[open]')){
+   setTimeout(scheduleThumb,150);return
+ }
+ thumb(nextThumb++)
+ draw()
+ scheduleThumb()
+}
+if(touch){
+ thumb(0)
+ document.addEventListener('visibilitychange',scheduleThumb)
+}else tabs.forEach((_,i)=>thumb(i))
 resize();show(0)
 requestAnimationFrame(tick)
+scheduleThumb()

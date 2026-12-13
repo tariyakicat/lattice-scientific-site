@@ -1,3 +1,4 @@
+import {isScrolling} from './touch-motion.js'
 const root = document.getElementById('library')
 const $ = selector => root.querySelector(selector)
 const grid = $('#atlasGrid'), items = JSON.parse(grid.dataset.items)
@@ -83,30 +84,53 @@ function playAll(playing){
 }
 function rotate(s){
   const el=s.el
-  let ignore=false
+  let ignore=false,pending=null
+  function begin(event){
+    s.drag=pending
+    pending=null
+    el.setPointerCapture(event.pointerId)
+  }
   el.onpointerdown=e=>{
     if(e.button!==0||!e.isPrimary||!player)return
     ignore=false
-    s.drag={x:e.clientX,y:e.clientY,yaw:s.yaw,pitch:s.pitch}
-    el.setPointerCapture(e.pointerId)
+    pending={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:s.yaw,pitch:s.pitch,
+      scale:5.7/Math.max(120,Math.min(el.clientWidth,el.clientHeight))}
+    // The page owns vertical movement. In the full viewer both axes rotate.
+    if(e.pointerType!=='touch'||s===study)begin(e)
   }
-  el.onpointermove=e=>{
-    if(!s.drag||!el.hasPointerCapture(e.pointerId))return
+  function update(e){
+    if(pending?.id===e.pointerId){
+      const dx=Math.abs(e.clientX-pending.x),dy=Math.abs(e.clientY-pending.y)
+      if(Math.max(dx,dy)<8)return
+      if(dx<=dy*1.2){
+        pending=null
+        ignore=true
+        return
+      }
+      if(e.type==='pointerup'){s.drag=pending;pending=null}
+      else begin(e)
+    }
+    if(s.drag?.id!==e.pointerId)return
     const x=e.clientX-s.drag.x,y=e.clientY-s.drag.y
     if(Math.abs(x)+Math.abs(y)<5&&!ignore)return
+    if(!ignore)el.classList.add('holding')
     ignore=true
-    el.classList.add('holding')
-    const scale=5.7/Math.max(120,Math.min(el.clientWidth,el.clientHeight))
-    s.yaw=s.drag.yaw+x*scale
-    s.pitch=s.drag.pitch+y*scale
+    s.yaw=s.drag.yaw+x*s.drag.scale
+    s.pitch=s.drag.pitch+y*s.drag.scale
     if(s===study&&study.playing)run(false)
     player?.request()
   }
-  el.onlostpointercapture=()=>{
+  el.onpointermove=update
+  function finish(e){
+    // Fast swipes may be coalesced to down/up without an intermediate move.
+    if(e.type==='pointerup'&&e.pointerType==='touch'&&!ignore)update(e)
+    if(pending?.id===e.pointerId)pending=null
+    if(s.drag?.id!==e.pointerId)return
     s.drag=null
     el.classList.remove('holding')
     player?.request()
   }
+  el.onpointerup=el.onpointercancel=el.onlostpointercapture=finish
   el.addEventListener('click',e=>{
     if(ignore && e.detail){
       ignore=false
@@ -119,6 +143,7 @@ function show(index){
   position=(index+list.length)%list.length
   const model=list[position]
   study.id=model.id
+  study.nextId=list[(position+1)%list.length].id
   study.drag=null
   reset(study)
   poster.src=model.thumb
@@ -230,8 +255,13 @@ dialog.onkeydown=e=>{
   else if(e.key==='Home')reset(study)
 }
 document.addEventListener('motionmode',()=>{playAll(!reduced());run(!reduced())})
+function loadWhenSettled(){
+  if(!inView||requested)return
+  if(isScrolling()){setTimeout(loadWhenSettled,160);return}
+  activate()
+}
 new IntersectionObserver(([entry])=>{
   inView=entry.isIntersecting
-  if(inView)activate()
+  if(inView)loadWhenSettled()
   player?.visible(inView||dialog.open)
 },{rootMargin:'125px'}).observe(grid)

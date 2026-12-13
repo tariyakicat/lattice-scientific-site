@@ -6,6 +6,8 @@ import {photon} from './photon'
 import {crystal} from './crystal'
 import {chromatin} from './chromatin'
 import {sparks} from './nanomaterials'
+import {isTouchDevice,isScrolling} from './touch-motion.js'
+const touch=isTouchDevice()
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s))
 const all=window.SCI_WORKS,by=id=>all.find(w=>w.id===id),ic=k=>window.IC[k]
 const {sin,min,max,round,abs,PI}=Math,clamp=T.MathUtils.clamp
@@ -111,10 +113,13 @@ function updateDial(){
  const against=index===1
  const change=(moving?target:u)
  const opposite=against?change<=.52:change>=.86
- dial.value=percentValue
- dial.style.setProperty('--fill',percentValue+'%')
- dial.setAttribute('aria-valuetext',percentValue+'%')
- percent.textContent=percentValue+'%'
+ const labelValue=percentValue+'%'
+ if(percent.textContent!==labelValue){
+   dial.value=percentValue
+   dial.style.setProperty('--fill',labelValue)
+   dial.setAttribute('aria-valuetext',labelValue)
+   percent.textContent=labelValue
+ }
  const label=studies[index][opposite?8:7]
  if(fx.title!==label){
   fx.title=label;fx.innerHTML=ic(opposite?'RotateCcw':index===1?'Orbit':index===2?'Boxes':'Layers')+label
@@ -202,8 +207,17 @@ dialog.onclose=()=>{
  $('#inspect3d').focus({preventScroll:true})
 }
 
+let near=false,retryInit=0,resumeThumb=null
 function init(){
  if(gl||failed)return
+ if(!dialog.open&&isScrolling()){
+   if(!retryInit)retryInit=setTimeout(()=>{
+     retryInit=0
+     if(visible||dialog.open)wake()
+     else if(near)init()
+   },150)
+   return
+ }
  const ctx=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'high-performance'})
  if(!ctx){
    failed=true;panel.classList.add('noRenderer','ready')
@@ -226,6 +240,10 @@ function init(){
  let pending=0
  function thumbnail(){
    if(document.hidden){document.addEventListener('visibilitychange',thumbnail,{once:true});return}
+   if(touch&&!near&&!visible&&!dialog.open){resumeThumb=()=>idle(thumbnail);return}
+   if(touch&&(isScrolling()||down||pendingTouch||moving||document.querySelector('dialog[open]'))){
+     setTimeout(()=>idle(thumbnail),150);return
+   }
    const i=pending++,thumb=$('canvas',marks[i]),obj=get(i),g=obj.group
    const target=new T.WebGLRenderTarget(thumb.width,thumb.height,{samples:2,colorSpace:T.SRGBColorSpace})
    const pixels=new Uint8Array(thumb.width*thumb.height*4)
@@ -259,8 +277,10 @@ function resize(){
  if(!gl)return
  const w=canvas.clientWidth,h=canvas.clientHeight
  if(!w||!h)return
- const scale=min(devicePixelRatio||1,1.85,Math.sqrt(1850000/(w*h)))
- rw=round(w*scale);rh=round(h*scale)
+ const scale=min(devicePixelRatio||1,touch&&!dialog.open?1.6:1.85,Math.sqrt(1850000/(w*h)))
+ const nextW=round(w*scale),nextH=round(h*scale)
+ if(nextW===rw&&nextH===rh)return
+ rw=nextW;rh=nextH
  gl.setSize(rw,rh,false);dirty=true
 }
 function turn(dx,dy){
@@ -293,9 +313,10 @@ function tick(now){
  raf=0
  if(document.hidden||failed||(!dialog.open&&!visible))return
  raf=requestAnimationFrame(tick)
- if(document.querySelector('dialog[open]:not(#studyDialog)')){last=now;return}
+ if((!dialog.open&&!down&&isScrolling())||document.querySelector('dialog[open]:not(#studyDialog)')){last=now;return}
  dt=min(.1,(now-last)*.001)
- if(dt<.015&&!down)return
+ const idleAnimation=touch&&!dialog.open&&!dirty&&hold<=0&&!moving&&abs(mag-zoom)<=.0002
+ if(!down&&dt<(idleAnimation ? .031 : .015))return
  last=now
  if(abs(mag-zoom)>.0002){mag+=(zoom-mag)*(1-Math.exp(-13*dt));dirty=true}
  if(moving){
@@ -330,14 +351,27 @@ function wake(){
  if(!gl)init()
  if(!raf&&gl){last=performance.now();dirty=true;raf=requestAnimationFrame(tick)}
 }
-canvas.onpointerdown=e=>{
- if(e.button!==0||down)return
+let pendingTouch=null
+function beginDrag(point){
  inspect()
- down={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp}
- canvas.setPointerCapture(e.pointerId)
+ down=point
+ canvas.setPointerCapture(point.id)
  canvas.classList.add('grab');elapsed=sx=sy=0
 }
+canvas.onpointerdown=e=>{
+ if(e.button!==0||down||pendingTouch||!e.isPrimary)return
+ const point={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp}
+ if(e.pointerType==='touch'&&!dialog.open)pendingTouch=point
+ else beginDrag(point)
+}
 canvas.onpointermove=e=>{
+ if(pendingTouch?.id===e.pointerId){
+   const point=pendingTouch,x=abs(e.clientX-point.x),y=abs(e.clientY-point.y)
+   if(max(x,y)<8)return
+   pendingTouch=null
+   if(x<=y)return
+   beginDrag(point)
+ }
  if(!down||down.id!==e.pointerId)return
  const sens=2*PI/min(720,canvas.clientHeight*1.14)
  const dx=(e.clientX-down.x)*sens,dy=(e.clientY-down.y)*sens,sec=max(.011,(e.timeStamp-down.time)/1000)
@@ -346,9 +380,11 @@ canvas.onpointermove=e=>{
  down.x=e.clientX;down.y=e.clientY;down.time=e.timeStamp
 }
 function release(e){
+ if(pendingTouch?.id===e.pointerId)pendingTouch=null
  if(down?.id!==e.pointerId)return
- if(e.timeStamp-down.time>100)sx=sy=0
- hold=1.4
+ const released=e.type==='pointerup'
+ if(!released||e.timeStamp-down.time>100)sx=sy=0
+ hold=released?1.4:0
  down=null;canvas.classList.remove('grab')
 }
 
@@ -380,9 +416,12 @@ document.addEventListener('visibilitychange',()=>{if(visible||dialog.open)wake()
 canvas.addEventListener('webglcontextrestored',()=>{dirty=true;wake()})
 new ResizeObserver(resize).observe(mat)
 new IntersectionObserver(([entry])=>{
- if(!entry.isIntersecting)return
- init()
-},{rootMargin:'450px'}).observe(floor)
+ near=entry.isIntersecting
+ if(near){
+   init()
+   if(resumeThumb){resumeThumb();resumeThumb=null}
+ }
+},{rootMargin:touch?'160px':'450px'}).observe(floor)
 new IntersectionObserver(([entry])=>{
  visible=entry.isIntersecting&&entry.intersectionRatio>=.04
  activeEnough=entry.isIntersecting&&entry.intersectionRatio>.66

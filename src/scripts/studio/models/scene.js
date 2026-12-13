@@ -47,8 +47,7 @@ function boundary(group) {
   return new Float32Array(points)
 }
 
-export function createStudy(id){
-  const model=factories[id[0]](id)
+export function createStudy(id,model=factories[id[0]](id)){
   const outline=boundary(model)
   const box=new T.Box3().setFromArray(outline)
   const centre=box.getCenter(new T.Vector3())
@@ -117,7 +116,10 @@ export function createStudy(id){
     for(const x of used)x.dispose()
     scene.clear()
   }
-  return {render,dispose,model}
+  function prepare(renderer){
+    if(renderer.extensions.has('KHR_parallel_shader_compile'))return renderer.compileAsync(scene,camera)
+  }
+  return {render,dispose,model,prepare}
 }
 export function makeRenderer(canvas,options={}){
   const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance',...options})
