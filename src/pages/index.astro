@@ -1,5 +1,6 @@
 ---
 import StudioLayout from '@/layouts/StudioLayout.astro';
+import StudioLibrary from '@/components/StudioLibrary.astro';
 import StudioBrand from '@/components/StudioBrand.astro';
 
 const description = 'Custom graphical abstracts, mechanism diagrams and scientific illustrations for research communication. Explore our work and discuss your next figure.';
@@ -151,16 +152,7 @@ const organizationJsonLd = {
   </div>
  </div>
 </section>
-<section id="library" class="chapter paper">
- <div class="wrap">
-  <div class="mono cap"><b></b>Studio resources</div>
-  <div class="between libHead">
-   <h2>Library<span>.</span></h2>
-   <div class="libTabs" role="group" aria-label="Library categories"><button data-key="resources">Resources</button><button data-key="applications">Applications</button></div>
-  </div>
-  <div id="posts"></div><button class="textAction" id="libMore"></button>
- </div>
-</section>
+<StudioLibrary />
 <Fragment slot="viewer">
 <dialog id="cinema" aria-label="Lattice Visual showreel">
  <div class="filmHead between"><span class="word"><StudioBrand /></span><button id="closeFilm" class="circ" aria-label="Close showreel"><i data-i="X"></i></button></div>
@@ -179,9 +171,9 @@ const organizationJsonLd = {
 
 <script>
   import '@/scripts/studio/gallery-data.js';
-  import '@/scripts/studio/library-data.js';
   import '@/scripts/studio/archive.js';
   import '@/scripts/studio/stage.js';
   import '@/scripts/studio/studio.js';
+  import '@/scripts/studio/library.js';
   import '@/scripts/studio/cinema.js';
 </script>

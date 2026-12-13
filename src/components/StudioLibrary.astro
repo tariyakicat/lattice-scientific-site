@@ -1,0 +1,136 @@
+---
+import { getImage } from 'astro:assets';
+import { applications } from '@/lib/applications';
+import { getAllResources, resourceSlug } from '@/lib/resources';
+import '@/styles/studio-library.css';
+
+// Use the same file metadata and source images as the standalone pages.
+const modelId = 'cell-organelle-3d-pack';
+const order = [modelId, 'anatomical-heart-illustration', 'chloroplast-cutaway-illustration',
+  'graphical-abstract-starter', 'mechanism-figure-kit', 'scientific-slide-deck',
+  'research-poster-grid', 'journal-cover-layouts', 'molecular-icon-sampler'];
+const collection = await getAllResources();
+const rank = (id: string) => order.includes(id) ? order.indexOf(id) : order.length;
+collection.sort((a,b) => rank(resourceSlug(a)) - rank(resourceSlug(b)));
+const resources = await Promise.all(collection.map(async (entry) => {
+  const {data} = entry;
+  const id = resourceSlug(entry);
+  const {title, formats, fileSize, fileType, included, license, compatibility, summary,
+    isPremium, price, downloadUrl, downloadNote, previewCaption} = data;
+  const kind = id === modelId ? 'cell' : downloadUrl && fileType === 'PNG' ? 'cutout'
+    : downloadUrl && fileType === 'SVG' ? 'svg' : 'sheets';
+  const thumb = kind === 'cutout' ? '/studio/library/' + id + '-thumb.webp'
+    : (await getImage({src: data.thumb, width: Math.min(260, data.thumb.width), format: 'webp', quality: 83})).src;
+  const images = kind === 'cutout'
+    ? [{src: downloadUrl, alt: data.thumbAlt || title}]
+    : await Promise.all(data.previewImages.map(async (image,i) => ({
+          src: (await getImage({src:image, width:Math.min(1920,image.width), format:'webp', quality:90})).src,
+          alt: data.previewAlts?.[i] || data.thumbAlt || title + ' — preview ' + (i+1)
+      })));
+  if(kind === 'svg') images.push({src:downloadUrl, alt:title + ' — actual editable SVG'});
+  return {id, kind, title, thumb, images, formats, fileSize, fileType, included, license, compatibility,
+    summary, isPremium, price, downloadUrl, downloadNote, previewCaption, category: data.category};
+}));
+const studies = applications.map(({id, title, shortTitle, category, brief, summary, approach, audience, deliverables}) => {
+  const thumb = '/studio/library/application-' + id + '.webp';
+  return {id, kind:'study', title, shortTitle, category, brief, summary, approach, audience,
+    deliverables, thumb, images: [{src:thumb,alt:title}]};
+});
+const library = {resources, applications: studies};
+const filters = [
+  ['all', 'All', resources.length],
+  ['free', 'Free', resources.filter(r => !r.isPremium).length],
+  ['premium', 'Premium', resources.filter(r => r.isPremium).length],
+  ['applications', 'Applications', studies.length]
+];
+const first = resources[0];
+---
+<section id="library" class="chapter studioShelf" aria-labelledby="libraryTitle">
+  <script is:inline define:vars={{library}}>window.SCI_LIBRARY = library;</script>
+  <div class="wrap">
+    <header class="shelfHead">
+      <h2 id="libraryTitle">Library<span>.</span></h2>
+      <div class="shelfFilters" role="group" aria-label="Browse library">
+        {filters.map(([key,label,count]) =>
+          <button data-library-filter={key} aria-pressed={key === 'all' ? 'true' : 'false'}>{label}<sup aria-hidden="true">{count}</sup></button>)}
+      </div>
+    </header>
+    <div class="shelfSpread">
+      <div class="shelfMount">
+        <div class="shelfStage" data-kind={first.kind}>
+          <div class="shelfViewport">
+            <button class="shelfImage" aria-label="Enlarge preview">
+              <span class="shelfLoading" aria-live="polite"></span>
+              <img loading="lazy" src={first.images[0].src} alt={first.images[0].alt} draggable="false" />
+            </button>
+            <canvas id="libraryCell" hidden tabindex="0" role="group" aria-label="Cell cutaway. Drag or use arrow keys to rotate. Space pauses motion."></canvas>
+          </div>
+          <div class="shelfTopTools">
+            <span class="shelfHint mono" hidden><i data-i="Rotate3d"></i>Drag to rotate</span>
+            <button class="circ" id="libExpand" title="Full screen" aria-label="Full screen preview"><i data-i="Maximize2"></i></button>
+          </div>
+          <div class="shelfControls" hidden>
+            <button id="libSlice"><i data-i="Layers"></i>Cutaway</button>
+            <button class="circ" id="libPlay" aria-label="Pause cell"><i data-i="Pause"></i></button>
+            <button class="circ" id="libReset" title="Reset cell view" aria-label="Reset cell view"><i data-i="RotateCcw"></i></button>
+          </div>
+          <div class="shelfVariants" role="group" aria-label="Preview options" hidden></div>
+          <div class="shelfZoom" hidden>
+            <button class="circ" id="libMinus" aria-label="Zoom out" title="Zoom out"><i data-i="Minus"></i></button>
+            <button class="circ" id="libPlus" aria-label="Zoom in" title="Zoom in"><i data-i="Plus"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="shelfInfo">
+        <div aria-live="polite" aria-atomic="true">
+          <div class="mono cap"><b></b><span id="libCategory"></span></div>
+          <h3 id="libName">{first.title}</h3>
+        </div>
+        <p id="libSummary"></p>
+        <div id="libSpec"></div>
+        <div class="shelfActions">
+          <a class="pill orange" id="libFile" download hidden></a>
+          <button class="pill orange" id="libRequest"></button>
+          <button id="libDetails" aria-haspopup="dialog">File details <i data-i="Plus"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="shelfFooter">
+      <div class="shelfReel" role="group" aria-label="Choose an item">
+        {[...resources,...studies].map((item) => (
+          <button data-entry={item.id} data-kind={item.kind} aria-label={item.title}
+            title={item.title} aria-pressed={item.id === first.id ? 'true' : 'false'} hidden={item.kind === 'study'}>
+            <img loading="lazy" src={item.thumb} alt="" draggable="false" />
+          </button>
+        ))}
+      </div>
+      <div class="shelfPaging">
+        <span class="mono" id="libCount"></span>
+        <button class="circ" id="libBack" aria-label="Previous library item"><i data-i="ArrowLeft"></i></button>
+        <button class="circ" id="libNext" aria-label="Next library item"><i data-i="ArrowRight"></i></button>
+      </div>
+    </div>
+    <noscript>
+      {resources.filter(r => r.downloadUrl).map(r => <p><a href={r.downloadUrl} download>Download {r.title}</a></p>)}
+    </noscript>
+  </div>
+  <dialog id="shelfViewer" aria-label="Full screen library preview"></dialog>
+  <dialog id="shelfNotes" aria-labelledby="noteName">
+    <div class="noteBody">
+      <div class="between"><div class="mono cap"><b></b><span id="noteType"></span></div>
+        <button id="noteClose" class="circ" aria-label="Close details"><i data-i="X"></i></button>
+      </div>
+      <h3 id="noteName"></h3>
+      <dl></dl>
+      <form class="shelfEnquiry" method="dialog" hidden>
+        <p>Ask the studio about availability, licensing or file formats. No payment is taken.</p>
+        <input type="text" name="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Your name<input name="name" required maxlength="120" autocomplete="name" /></label>
+        <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email" /></label>
+        <label>Message (optional)<textarea name="question" maxlength="2000" rows="3"></textarea></label>
+        <button type="submit" class="pill orange">Send enquiry <i data-i="ArrowRight"></i></button>
+      </form>
+      <p class="shelfStatus" role="status"></p>
+    </div>
+  </dialog>
+</section>

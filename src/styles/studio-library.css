@@ -1,0 +1,222 @@
+/* The library shares the studio's typography, measure and motion controls. */
+#library.studioShelf {
+  background:#07090a;
+  border-bottom:1px solid #ffffff1f;
+  padding:clamp(30px,4.6svh,74px) 0 clamp(34px,5.8svh,92px);
+  --shelf-h:clamp(354px,min(39vw,calc(100svh - var(--bar) - clamp(265px,35svh,430px))),690px);
+}
+.shelfHead,.shelfFooter,.shelfFilters,.shelfActions,.shelfPaging,.shelfHint,
+.shelfVariants,.shelfControls,.shelfZoom,.shelfReel,#libSpec,#libSlice,#libDetails {
+  display:flex;
+  align-items:center
+}
+.shelfHead,.shelfFooter {justify-content:space-between;gap:2vw}
+.shelfHead {align-items:center;margin-bottom:clamp(20px,3.4svh,56px)}
+.shelfHead h2 {font-size:clamp(56px,min(5.35vw,8.8svh),94px);letter-spacing:-.058em}
+.shelfFilters {gap:clamp(22px,2.8vw,54px)}
+.shelfFilters button {
+  position:relative;padding:12px 0;color:#a9afb1;
+  font-size:clamp(15px,1.18vw,20px);letter-spacing:-.02em;
+  transition:color .22s
+}
+.shelfFilters sup {margin-left:5px;font:400 .67em var(--mono);vertical-align:super}
+.shelfFilters button:after {
+  content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--flame);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s var(--curve)
+}
+.shelfFilters button:is(:hover,[aria-pressed=true]) {color:var(--mist)}
+.shelfFilters button[aria-pressed=true] sup {color:#ff7547}
+.shelfFilters button[aria-pressed=true]:after {transform:none}
+.shelfSpread {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(36px,5.2vw,100px);align-items:center}
+.shelfMount {height:var(--shelf-h)}
+.shelfStage {
+  position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;
+  --edge:clamp(12px,1.2vw,24px);--size:38px;
+  background:radial-gradient(ellipse at 50% 48%,#182026,#0c1013 74%);
+  border-radius:7px;box-shadow:inset 0 0 0 1px #ffffff14;user-select:none
+}
+.shelfStage[data-kind=cell] {
+  background:radial-gradient(ellipse 53% 79% at 48% 50%,#174457 1%,#0c222d 51%,#080f14 94%);
+}
+.shelfStage[data-kind=cell]:before {
+  content:"";position:absolute;inset:0;opacity:.7;
+  background:
+    radial-gradient(1px 1px at 20% 10%,#ffb579,transparent) 0 0/171px 156px,
+    radial-gradient(1.3px 1.3px at 65% 80%,#6ac0e7,transparent) 0 0/145px 181px,
+    radial-gradient(1px 1px at 60% 14%,#8dedff,transparent) 0 0/83px 77px,
+    radial-gradient(2px 2px at 93% 92%,#91dcf9bb,transparent) 0 0/309px 270px,
+    radial-gradient(8px 8px at 93% 92%,#60e0ff36,transparent) 0 0/309px 270px;
+  mix-blend-mode:screen;
+  mask-image:radial-gradient(ellipse at center,transparent 24%,black 82%);
+  pointer-events:none
+}
+.shelfStage[data-kind=cutout] {background:radial-gradient(ellipse at center,#243034,#0e1619 75%)}
+.shelfViewport {position:absolute;inset:16px 16px 60px;overflow:hidden}
+.shelfStage:is([data-kind=cutout],[data-kind=study]) .shelfViewport {inset:5% max(9%,55px)}
+.shelfStage[data-kind=cell] .shelfViewport {inset:0 0 6px}
+.shelfImage,#libraryCell,.shelfImage img {display:block;width:100%;height:100%;outline-offset:-3px}
+.shelfImage {cursor:zoom-in}
+.shelfLoading {position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#b9c2c7;pointer-events:none}
+.shelfEnquiry {display:grid;gap:15px}
+.shelfEnquiry label {display:grid;gap:7px;font-size:14px}
+.shelfEnquiry input,.shelfEnquiry textarea {border:1px solid #ffffff40;background:#ffffff08;padding:10px 13px;color:var(--mist);border-radius:5px;min-width:0;width:100%;font-size:16px}
+.shelfEnquiry :is(input,textarea):focus {outline:1px solid var(--flame)}
+.shelfEnquiry .pill {justify-self:start;margin-top:6px;min-height:46px}
+.shelfEnquiry p,.shelfStatus {line-height:1.45;color:#c6cccd;font-size:15px}
+.shelfStatus:not(:empty) {margin-top:12px}
+.shelfEnquiry .pill:disabled {opacity:.5;cursor:wait}
+.shelfImage.zoomed {cursor:grab;touch-action:none}
+.shelfImage.zoomed:active,#libraryCell:active {cursor:grabbing}
+.shelfImage img {object-fit:contain;pointer-events:none}
+#libraryCell {cursor:grab;touch-action:pan-y pinch-zoom}
+.shelfStage .circ,#libSlice,.shelfVariants {
+  background:#080b0ee0;backdrop-filter:blur(14px);border:1px solid #ffffff38;border-radius:30px
+}
+.shelfStage .circ {width:var(--size);height:var(--size)}
+.shelfStage .svg {width:17px;height:17px}
+.shelfStage .circ:enabled:hover,#libSlice:hover {background:#252d32;color:white;border-color:#ffffff85}
+.shelfStage .circ:disabled {cursor:default;opacity:.36}
+.shelfTopTools {position:absolute;inset:var(--edge) var(--edge) auto;display:flex;align-items:center;pointer-events:none}
+#libExpand {margin-left:auto;pointer-events:auto}
+.shelfHint {gap:8px;font-size:10px;letter-spacing:.07em;color:#d1d6d8}
+.shelfHint .svg {width:20px;height:20px;color:var(--flame)}
+.shelfControls,.shelfVariants,.shelfZoom {gap:7px;position:absolute;bottom:var(--edge);left:var(--edge)}
+#libSlice {font-size:13px;height:var(--size);padding:0 14px;gap:9px;transition:.2s}
+#libSlice .svg {color:#ff794f}
+.shelfVariants {padding:3px;bottom:12px;left:50%;transform:translateX(-50%);gap:1px}
+.shelfVariants button {font-size:12px;font-weight:520;letter-spacing:-.012em;min-width:36px;color:#c5c9ca;padding:0 12px;height:30px;border-radius:24px;white-space:nowrap;transition:background .25s,color .25s}
+.shelfVariants button:hover {color:white}
+.shelfVariants button[aria-pressed=true] {background:var(--mist);color:var(--ink)}
+.shelfStage[data-kind=cell] .shelfVariants {transform:none;left:auto;right:var(--edge);bottom:var(--edge)}
+.shelfInfo {max-width:min(100%,550px)}
+#libCategory {white-space:pre-wrap;letter-spacing:.1em}
+#libName,#noteName {font-weight:485;letter-spacing:-.052em;text-wrap:balance}
+#libName {font-size:clamp(38px,min(4.14vw,7.1svh),77px);margin:clamp(13px,2svh,28px) 0;line-height:1.01}
+#libSummary {color:#c0c6c8;max-width:43ch;font-size:clamp(16px,1.25vw,22px);line-height:1.5;letter-spacing:-.012em;text-wrap:pretty}
+#libSpec {gap:14px;margin-top:clamp(16px,2.6svh,38px);font-size:clamp(13px,1vw,17px);font-weight:480;letter-spacing:.002em;color:#c6cccd;flex-wrap:wrap}
+#libSpec span+span {border-left:1px solid #ffffff38;padding-left:14px}
+#libSpec span:last-child {color:var(--mist)}
+.shelfActions {margin-top:clamp(22px,3.8svh,52px);gap:clamp(18px,2vw,44px)}
+.shelfActions .pill {min-height:48px;font-size:15px;gap:18px;padding-inline:21px}
+#libDetails {gap:9px;white-space:nowrap;min-height:44px;font-size:15px;font-weight:500;letter-spacing:-.015em}
+#libDetails:hover {color:var(--flame)}
+#libDetails svg {transition:transform .3s}
+#libDetails:hover svg {transform:rotate(90deg)}
+.shelfFooter {margin-top:clamp(22px,3.6svh,48px);border-top:1px solid #ffffff24;padding-top:clamp(17px,2.7svh,34px)}
+.shelfReel {
+  --slot:clamp(76px,7vw,133px);gap:clamp(8px,1.05vw,20px);
+  position:relative;min-width:0;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;
+  padding:2px
+}
+.shelfReel::-webkit-scrollbar {display:none}
+.shelfReel button {
+  position:relative;flex:0 0 var(--slot);aspect-ratio:1.48;
+  display:grid;place-items:center;border-radius:4px;overflow:hidden;
+  background:#22272a;scroll-snap-align:center;
+  transition:opacity .25s var(--curve),background .3s;
+  outline-offset:-3px
+}
+.shelfReel button img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.72;transition:opacity .25s}
+.shelfReel button[data-kind=cell] {background:#0e2630}
+.shelfReel button[data-kind=cutout] img {padding:4%}
+.shelfReel button:is(:hover,[aria-pressed=true]) img {opacity:1}
+.shelfReel button[aria-pressed=true]:after {content:"";position:absolute;inset:0;border:2px solid var(--flame);border-radius:inherit}
+.shelfPaging {gap:10px;flex-shrink:0}
+.shelfPaging .circ {width:43px;height:43px}
+#libCount {white-space:nowrap;letter-spacing:.06em;font-size:12px;margin-right:16px;color:#d8ddde}
+#shelfNotes,#shelfViewer {padding:0;color:var(--mist);background:#0b0f11;border:0}
+#shelfNotes::backdrop,#shelfViewer::backdrop {background:#030507c9;backdrop-filter:blur(10px)}
+#shelfNotes {width:min(92%,590px);max-height:88dvh;border-radius:8px;border:1px solid #ffffff2b;overscroll-behavior:contain}
+.noteBody {padding:clamp(20px,3.5vw,42px)}
+#noteClose {width:40px;height:40px}
+#noteName {margin:20px 0 30px;font-size:clamp(32px,4vw,46px)}
+.noteBody dl {display:grid;grid-template-columns:auto 1fr;margin:0;font-size:15px;line-height:1.55}
+.noteBody :is(dt,dd) {border-top:1px solid #ffffff26;padding:14px 0;margin:0}
+.noteBody dt {padding-right:23px;color:#acb4b8}
+.noteBody ul {margin:0;padding-left:16px}
+.noteBody li::marker {color:var(--flame)}
+#shelfViewer {width:100%;max-width:none;height:100dvh;max-height:none;overflow:hidden}
+#shelfViewer .shelfStage {border-radius:0;--edge:clamp(18px,3vmin,38px);--size:44px}
+#shelfViewer .shelfViewport {inset:12px 65px 62px}
+#shelfViewer [data-kind=cell] .shelfViewport {inset:0}
+#shelfViewer #libraryCell {touch-action:none}
+.shelfZoom {top:50%;bottom:auto;left:auto;right:var(--edge);flex-direction:column-reverse;transform:translateY(-50%)}
+
+@media(max-width:1050px) {
+  .shelfSpread {grid-template-columns:1.24fr 1fr;gap:4vw}
+  .shelfControls {gap:4px}
+  .shelfStage {--size:35px;--edge:10px}
+  .shelfVariants button {padding-inline:9px}
+  .shelfActions .pill {min-height:45px;padding-inline:16px;font-size:14px;gap:10px}
+  #libDetails {font-size:14px}
+  #libSpec {gap:10px;font-size:12px}
+  #libSpec span+span {padding-left:10px}
+  .shelfHint {font-size:9px}
+}
+@media(max-width:860px) {
+  #library.studioShelf {--shelf-h:clamp(275px,min(76vw,38svh),440px);padding-block:32px 38px}
+  .shelfHead {align-items:center}
+  .shelfHead h2 {font-size:clamp(44px,7vw,56px)}
+  .shelfFilters {gap:18px}
+  .shelfFilters button {font-size:14px}
+  #library.studioShelf>.wrap {display:flex;flex-direction:column}
+  .shelfSpread {display:contents}
+  .shelfInfo {max-width:100%;order:1}
+  #libName {font-size:clamp(30px,6.25vw,44px);margin:10px 0;line-height:1.05}
+  #libSummary {font-size:15px;line-height:1.45;max-width:55ch}
+  #libSpec {margin-top:14px;font-size:13px}
+  .shelfActions {margin-top:18px;gap:24px}
+  .shelfActions .pill {padding-inline:18px;gap:15px}
+  .shelfReel {--slot:79px;gap:10px}
+  .shelfPaging {gap:6px}
+  .shelfPaging .circ {width:39px;height:39px}
+  .shelfFooter {margin:12px 0 18px;padding:0 0 14px;gap:15px;border-top:0;border-bottom:1px solid #ffffff20}
+  #libCount {margin-right:7px}
+  #library .shelfStage[data-kind=cell] .shelfViewport {inset:0 0 36px}
+  .shelfStage[data-kind=cell] .shelfHint {display:none}
+}
+@media(max-width:620px) {
+  #library.studioShelf {padding-top:20px;--shelf-h:clamp(260px,min(76vw,34svh),368px)}
+  .shelfHead {flex-direction:column;gap:5px;align-items:stretch;margin-bottom:13px}
+  .shelfFilters {justify-content:space-between;gap:6px}
+  .shelfFilters button {font-size:14px;padding-block:11px}
+  .shelfFilters sup {margin-left:3px}
+  .shelfStage {--size:36px}
+  .shelfTopTools {left:auto}
+  .shelfControls {inset:var(--edge) auto auto var(--edge)}
+  .shelfStage[data-kind=cell] .shelfVariants {right:auto;left:50%;transform:translateX(-50%)}
+  #library .shelfStage[data-kind=cell] .shelfViewport {inset:29px 0 35px}
+  #library .shelfStage[data-kind=cell] #libraryCell {width:100%;height:100%}
+  .shelfStage:is([data-kind=study],[data-kind=cutout]) .shelfViewport {inset:36px 10px 10px}
+  .shelfViewport {inset:39px 10px 53px}
+  .shelfReel {--slot:calc((100% - 16px) / 3);gap:8px;flex:1 1 auto;max-width:314px}
+  .shelfReel button {min-height:43px}
+  #libCount {display:none}
+  .shelfFooter {gap:10px;margin:9px 0 14px;padding-bottom:11px}
+  .shelfControls .svg {width:16px;height:16px}
+  .shelfInfo .cap {font-size:10px}
+  #libName {font-size:clamp(26px,7.3vw,36px)}
+  .shelfActions {margin-top:15px}
+  #shelfViewer .shelfViewport {inset:65px 2px 70px}
+  #shelfViewer .shelfStage {--edge:11px}
+  .shelfZoom {top:auto;bottom:65px;transform:none}
+  #shelfViewer [data-kind=cell] .shelfViewport {inset:55px 0 62px}
+  .noteBody dl {display:block;font-size:14px}
+  .noteBody dt {padding:10px 0 4px;color:#ff8c63}
+  .noteBody dd {border:0;padding:0 0 10px}
+}
+@media(max-width:365px) {
+  #libSpec {font-size:11px}
+  .shelfActions {gap:14px}
+  #libDetails,.shelfActions .pill {font-size:13px;gap:7px}
+  .shelfFilters button {font-size:13px}
+}
+@media(min-width:861px) and (max-width:940px) {
+  .shelfStage {--size:33px}
+  .shelfVariants button {font-size:11px;padding-inline:7px}
+  #libSlice {padding:0 9px;font-size:12px;gap:6px}
+  #libName {font-size:38px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #library * {transition:none}
+}
