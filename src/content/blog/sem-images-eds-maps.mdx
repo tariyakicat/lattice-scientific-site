@@ -1,0 +1,104 @@
+---
+title: "How to Pair SEM Images with EDS Maps in One Figure"
+description: "Which SEM image belongs beside an EDS map? A hydrogel example shows how to match fields of view, check scale bars and write a precise figure caption."
+heroAlt: "Hydrogel figure with four SEM views, a grid of elemental maps, rheology and mechanical plots, and photographs of the gel under deformation"
+tldr: "Place the SEM image of the mapped area beside the EDS maps. Give other magnifications a separate row with their own scale bars. Before you export, check that a recognisable feature sits in the same place in the reference image and the corresponding overlay."
+category: Data Visualization
+tags: [SEM, EDS mapping, scientific figures]
+author: lattice-visual-editorial-team
+datePublished: 2026-12-23
+dateModified: 2026-12-23
+heroImage: ../../assets/portfolio/panels/hydrogel-microstructure.webp
+faq:
+  - question: "Can several SEM images share a scale bar?"
+    answer: "Only if they have the same physical scale on the finished page and the reader can tell which images the bar covers. Check the journal’s guidance. When the scales differ, label each image separately."
+  - question: "What if I only have a high-magnification SEM image from another area?"
+    answer: "Show it separately as a detail of the specimen. Ask for the reference image from the mapping session before using an overlay or identifying a particular feature in the maps."
+  - question: "Does resizing an SEM image change what its scale bar represents?"
+    answer: "A proportional resize of the image and bar together preserves the represented distance. Resizing the image alone breaks that relationship. Check the finished panel against its calibrated source."
+featured: false
+draft: false
+relatedSlugs: [scientific-data-visualization-guide, scientific-presentation-design]
+---
+
+import Callout from "@/components/blog/Callout.astro";
+
+In the [full hydrogel figure](/studio/art/hydrogel-microstructure.webp), cover the numbers on the scale bars in panels **a** and **d**. The white lines look almost the same length. Uncover the numbers and one stands for **40 µm**, the other **2 µm**.
+
+Now look at the coloured maps just below them. Would you use **a** or **d** to locate a pore on the oxygen map?
+
+Use the small grey image at the start of **panel e**. It has a scale bar of its own.
+
+## Which SEM image belongs beside an EDS map?
+
+Use the scanning electron microscopy (SEM) image recorded for the area mapped by energy-dispersive X-ray spectroscopy (EDS).
+
+With four micrographs already on the page, it’s tempting to drop the fifth one to save space. Try covering it. Can you still point to the pore that corresponds to a particular patch of colour?
+
+<figure style="margin:1.6em 0">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:12px">
+    <svg viewBox="17 289 194 148" width="100%" overflow="hidden" role="img" aria-label="Panel e, greyscale SEM reference with a 25 micrometre bar">
+      <image href="/studio/art/hydrogel-microstructure.webp" width="1036" height="1790" />
+    </svg>
+    <svg viewBox="218 289 195 148" width="100%" overflow="hidden" role="img" aria-label="Panel e, merged elemental map showing the corresponding pore pattern and a 25 micrometre bar">
+      <image href="/studio/art/hydrogel-microstructure.webp" width="1036" height="1790" />
+    </svg>
+  </div>
+  <figcaption>Two tiles from panel e, enlarged. Find the bright rim of a pore near the lower right of the SEM image, then look for it in the merged view. Both bars read 25 µm.</figcaption>
+</figure>
+
+For your own figure, start with the acquisition files. Check that the reference and maps cover the same area, then match their orientation, crop boundaries and proportions. Put the reference first, the merged view next and the individual element maps after them.
+
+Pick two distinctive landmarks well apart in the reference and check them against the overlay. A single spot can line up by chance. A second spot near the opposite edge can reveal a flipped or stretched panel.
+
+If the images came from different areas, separate them and say so in the caption. Equal scale bars tell you the distance each bar represents. They cannot tell you where the microscope was pointing.
+
+## How do you show different SEM magnifications?
+
+Give the overview and detail views their own row, with a clearly labelled scale bar in each panel.
+
+<figure style="margin:1.6em 0">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:12px">
+    <svg viewBox="15 77 247 171" width="100%" overflow="hidden" role="img" aria-label="Panel a, a wide field of pores with a 40 micrometre bar">
+      <image href="/studio/art/hydrogel-microstructure.webp" width="1036" height="1790" />
+    </svg>
+    <svg viewBox="776 77 246 171" width="100%" overflow="hidden" role="img" aria-label="Panel d, a close view of a pore with a 2 micrometre bar">
+      <image href="/studio/art/hydrogel-microstructure.webp" width="1036" height="1790" />
+    </svg>
+  </div>
+  <figcaption>Panels a and d from the top row. The bar in a represents twenty times the distance of the bar in d. The larger opening on the page alone tells us little about a change in pore size.</figcaption>
+</figure>
+
+The full row runs from **40 to 20 to 6 to 2 µm**. It lets the eye move from a field of pores to a single opening. Avoid drawing a box on **a** and connecting it to **d** unless you can locate that exact area in the original data.
+
+When a detail really is an inset, mark its position on the overview and give it its own scale. The [community checklist for publishing microscopy images](https://pmc.ncbi.nlm.nih.gov/articles/PMC10922596/) illustrates how to identify enlarged regions and keep annotations legible.
+
+<Callout title="Check a bar after resizing">
+  Suppose a 10 µm bar spans 100 pixels in a calibrated 1,000-pixel-wide image. Reduce the whole image to 600 pixels wide without cropping. The bar should now span 60 pixels and still read 10 µm. If the line stayed at 100 pixels, the layout software resized the image without the bar.
+</Callout>
+
+Keep each bar grouped with its micrograph. If you have to reconstruct a bar, work from a known distance in the source file. In [ImageJ’s Set Scale dialogue](https://imagej.net/ij/docs/menus/analyze.html), the **Global** option applies one calibration to every image. Leave it off when working across different pixel sizes.
+
+## What can the colours in an EDS map tell you?
+
+The colours identify the displayed channels and help you locate patterns within each map. Brightness alone cannot rank the amounts of different elements.
+
+In panel **e**, the red carbon map catches the eye more readily than the dark silicon map. A caption claiming “more carbon than silicon” would need separate quantitative evidence. Newbury and Bright describe [why comparisons across X-ray maps can mislead](https://www.nist.gov/publications/x-ray-mapping-energy-dispersive-and-wavelength-dispersive-x-ray-spectrometry-scanning). If concentration is the point of the figure, show the [quantitative mapping results](https://www.nist.gov/publications/electron-excited-x-ray-microanalysis-energy-dispersive-spectrometry-50-analytical) with a labelled scale and units.
+
+Keep the element symbol on every tile. A reader should be able to find **Fe** even when a printout turns both blue and purple into grey.
+
+## How should you caption a combined SEM and EDS figure?
+
+Name the panels, identify the reference image and state the scale for each group. Here is a caption for the microscopy portion of the hydrogel figure.
+
+> **Hydrogel microstructure and elemental maps.** (a–d) SEM views of the porous structure, with scale bars of 40, 20, 6 and 2 µm, respectively. (e) SEM reference image, merged view and individual EDS maps for Zn, Fe, O, Si, C, N, Na and Ca. Each scale bar in e represents 25 µm.
+
+The caption stops at **e**. The time, strain and frequency sweeps in **f–h** start a separate section on mechanical response. Keeping those plots together lets readers compare the axes without implying that a particular pore explains a change in the curves.
+
+## How can you check the layout before submission?
+
+Place the exported figure at the journal’s intended column width and ask a colleague to point out the SEM reference, read the smallest scale label and find the iron map.
+
+If they point to **d**, move the reference closer to the maps. If they need to zoom in to distinguish **6 µm** from **2 µm**, enlarge the labels or give the row more space. If they ask which colour means iron, put **Fe** directly on the tile.
+
+For the plots that follow the images, see our [guide to scientific data visualisation](/blog/scientific-data-visualization-guide/). You can also [open more multi-panel figures](/portfolio/multi-panel-figures/) to compare how different layouts group images and measurements.
