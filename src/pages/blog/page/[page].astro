@@ -29,7 +29,7 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={`Scientific Illustration Blog — Page ${page} | Lattice Visual`} description="More practical scientific illustration and research communication guides from Lattice Visual." {canonical} {jsonLd} {prev} {next} image={posts[0]?.data.ogImage?.src ?? posts[0]?.data.heroImage.src}>
+<BaseLayout noindex title={`Scientific Illustration Blog — Page ${page} | Lattice Visual`} description="More practical scientific illustration and research communication guides from Lattice Visual." {canonical} {jsonLd} {prev} {next} image={posts[0]?.data.ogImage?.src ?? posts[0]?.data.heroImage.src}>
   <header class="blog-taxonomy-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Page {page}</span></nav>
     <p class="section-label">Article archive</p><h1>Blog <span>/{page}</span></h1><p>More field notes on visual research communication.</p>

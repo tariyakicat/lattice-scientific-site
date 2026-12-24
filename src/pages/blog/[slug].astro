@@ -4,18 +4,34 @@ import { render } from "astro:content";
 import StudioLayout from "@/layouts/StudioLayout.astro";
 import FAQ from "@/components/blog/FAQ.astro";
 import StoryRow from "@/components/blog/StoryRow.astro";
-import { blogSlug, blogUrl, getAllBlogPosts, getPostAuthor, readingTime, type BlogEntry } from "@/lib/blog";
+import { archiveTagSlug, blogSlug, blogUrl, getAllBlogPosts, getPostAuthor, postCategorySlug, readingTime, type BlogEntry } from "@/lib/blog";
 
 export async function getStaticPaths() {
   const posts = await getAllBlogPosts();
-  return posts.map((post, index) => ({
-    params: { slug: blogSlug(post) },
-    props: { post, nextPost: posts.length > 1 ? posts[(index + 1) % posts.length] : undefined },
-  }));
+  const bySlug = new Map(posts.map(item => [blogSlug(item), item]));
+  return posts.map(post => {
+    const suggested = post.data.relatedSlugs.map(slug => bySlug.get(slug));
+    const sameTopic = posts.filter(item => item.data.category === post.data.category);
+    const related = [...new Set([...suggested, ...sameTopic])]
+      .filter((item): item is BlogEntry => Boolean(item && item !== post))
+      .slice(0, 3);
+    return { params: { slug: blogSlug(post) }, props: { post, related } };
+  });
 }
 
-interface Props { post: BlogEntry; nextPost?: BlogEntry; }
-const { post, nextPost } = Astro.props;
+interface Props { post: BlogEntry; related: BlogEntry[]; }
+const { post, related } = Astro.props;
+const category = postCategorySlug(post);
+const examples: Record<string, [string, string]> = {
+  "scientific-posters": ["Scientific poster examples", "/portfolio/posters/"],
+  "medical-illustration": ["Anatomical illustration examples", "/portfolio/figures/"],
+  "research-presentations": ["Research slide examples", "/portfolio/slides/"],
+  "data-visualization": ["Multi-panel research figures", "/portfolio/multi-panel-figures/"],
+  "graphical-abstracts": ["Graphical abstract examples", "/portfolio/graphical-abstracts/"],
+};
+const [format, gallery] = examples[category] ?? ["Scientific illustration portfolio", "/portfolio/"];
+const topics = new Map(post.data.tags.map(tag => [archiveTagSlug(tag), tag]));
+if (topics.has("electronic-scientific-poster")) topics.set("electronic-scientific-poster", "electronic scientific poster");
 const { Content, headings } = await render(post);
 const author = await getPostAuthor(post);
 if (!author) throw new Error(`Author not found for ${post.id}`);
@@ -29,23 +45,32 @@ const canonicalUrl = new URL(canonical, Astro.site).href;
 const hero = post.data.ogImage ?? post.data.heroImage;
 const time = readingTime(post);
 const authorLinks = Object.values(author.data.links).filter(Boolean);
-const publisherLogoUrl = new URL("/favicon.svg", Astro.site).href;
+const publisherLogoUrl = new URL("/brand/lattice-visual-logo.png", Astro.site).href;
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": canonicalUrl + "#article",
     headline: post.data.title,
+    abstract: post.data.tldr,
+    url: canonicalUrl,
+    isPartOf: { "@id": new URL("/#website", Astro.site).href },
+    hasPart: sections.map(section => ({
+      "@type": "WebPageElement", name: section.text, url: canonicalUrl + "#" + section.slug,
+    })),
     description: post.data.description,
     image: new URL(hero.src, Astro.site).href,
     author: {
       "@type": "Organization",
+      "@id": new URL("/editorial/#team", Astro.site).href,
       name: author.data.name,
       description: author.data.bio,
-      url: author.data.links.website ?? new URL("/", Astro.site).href,
+      url: new URL("/editorial/", Astro.site).href,
       sameAs: authorLinks,
     },
     publisher: {
       "@type": "Organization",
+      "@id": new URL("/#organization", Astro.site).href,
       name: "Lattice Visual",
       url: new URL("/", Astro.site).href,
       logo: { "@type": "ImageObject", url: publisherLogoUrl },
@@ -82,14 +107,14 @@ const jsonLd = [
     <header class="readerIntro">
       <a href="/blog/" class="backList"><i data-i="ArrowLeft"></i> Back to Blog</a>
       <div class="articleMeta mono">
-        <span>{post.data.category}</span>
+        <span><a href={`/blog/category/${category}/`}>{post.data.category} ↗</a></span>
         <time datetime={datePublished.toISOString().slice(0, 10)}>{date.format(datePublished)}</time>
         <span>{time.label}</span>
       </div>
       <h1 id="postTitle">{post.data.title}</h1>
       <p class="postSummary">{post.data.description}</p>
       <div class="byline">
-        By {author.data.name}
+        By <a href="/editorial/">{author.data.name}</a>
         {dateModified.getTime() !== datePublished.getTime() && (
           <span> · Updated <time datetime={dateModified.toISOString().slice(0, 10)}>{date.format(dateModified)}</time></span>
         )}
@@ -117,17 +142,31 @@ const jsonLd = [
           <Content />
           <FAQ items={post.data.faq} />
         </div>
+        <nav class="subjectLinks" aria-label="Related topics">
+          {Array.from(topics, ([slug, label]) => <a href={`/blog/tag/${slug}/`}>#{label}</a>)}
+        </nav>
         <div class="sourceBar between">
           <a href="/blog/"><i data-i="ArrowLeft"></i> All articles</a>
           <a href="#top">Back to top <i data-i="ArrowUp"></i></a>
         </div>
       </div>
     </div>
-    {nextPost && (
+    <nav class="guideLinks" aria-label="Studio work and services">
+      <a href={gallery}>{format} ↗</a>
+      <a href="/services/">Commission a scientific illustration →</a>
+    </nav>
+    {related.length > 0 && (
       <div class="storyMore">
-        <div class="mono cap" id="related-posts-title"><b></b>Next article</div>
-        <StoryRow post={nextPost} />
+        <div class="mono cap" id="related-posts-title"><b></b>Related articles</div>
+        {related.map(item => <StoryRow post={item} />)}
       </div>
     )}
   </article>
 </StudioLayout>
+<style>
+ .subjectLinks,.guideLinks {display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;}
+ .subjectLinks {font-size:14px;color:var(--note);margin:36px 0 20px;}
+ .guideLinks {justify-content:space-between;font-size:clamp(18px,1.6vw,25px);letter-spacing:-.03em;margin:36px 0 64px;font-weight:510;}
+ .subjectLinks a,.byline a,.guideLinks a {text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#bdc1bd;}
+ :is(.articleMeta,.subjectLinks,.byline,.guideLinks) a:hover {color:var(--rust);text-decoration-color:currentColor;}
+</style>

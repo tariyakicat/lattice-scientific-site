@@ -1,187 +1,122 @@
 ---
-title: "Scientific Presentation Design Guide"
-description: Design scientific presentation slides that make research clear for conferences, stakeholder meetings, biotech teams, and investor audiences.
-heroAlt: Scientific presentation deck about climate-driven food security displayed on a wide conference-room screen
-tldr: Scientific presentation design begins with the audience and the decision they need to make. Build one argument across the deck, give each slide one communication job, adapt paper figures for projection, and keep evidence legible from the back of the room. Rehearse with the final screen, timing, transitions, and speaker notes.
+title: "Scientific Presentation Design for Conference Slides"
+description: "Turn a six-panel figure into a conference slide. See which images to keep together, how to write the headline and what to check from the back row."
+heroAlt: "Climate and food security slide design study with a title projected on the wall and six supporting slide layouts on a screen in the foreground."
+tldr: "Choose the comparison the audience needs to see, write a slide title that explains it and enlarge the relevant panels together. Keep the labels, scale bars and qualifications that make the comparison fair. Check the projected slide from the back of the room before you rehearse the explanation."
 category: Research Presentations
 tags: [scientific presentation, research slides, scientific slide deck]
 author: lattice-visual-editorial-team
 datePublished: 2026-07-27
-dateModified: 2026-07-27
+dateModified: 2026-12-24
 heroImage: ../../assets/homepage/climate-research-slides-wide.png
-ogImage: ../../assets/homepage/climate-research-slides-wide.png
 faq:
-  - question: How many slides should a scientific presentation have?
-    answer: Slide count depends on timing and content, but each slide should have one clear communication job. Rehearse the complete talk rather than relying on a fixed slides-per-minute rule.
-  - question: What font size should scientific presentation slides use?
-    answer: Use text large enough to read from the back of the room. For many venues, body text below roughly 24 points becomes risky, but the final screen and room determine the appropriate size.
-  - question: Can I paste figures directly from my paper into slides?
-    answer: You can reuse evidence, but publication figures usually need simplified panels, larger labels, stronger annotations, and a clearer message for projection.
-  - question: What is the best structure for a research presentation?
-    answer: A reliable structure moves from audience context to question, approach, key evidence, conclusion, and implication, with transitions that explain why each step follows.
+  - question: "How many slides should a scientific presentation have?"
+    answer: "Time a complete rehearsal, including introductions and transitions. Leave the time required for questions. If a complex slide takes too long, narrow the question or split the explanation before adding more slides."
+  - question: "Can I reuse a figure from my paper in a talk?"
+    answer: "Check the reuse rights and credit the source. Keep the panels and context that support the specific comparison. Preserve scale bars, axes, units and uncertainty, and identify any extracts or adaptations."
+  - question: "What font size should I use for conference slides?"
+    answer: "Use the event template if required. Check the smallest meaningful label on the actual display or a comparable screen. If a viewer at the back cannot read it, enlarge the label or dedicate a slide to the detail."
+  - question: "Should I include the complete paper figure in my presentation?"
+    answer: "Include it if the audience needs the full arrangement to understand the argument. Otherwise, show the relevant comparison in the talk and keep the complete figure with its source and legend available for questions."
 featured: false
 draft: false
-relatedSlugs: [scientific-data-visualization-guide, electronic-scientific-poster-guide, scientific-poster-design-checklist]
+relatedSlugs: [scientific-data-visualization-guide, sem-images-eds-maps, electronic-scientific-poster-guide]
 ---
 
-import ComparisonTable from "@/components/blog/ComparisonTable.astro";
 import Callout from "@/components/blog/Callout.astro";
+import { Image } from "astro:assets";
+import beadSurfaces from "../../assets/portfolio/panels/alginate-bead-surfaces.webp";
 
-## What makes a scientific presentation effective?
+In the [presentation design study](/portfolio/work/climate-research-slides/) above, the small screen shows the speaker’s plan. You can see a question, a method, a map and a chart at once. The large screen gives the audience just the opening title.
 
-An effective scientific presentation gives the audience a clear reason to follow the research, enough evidence to trust the conclusion, and a visible implication. The slides support that argument rather than functioning as a projected paper.
+The distinction matters most when you reach the results. You know where to look in a figure you have spent weeks preparing. The person at the back of the room is seeing it for the first time.
 
-Google Trends shows substantially broader search interest for scientific presentation than for narrower terms such as graphical abstract template or electronic scientific poster. That makes presentation guidance an important entry point for researchers and for biotech, environmental, materials, and health companies preparing stakeholder conversations.
+## How do you turn a scientific paper figure into a slide?
 
-MIT's [AeroAstro Communication Lab slide-design guide](https://mitcommlab.mit.edu/aeroastro/commkit/slide-design/) recommends analysing the audience and context before designing slides. It also warns against copying dense paper figures directly into presentations because irrelevant data and small labels distract from the slide's main message.
+Write down the comparison you want the audience to make, then select the smallest group of panels that lets them make it fairly.
 
-## How should you plan a scientific slide deck?
+Take this [six-panel figure about bead surfaces](/portfolio/work/alginate-bead-surfaces/). Imagine that the next sentence in your talk is “Look at the two features marked with circles.” Which images need to be on screen together?
 
-Plan the argument before formatting slides. Write the audience, purpose, time limit, and desired outcome at the top of the brief.
+<figure style="margin:1.6em 0">
+  <Image
+    src={beadSurfaces}
+    alt="Two spectral plots above four electron micrographs. Panels c and d have circles and 200 nm bars. Panels e and f have arrows and 1 µm bars."
+    widths={[640,960,1280,1660]}
+    sizes="(max-width: 880px) 89vw, min(61vw, 830px)"
+  />
+  <figcaption>Original arrangement. The two spectra occupy the first row, the circled features the second and the arrows the third. <a href="/studio/art/alginate-bead-surfaces.webp">Open the full figure to inspect the labels.</a></figcaption>
+</figure>
 
-Clarify:
+Keep **c and d** together. Both have a 200 nm scale bar and a turquoise circle. Panels **e and f** carry arrows and 1 µm bars. Putting **c** next to **e** would invite the audience to compare apparent sizes across two different scales.
 
-- Who is in the room?
-- What do they already know?
-- What decision, question, or action follows the talk?
-- Which evidence is essential for that outcome?
-- What can move to backup slides?
+The spectra in **a and b** answer another question. If the talk depends on them, show them together on their own slide. Keep the “before” and “after” labels, the units and the direction of the horizontal axis. Here, the wavenumbers decrease from left to right.
 
-Then create a sentence-level story:
+## What should the finished comparison slide look like?
 
-1. This is the problem or opportunity.
-2. This is what is missing or uncertain.
-3. This is our approach.
-4. This is the strongest evidence.
-5. This is what the evidence means.
-6. This is the implication or next step.
+Give the two images equal space, keep their orientation and label them so a listener can follow your spoken directions.
 
-Only after this sequence works should you design individual slides.
+<figure style="margin:1.6em 0">
+  <svg viewBox="0 0 800 450" width="100%" role="img" aria-label="A 16 by 9 demonstration slide places panels c and d together. Each shows a circled feature and retains its 200 nanometre scale bar." style="display:block">
+    <rect width="800" height="450" fill="#102c35"/>
+    <path d="M30 30h52" stroke="#69dac6" stroke-width="6"/>
+    <text x="30" y="86" font-size="37" font-weight="600" fill="white">Both scale bars represent 200 nm</text>
+    <svg x="30" y="112" width="360" height="245" viewBox="80 1285 1360 922" overflow="hidden">
+      <image href="/studio/art/alginate-bead-surfaces.webp" width="3000" height="3400"/>
+    </svg>
+    <svg x="410" y="112" width="360" height="245" viewBox="1618 1285 1360 922" overflow="hidden">
+      <image href="/studio/art/alginate-bead-surfaces.webp" width="3000" height="3400"/>
+    </svg>
+    <text x="30" y="407" font-size="29" font-weight="600" fill="white">Panel c</text>
+    <text x="410" y="407" font-size="29" font-weight="600" fill="white">Panel d</text>
+    <text x="390" y="407" font-size="27" text-anchor="end" fill="#99eee0">200 nm</text>
+    <text x="770" y="407" font-size="27" text-anchor="end" fill="#99eee0">200 nm</text>
+  </svg>
+  <figcaption>Slide design exercise using panels c and d from the <a href="/portfolio/work/alginate-bead-surfaces/">bead surface figure</a>. Both images retain their own scale bars. The larger labels repeat those values for the audience.</figcaption>
+</figure>
 
-## How should the structure change for different audiences?
+Notice the position of each circle. The one on the left sits low in the frame. The one on the right sits near the centre. A speaker can guide a listener between them without a laser pointer.
 
-The scientific core stays accurate, but emphasis and vocabulary should change with the audience's needs.
-
-<ComparisonTable
-  caption="Scientific presentation structures by audience"
-  columns={[{ key: "audience", label: "Audience" }, { key: "emphasis", label: "Primary emphasis" }, { key: "evidence", label: "Evidence treatment" }]}
-  rows={[
-    { audience: "Research conference", emphasis: "Novel contribution and method", evidence: "Technical figures with essential detail" },
-    { audience: "Biotech leadership", emphasis: "Decision, risk, and development path", evidence: "Ranked findings and milestones" },
-    { audience: "Investor or partner", emphasis: "Unmet need, differentiation, and validation", evidence: "Clear claims linked to defensible proof" },
-    { audience: "Public or policy audience", emphasis: "Meaning, relevance, and consequence", evidence: "Plain-language visual explanations" },
-    { audience: "Internal project team", emphasis: "Progress, blockers, and next actions", evidence: "Operational metrics and open questions" },
-  ]}
-/>
-
-Do not remove uncertainty for non-specialist audiences. Translate it into understandable visual and verbal terms.
-
-## What should each research slide contain?
-
-Each slide should have one communication job and one dominant visual hierarchy. The slide title should state the takeaway whenever the evidence supports a concise conclusion.
-
-A strong evidence slide often contains:
-
-- a message title;
-- one main chart, image, or diagram;
-- direct annotation of the key comparison;
-- a short source or method note;
-- optional context needed to interpret the evidence.
-
-Move detailed citations, secondary controls, and additional analyses to a consistent footer or backup section. Do not use a generic title such as "Results" when the slide can state the actual finding.
-
-<Callout title="One slide is not one manuscript figure">
-  A manuscript figure may support careful reading at close range. A slide must communicate during a live explanation, often from several metres away. Rebuild the hierarchy for presentation rather than shrinking the paper.
+<Callout title="Try this spoken introduction">
+  “Both scale bars represent 200 nanometres. In the left image, look just below the centre for a cluster of bright spots. Now follow the circle in the right image to the opening in the mesh.”
 </Callout>
 
-## How do you adapt scientific figures for slides?
+This exercise teaches the audience how to read the images. A research talk also needs the verified sample names, the source and the reason the comparison matters. Retrieve those from the original legend. The letters alone cannot tell you which treatment a sample received, or whether the difference is representative.
 
-Adapt figures by preserving the data while changing the presentation layer. Remove panels that are not discussed, enlarge labels, simplify legends, and annotate the evidence as it is introduced.
+## How do you write an accurate title for a results slide?
 
-Use this sequence:
+State the most specific observation or conclusion the displayed evidence can support.
 
-1. identify the one comparison the audience needs;
-2. isolate the relevant panel or rebuild the chart from source data;
-3. enlarge type, marks, and annotations;
-4. reduce non-essential gridlines and decoration;
-5. highlight the relevant series without hiding other data;
-6. add a concise source and method note;
-7. verify that the visual remains scientifically faithful.
+[MIT’s slide design guide](https://mitcommlab.mit.edu/aeroastro/commkit/slide-design/) recommends building a slide around a message and using the title to express it. [Penn State’s assertion–evidence guidelines](https://www.writing.engr.psu.edu/guidelines_AE_slides.pdf) pair a sentence headline with visual evidence. For the microscopy example, try reading these alternatives aloud.
 
-The [scientific data visualization guide](/blog/scientific-data-visualization-guide/) explains how to choose charts, encode uncertainty, and use accessible colour.
+- **“Results.”** The audience knows the section of the talk but has no clue where to look.
+- **“Both micrographs show a 200 nm scale bar.”** This directs attention to scale and can be checked against the slide.
+- **“Treatment reduced pore size.”** The two selected fields alone cannot support that conclusion. A speaker making this claim would also need the group identities, sampling context and a quantitative comparison.
 
-## What font sizes and layouts work for scientific presentations?
+When you have measurements, bring the comparison and its uncertainty onto the slide where you make the claim. See the [guide to presenting scientific data](/blog/scientific-data-visualization-guide/) for ways to pair observations with summary values.
 
-Font sizes must work for the room, screen, and audience. Test the actual presentation on a comparable display rather than choosing size from a desktop monitor.
+## How do you structure a scientific conference talk?
 
-A practical starting hierarchy for 16:9 slides is:
+Start with the question, explain what was compared, then show the evidence in the order needed to answer it.
 
-- 32-44 pt message titles;
-- 24-32 pt body or annotation text;
-- 20-24 pt source notes only when necessary;
-- chart labels no smaller than the surrounding explanation.
+For a talk built around the surface figure, introduce the two samples before the micrographs. Explain what the circles identify. Give the audience a moment to find them, then bring in the measurements that support your interpretation. Finish by saying which part of the question the evidence leaves open.
 
-These are starting points, not fixed rules. Large lecture halls may require more generous sizes.
+Keep the complete figure and legend available for discussion. If the conclusion depends on a control, show that control during the talk. The audience needs it before deciding whether the conclusion follows.
 
-Use stable margins, align objects to a small set of guides, and keep recurring elements in the same location. Microsoft's [PowerPoint grid and guide documentation](https://support.microsoft.com/en-us/powerpoint/work-with-gridlines-and-use-snap-to-grid-in-powerpoint) explains how guides support alignment without appearing during the slide show.
+## How do you check font size and accessibility before presenting?
 
-## How should colour and motion be used?
+Test the smallest label that could change the meaning of the slide, then check the order in which someone using a screen reader would encounter the content.
 
-Colour should help the audience track meaning across the deck. Use the same colour for the same condition, product, group, or pathway throughout.
+[Microsoft’s accessibility guidance for PowerPoint](https://support.microsoft.com/en-us/accessibility/powerpoint/make-your-powerpoint-presentations-accessible-to-people-with-disabilities) suggests type of at least 18 pt. A large room may require much larger lettering. Text embedded in a figure can also be far smaller than the rest of the slide. Ask a colleague at the back to read “200 nm” and explain which image it belongs to.
 
-Motion should reveal sequence or change. Appropriate uses include:
+Use the [PowerPoint Reading Order pane](https://support.microsoft.com/en-us/powerpoint/make-slides-easier-to-read-by-using-the-reading-order-pane) to check that the title comes before the images and that the explanation of the left panel precedes the right. Describe the features in words as well as marking them with colour. If you distribute the slides, add alternative text that reflects the panels actually shown.
 
-- introducing steps in a mechanism;
-- building a complex chart in a controlled order;
-- comparing before and after states;
-- moving from system overview to detail.
+## What should you rehearse with the final file?
 
-Avoid decorative transitions, continuous movement, and animations that change the perceived data. Provide an understandable static state for exported PDFs and reduced-motion contexts.
+Rehearse the talk in presentation mode with the same time limit, display proportions and controls you expect at the venue.
 
-## How do you design a slide deck for biotech or industry?
+- Pause on each comparison before speaking. Can someone locate the relevant evidence unaided?
+- Check the display for cropped footnotes, missing symbols and washed-out annotations. Try the PDF backup with animations removed.
+- Jump from the comparison slide to the original figure and back. Check that the panel letters still agree.
+- Time the full run, including handovers and questions. If you run over, remove a secondary argument before shortening the explanation of the main figure.
 
-Industry decks need scientific credibility and decision clarity. The audience may include researchers, executives, commercial teams, regulators, partners, and investors with different technical depth.
-
-Build a layered narrative:
-
-- plain-language headline;
-- defensible technical evidence;
-- clearly stated limitations;
-- development stage and next milestone;
-- decision or collaboration request.
-
-Separate measured outcomes from projections. Use labels such as observed, modelled, planned, or illustrative where needed. A visually confident deck should not make an early result look more mature than it is.
-
-Explore [presentation examples](/portfolio/slides/) to see how research can be organised into a clear visual narrative.
-
-## What should you check before presenting?
-
-Rehearse the communication, not only the words. Test timing, slide order, visual legibility, transitions, and technical backup.
-
-- [ ] The opening establishes relevance quickly.
-- [ ] Every slide has one clear job.
-- [ ] Main figures are readable from the back of the room.
-- [ ] Acronyms are introduced or removed.
-- [ ] Claims and uncertainty match the evidence.
-- [ ] Citations are present where needed.
-- [ ] Videos and animations work offline.
-- [ ] Fonts and symbols render on the presentation computer.
-- [ ] A PDF backup is available.
-- [ ] Backup slides answer likely technical questions.
-
-Microsoft's [speaker-notes guidance](https://support.microsoft.com/en-us/office/add-speaker-notes-to-your-slides-26985155-35f5-45ba-812b-e1bd3c48928e) can help separate the spoken explanation from what belongs on screen.
-
-## When should you hire a scientific presentation designer?
-
-Specialist support is useful when the deck must translate complex evidence across audiences, align with a company identity, or support a high-value decision.
-
-Consider professional support for:
-
-- conference keynotes and invited talks;
-- biotech investor or partner decks;
-- launch and milestone presentations;
-- grant or impact showcases;
-- decks with custom scientific illustrations;
-- presentations that must become posters, reports, or microsites.
-
-View [selected slide work](/portfolio/slides/) or [contact Lattice Visual](/#contact) to turn a manuscript, dataset, or technical brief into a presentation system.
+For a session that also requires a standalone digital poster, [plan the screen layout separately](/blog/electronic-scientific-poster-guide/). A visitor reading the poster will need the context you supplied aloud.

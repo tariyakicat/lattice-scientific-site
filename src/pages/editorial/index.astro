@@ -1,0 +1,39 @@
+---
+import StudioLayout from "@/layouts/StudioLayout.astro";
+import { getEntry } from "astro:content";
+const author = await getEntry("authors", "lattice-visual-editorial-team");
+if (!author) throw new Error("Editorial team entry missing");
+const url = new URL("/editorial/", Astro.site).href;
+const description = "How the Lattice Visual Editorial Team uses original illustrations, checks publisher guidance and handles corrections to scientific design articles.";
+const jsonLd = {
+  "@context":"https://schema.org", "@type":"AboutPage", url, description,
+  mainEntity: {
+    "@type":"Organization", "@id":url + "#team", name:author.data.name, url,
+    description:author.data.bio, parentOrganization:{"@id":new URL("/#organization", Astro.site).href},
+  },
+};
+---
+<StudioLayout mode="singlePage" title="Editorial Team & Sources | Lattice Visual" {description} canonical="/editorial/" {jsonLd}>
+  <article class="wrap reading">
+    <a href="/blog/" class="backList">← All articles</a>
+    <div class="mono cap"><b></b>About the guides</div>
+    <h1 id="team">{author.data.name}</h1>
+    <p class="postSummary">We write about the practical decisions that turn research into figures, posters and presentations. Our examples come from the studio’s <a href="/portfolio/">scientific illustration portfolio</a>.</p>
+    <div class="prose">
+      <h2>Where do the recommendations come from?</h2>
+      <p>For submission requirements, follow the linked journal, publisher or conference instructions. A publication can set its own dimensions or formats. In our <a href="/blog/elsevier-graphical-abstract-requirements/">guide to graphical abstract sizes</a> we show how to check the order of width and height against the original wording.</p>
+      <p>Layout exercises and sample calculations illustrate our design choices. For example, the <a href="/blog/scientific-presentation-design/">slide design guide</a> shows how we select a pair of images from a full figure. The underlying study remains the authority on its findings.</p>
+      <h2>How should I credit an example?</h2>
+      <p>Identify Lattice Visual, give the title and link to the individual project or guide. Contact the studio about permissions before reproducing artwork. A public preview does not grant a licence to republish the image.</p>
+      <h2>How can I suggest a correction?</h2>
+      <p>Email <a href="mailto:contact@latticevisual.com">contact@latticevisual.com</a> with the page address, the passage or figure and a link to the source. Guides display their publication date and, after a substantive revision, the date of the update.</p>
+    </div>
+  </article>
+</StudioLayout>
+<style>
+  .reading.wrap {max-width: 900px;}
+  .reading .cap {display:flex; color:var(--rust); margin-top:18px;}
+  h1#team {color:var(--ink);margin:20px 0 28px; font-size:clamp(40px,5vw,74px);}
+  .postSummary {margin-bottom:35px;}
+  .postSummary a {color:var(--rust);text-decoration:underline;}
+</style>

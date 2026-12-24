@@ -1,4 +1,4 @@
-window.SCI_WORKS = [
+export const studioWorks = [
   {
     "id": "janus-nanoparticles",
     "title": "Janus nanoparticles and ferroptosis",
@@ -378,7 +378,7 @@ window.SCI_WORKS = [
     "title": "Climate and food security poster",
     "category": "Posters",
     "field": "Scientific poster design",
-    "summary": "This poster design study combines regional data graphics, a world map and short research summaries in a portrait conference layout.",
+    "summary": "A portrait poster layout study with a left-hand abstract column, a sample chart and an iceberg photograph. The text and data are illustrative.",
     "thumb": "/studio/art/climate-food-poster-thumb.webp",
     "full": "/studio/art/climate-food-poster.webp",
     "width": 735,
@@ -477,7 +477,7 @@ window.SCI_WORKS = [
     "title": "Mitochondrial injury in acute pancreatitis",
     "category": "Figures",
     "field": "Cell biology",
-    "summary": "Normal and injured pancreas illustrations frame two cellular views of iron handling, lipid peroxidation and mitochondrial quality control.",
+    "summary": "Normal and injured pancreas illustrations lead to a single enlarged cell showing iron handling, lipid peroxidation and two mitochondrial states.",
     "thumb": "/studio/art/pancreatic-mitochondria-thumb.webp",
     "full": "/studio/art/pancreatic-mitochondria.webp",
     "width": 2600,
@@ -935,3 +935,5 @@ window.SCI_WORKS = [
     "height": 2600
   }
 ];
+
+if (typeof window !== 'undefined') window.SCI_WORKS = studioWorks;

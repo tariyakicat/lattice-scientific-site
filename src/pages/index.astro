@@ -3,13 +3,37 @@ import StudioLayout from '@/layouts/StudioLayout.astro';
 import VisualLibrary from '@/components/VisualLibrary.astro';
 import StudioBrand from '@/components/StudioBrand.astro';
 
-const description = 'Custom graphical abstracts, mechanism diagrams and scientific illustrations for research communication. Explore our work and discuss your next figure.';
-const organizationJsonLd = {
-  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Lattice Visual',
-  url: new URL('/', Astro.site).href, email: 'contact@latticevisual.com', description,
+import { getPublicPortfolio, portfolioSlug } from '@/lib/portfolio';
+import { studioWorks } from '@/scripts/studio/gallery-data.js';
+import { series, paperStyle, rowStyle, projectPath } from '@/scripts/studio/prints.js';
+import { services } from '@/scripts/studio/services';
+
+const projectIds = new Set((await getPublicPortfolio()).map(portfolioSlug));
+const byId = (id: string) => {
+  const item = studioWorks.find(work => work.id === id);
+  if (!item) throw new Error('Unknown studio artwork: ' + id);
+  return item;
+};
+const featured = series.highlights.slice(0, 6).map(byId);
+const rows = [featured.slice(0, 2), featured.slice(2, 4), featured.slice(4)];
+const proofs = services.map(service => byId(service.sample));
+const proofLink = (work: typeof studioWorks[number]) => projectIds.has(work.id) ? projectPath(work.id) : work.full;
+const title = 'Scientific Illustration & Graphical Abstract Design | Lattice Visual';
+const description = 'Lattice Visual creates custom graphical abstracts, mechanism diagrams and scientific figures for researchers. Explore the work and commission an illustration.';
+const homepage = {
+  '@context': 'https://schema.org', '@type': 'WebPage', name: title,
+  url: new URL('/', Astro.site).href, description,
+  publisher: { '@id': new URL('/#organization', Astro.site).href },
+  mainEntity: {
+    '@type': 'ItemList', name: 'Selected work',
+    itemListElement: featured.filter(work => projectIds.has(work.id)).map((work, index) => ({
+      '@type': 'ListItem', position: index + 1, name: work.title,
+      url: new URL(projectPath(work.id), Astro.site).href,
+    })),
+  },
 };
 ---
-<StudioLayout title="Lattice Visual — Scientific Illustration" {description} jsonLd={organizationJsonLd}>
+<StudioLayout {title} {description} jsonLd={homepage}>
 <section id="cover" aria-labelledby="heading">
  <div class="scope" id="scope">
    <div class="track" hidden aria-hidden="true">
@@ -64,7 +88,7 @@ const organizationJsonLd = {
    <div class="labStage">
     <div class="labType">
      <div class="mono cap"><b></b>3D Lab<span id="exSeries"></span></div>
-     <div class="currentStudy" aria-live="off"><h2 id="exTitle"></h2><p id="modelDesc"></p></div>
+     <div class="currentStudy" aria-live="off"><h2 id="exTitle">Diatom shell<span>.</span></h2><p id="modelDesc">Separate the two patterned silica valves to see the golden chloroplasts between them.</p></div>
      <div class="parameter">
       <div class="readingValue"><label id="paramName" for="amount"></label><span class="mono" id="percentage" aria-hidden="true"></span></div>
       <input id="amount" type="range" min="0" max="100" step="1">
@@ -111,10 +135,31 @@ const organizationJsonLd = {
      <button aria-pressed="false" data-collection="materials">Materials</button>
      <button aria-pressed="false" data-collection="panels">Multi-panel</button>
    </div>
-   <button class="pill outline" data-archive><i data-i="LayoutGrid"></i>View all 85</button>
+   <a class="pill outline" data-archive href="/portfolio/"><i data-i="LayoutGrid"></i>View all {studioWorks.length}</a>
  </div>
  <div class="wrap prints">
-    <div id="printGrid"></div>
+    <div id="printGrid" data-projects={Array.from(projectIds).join(' ')}>
+      {rows.map(pair => (
+        <div class="printPair" style={rowStyle(pair, 2)}>
+          {pair.map(work => (
+            <div class="print">
+              <button class="printMat" style={paperStyle(work)} data-enlarge={work.id} aria-label={'Enlarge ' + work.title}>
+                <img src={work.thumb} srcset={work.thumb+' 1x, '+work.full+' 2x'} alt={work.summary} width={work.width} height={work.height} loading="lazy" decoding="async" />
+              </button>
+              {projectIds.has(work.id) ? (
+                <a class="printLabel" href={projectPath(work.id)}>
+                  <span class="mono">{work.field}</span><strong>{work.title}</strong><i data-i="ArrowUpRight"></i>
+                </a>
+              ) : (
+                <button class="printLabel" data-enlarge={work.id}>
+                  <span class="mono">{work.field}</span><strong>{work.title}</strong><i data-i="ArrowUpRight"></i>
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
     <div class="printPaging"><span class="mono" id="printCount"></span><button class="pill outline" id="printsMore"></button></div>
  </div>
 </section>
@@ -122,11 +167,33 @@ const organizationJsonLd = {
   <div class="wrap">
     <div class="mono cap"><b></b>Services</div>
     <div class="offer">
-      <div class="offerLeft"><h2 id="serviceHeading">What we do<span>.</span></h2><div id="serviceList"></div></div>
+      <div class="offerLeft">
+        <h2 id="serviceHeading">What we do<span>.</span></h2>
+        <div id="serviceList">
+          {services.map(({name, summary, collection, filter, sample}, i) => (
+            <div class="serviceRow" data-sample={sample}>
+              <button aria-controls={'detail' + i} aria-expanded={i === 0 ? 'true' : 'false'}>
+                <span class="mono">{String(i + 1).padStart(2, '0')}</span>{name}<i data-i={i ? 'Plus' : 'Minus'}></i>
+              </button>
+              <div class="serviceInfo" id={'detail' + i} hidden={i !== 0}>
+                <p>{summary}</p>
+                <a class="textAction" data-examples={filter} href={collection} aria-label={'View examples of ' + name.toLowerCase()}>View examples <i data-i="ArrowUpRight"></i></a>
+              </div>
+            </div>
+          ))}
+        </div>
+        <a class="textAction commissionGuide" href="/services/">How to commission an illustration <i data-i="ArrowRight"></i></a>
+      </div>
       <div class="proof">
-        <div class="sampleStage" id="samples"></div>
+        <div class="sampleStage" id="samples">
+          {proofs.map((work, i) => (
+            <button class:list={['samplePlate', { front: i === 0 }]} hidden={i !== 0} aria-label={'Enlarge ' + work.title} data-href={proofLink(work)}>
+              <img src={work.thumb} srcset={work.thumb+' 1x, '+work.full+' 2x'} alt={work.summary} width={work.width} height={work.height} loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
         <div class="proofBar between">
-          <span id="proofLabel"></span>
+          <a id="proofLabel" href={proofLink(proofs[0])}>{proofs[0].title}</a>
           <button class="circ" id="proofZoom" aria-label="Open example"><i data-i="Maximize2"></i></button>
         </div>
       </div>
@@ -178,3 +245,17 @@ const organizationJsonLd = {
   import '@/scripts/studio/visual-library.js';
   import '@/scripts/studio/cinema.js';
 </script>
+
+<style is:global>
+  #printGrid .printMat {cursor:zoom-in}
+  #printGrid .printLabel {text-align:left}
+  #printGrid .printLabel:hover strong, #services #proofLabel:hover {color:#ff7649}
+  #services #proofLabel::after {content:' ↗';color:#ff7649}
+  #services .commissionGuide {margin-top:clamp(22px,3vh,45px);font-size:clamp(14px,1vw,17px);white-space:normal;line-height:1.3}
+  .lv-art .lv-project {display:flex;align-items:center;gap:6px;margin-top:20px;width:fit-content;font-size:16px;border-bottom:1px solid currentColor;padding-bottom:4px}
+  .lv-art .lv-project:hover {color:#ff7649}
+  @media (scripting:none) {
+    #services .serviceInfo[hidden] {display:block!important}
+    #work .printPaging, #work .workFilters {display:none}
+  }
+</style>

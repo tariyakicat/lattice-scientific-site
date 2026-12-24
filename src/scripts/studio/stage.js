@@ -1,3 +1,4 @@
+import { series, rowStyle, paperStyle, projectPath } from './prints.js'
 import './cover.js'
 import * as T from 'three'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
@@ -16,18 +17,12 @@ const pad=x=>String(x).padStart(2,'0')
 const box=$('#work'),wall=$('#printGrid'),more=$('#printsMore'),floor=$('.showFloor'),panel=$('.exhibition'),mat=$('#sculptures'),canvas=$('#objects'),dialog=$('#studyDialog')
 const stageTitle=$('#exTitle'),prev=$('#exPrev'),next=$('#exNext'),play=$('#exPlay')
 const tabs=$$('[data-collection]')
-const series={
- highlights:['janus-nanoparticles','phototherapy-and-pyroptosis','composite-fibre-interface','acoustic-metasurface','tumour-immune-signalling','wound-iron-homeostasis','magnetic-hydrogel-repair','regenerative-skin-system','gingival-hydrogel','nanozyme-signalling','bioinspired-dressing','biomaterials-mechanism','hydrogel-bone-interface','algal-recovery','field-responsive-dressing','bone-repair-microspheres'],
- diagrams:['tumour-immune-signalling','wound-iron-homeostasis','janus-nanoparticles','phototherapy-and-pyroptosis','bioinspired-dressing','biomaterials-mechanism','regenerative-skin-system','algal-recovery','nanozyme-signalling','skin-sensory-pathway','hydrogel-bone-interface','bladder-tumour-site'],
- materials:['composite-fibre-interface','acoustic-metasurface','bone-repair-microspheres','magnetic-hydrogel-repair','zinc-membrane','epoxy-foam-process','nanozyme-signalling','hydrogel-bone-interface','field-responsive-dressing','janus-nanoparticles','biomaterials-mechanism','bioinspired-dressing'],
- panels:['hydrogel-microstructure','nanoparticle-characterisation','algal-physiology','reactor-performance','alginate-bead-surfaces','community-expression-atlas','hydrogel-catalysis','wound-oxidative-response','extracellular-matrix-signals','water-treatment-cycles','fluorescence-and-algal-growth','ciprofloxacin-breakdown']
-}
-const papers={
- 'janus-nanoparticles':['linear-gradient(90deg,#fffcfb,#c0e6ff)','0%'],
- 'skin-sensory-pathway':['linear-gradient(#ddf4ff 2%,#fff 91%)','0%'],
- 'acoustic-metasurface':['#a1c4fd','0%']
-}
-let selected,plates,limit
+const projects=new Set(wall.dataset.projects.split(' '))
+let selected='highlights', plates=series.highlights.map(by), limit=wall.querySelectorAll('.print').length
+wall.addEventListener('click', event=>{
+ const target=event.target.closest('[data-enlarge]')
+ if(target)window.openWork(target.dataset.enlarge,plates)
+})
 function grid(howMany){
  const start=limit||0
  limit=min(howMany,plates.length)
@@ -36,28 +31,27 @@ function grid(howMany){
  for(let k=start;k<limit;k+=size){
   const row=document.createElement('div'),pair=plates.slice(k,k+size)
   row.className='printPair'+(size===4?' panelRow':'')
-  const aspects=pair.map(w=>clamp(w.width/w.height,.55,1.91))
-  const sum=aspects.reduce((a,b)=>a+b)
-  row.style.setProperty('--cols',aspects.map(a=>a+'fr').join(' '))
-  row.style.setProperty('--paperSize','min('+(size===4?83:86.4)/sum+'vw,'+(size===4?1540:1600)/sum+'px)')
+  row.style.cssText=rowStyle(pair,size)
   for(const work of pair){
-    const [tint,pad]=papers[work.id]||['#fff','2.5%']
-    const button=document.createElement('button'),pic=document.createElement('span'),im=new Image()
-    button.className='print'
-    button.setAttribute('aria-label','Enlarge '+work.title)
-    pic.className='printMat';pic.style.setProperty('--ar',work.width/work.height)
-    pic.style.setProperty('--paper',tint);pic.style.setProperty('--pad',pad)
-    im.alt='';im.loading='lazy';im.decoding='async';im.width=work.width;im.height=work.height
+    const card=document.createElement('div'),pic=document.createElement('button'),im=new Image()
+    card.className='print'
+    pic.className='printMat'
+    pic.style.cssText=paperStyle(work)
+    pic.setAttribute('aria-label','Enlarge '+work.title)
+    pic.dataset.enlarge=work.id
+    im.alt=work.summary;im.loading='lazy';im.decoding='async';im.width=work.width;im.height=work.height
     im.src=work.thumb;im.srcset=work.thumb+' 1x, '+work.full+' 2x'
-    pic.append(im);button.append(pic)
-    const label=document.createElement('span')
+    pic.append(im)
+    const available=projects.has(work.id)
+    const label=document.createElement(available?'a':'button')
+    if(available)label.href=projectPath(work.id)
+    else label.dataset.enlarge=work.id
     label.className='printLabel'
     label.innerHTML='<span class="mono"></span><strong></strong>'+ic('ArrowUpRight')
     $('strong',label).textContent=work.title
     $('.mono',label).textContent=work.field
-    button.append(label)
-    button.onclick=()=>window.openWork(work.id,plates)
-    row.append(button)
+    card.append(pic,label)
+    row.append(card)
   }
   fragment.append(row)
  }
@@ -427,4 +421,4 @@ new IntersectionObserver(([entry])=>{
  activeEnough=entry.isIntersecting&&entry.intersectionRatio>.66
  if(visible)wake()
 },{threshold:[0,.04,.67]}).observe(mat)
-collect('highlights');setZoom(1);refresh()
+grid(limit);setZoom(1);refresh()

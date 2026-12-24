@@ -20,7 +20,7 @@ const styles = mode
   : ["stage", "archive", "brief", "orbit", "deck", "lab"];
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <BaseHead {...metadata} type={headType} />
     <meta name="theme-color" content="#060707" />
@@ -57,7 +57,7 @@ const styles = mode
           <a href={home+"#work"}>Work</a>
           <a href={home+"#services"}>Services</a>
           <a href={home+"#process"}>Process</a>
-          <a href="/blog/" aria-current={mode ? "page" : undefined}>Blog</a>
+          <a href="/blog/" aria-current={Astro.url.pathname.startsWith("/blog/") ? "page" : undefined}>Blog</a>
           <a href={home+"#library"}>Library</a>
         </nav>
         <button class="pill navBrief" data-brief>Start a project <i data-i="ArrowUpRight"></i></button>
@@ -70,10 +70,11 @@ const styles = mode
         <div class="mono cap"><b></b>Get in touch</div>
         <button class="finale" data-brief>Let’s talk<span>.</span><span class="finalArrow"><i data-i="ArrowUpRight"></i></span></button>
         <a class="mail" href="mailto:contact@latticevisual.com">contact@latticevisual.com</a>
-        <div class="between last">
+        <div class="between last" style="flex-wrap:wrap">
           <a class="word" href={mode ? "/" : "#top"}><StudioBrand /></a>
           <span>© {new Date().getFullYear()} Lattice Visual</span>
           <a href="/portfolio/">Portfolio</a>
+          <a href="/services/">Services</a>
           <a href="/blog/">Blog</a>
           <a href="/resources/">Resources</a>
           <a href="/applications/">Applications</a>

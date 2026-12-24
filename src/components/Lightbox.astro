@@ -1,6 +1,6 @@
 ---
 import type { PortfolioEntry } from "@/lib/portfolio";
-import { categorySlugForProject, portfolioAlt, portfolioSlug } from "@/lib/portfolio";
+import { categorySlugForProject, portfolioAlt, portfolioSlug, portfolioUrl } from "@/lib/portfolio";
 
 interface Props {
   projects: PortfolioEntry[];
@@ -10,6 +10,7 @@ interface Props {
 const { projects, id = "portfolio-lightbox" } = Astro.props;
 const lightboxProjects = projects.map((project) => ({
   slug: portfolioSlug(project),
+  href: portfolioUrl(project),
   title: project.data.title,
   category: project.data.category,
   categorySlug: categorySlugForProject(project),
@@ -53,6 +54,7 @@ const lightboxProjects = projects.map((project) => ({
           <h2 data-lightbox-title></h2>
           <p class="portfolio-lightbox-field" data-lightbox-field></p>
           <p class="portfolio-lightbox-summary" data-lightbox-summary></p>
+          <a class="figure-original" data-case-link>Read the project notes →</a>
           <a class="figure-original" data-original target="_blank" rel="noopener">Open full-size image ↗</a>
           <dl>
             <div data-lightbox-tools-row><dt>Tools</dt><dd data-lightbox-tools></dd></div>
@@ -79,7 +81,7 @@ const lightboxProjects = projects.map((project) => ({
     const dialog = root.querySelector<HTMLDialogElement>("dialog");
     const payload = root.querySelector<HTMLScriptElement>("[data-portfolio-data]");
     if (!dialog || !payload) return;
-    type LightboxProject = { slug: string; title: string; category: string; categorySlug: string; field: string; summary: string; client: string | null; tools: string[]; finalImage: string; draftImage: string | null; gallery: string[]; finalAlt: string; draftAlt: string };
+    type LightboxProject = { href: string; slug: string; title: string; category: string; categorySlug: string; field: string; summary: string; client: string | null; tools: string[]; finalImage: string; draftImage: string | null; gallery: string[]; finalAlt: string; draftAlt: string };
     const projects = JSON.parse(payload.textContent ?? "[]") as LightboxProject[];
     const bySlug = new Map(projects.map((project) => [project.slug, project]));
     const title = dialog.querySelector<HTMLElement>("[data-lightbox-title]");
@@ -97,6 +99,7 @@ const lightboxProjects = projects.map((project) => ({
     const range = dialog.querySelector<HTMLInputElement>("[data-lightbox-range]");
     const thumbs = dialog.querySelector<HTMLElement>("[data-lightbox-thumbs]");
     const enquire = dialog.querySelector<HTMLAnchorElement>(".portfolio-lightbox-cta");
+    const caseLink = dialog.querySelector<HTMLAnchorElement>("[data-case-link]");
     const original = dialog.querySelector<HTMLAnchorElement>("[data-original]");
     const position = dialog.querySelector<HTMLElement>("[data-lightbox-position]");
     let activeSlug = projects[0]?.slug ?? "";
@@ -128,7 +131,8 @@ const lightboxProjects = projects.map((project) => ({
       if (!project) return;
       activeSlug = slug;
       dialog.querySelector(".portfolio-lightbox-layout")?.scrollTo(0, 0);
-      if (enquire) enquire.href = workEnquiryUrl(project.title, project.category);
+      if (caseLink) caseLink.href = project.href;
+      if (enquire) enquire.href = workEnquiryUrl(project.title, project.category, project.slug);
       if (title) title.textContent = project.title;
       if (category) category.textContent = project.category;
       if (field) field.textContent = project.field;

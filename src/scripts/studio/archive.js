@@ -1,3 +1,5 @@
+import { projectPath } from './prints.js'
+
 (() => {
   'use strict';
 
@@ -46,6 +48,7 @@
   let dragOrigin;
   let pinch;
   const touches = new Map();
+  const projects = new Set(document.querySelector('#printGrid').dataset.projects.split(' '));
   const getWorks = () => window.SCI_WORKS || [];
   // A cross-section by research area. Preserve the publication format on
   // every project, including the original multi-panel figures.
@@ -213,6 +216,7 @@
           <h2 id="lv-view-title"></h2>
           <p class="lv-field"></p>
           <p class="lv-summary"></p>
+          <a class="lv-project" hidden>View project page ${icon('open')}</a>
           <button type="button" class="lv-discuss">Discuss similar work ${icon('open')}</button>
         </article>
       </div>
@@ -269,6 +273,10 @@
     viewer.querySelector('#lv-view-title').textContent = work.title;
     viewer.querySelector('.lv-field').textContent = work.field;
     viewer.querySelector('.lv-summary').textContent = work.summary;
+    const project = viewer.querySelector('.lv-project');
+    project.hidden = !projects.has(work.id);
+    if (project.hidden) project.removeAttribute('href');
+    else project.href = projectPath(work.id);
     viewer.querySelector('.lv-position b').textContent = formatNumber(index + 1);
     viewer.querySelector('.lv-position span').textContent = formatNumber(currentList.length);
     viewer.querySelectorAll('[data-step]').forEach(control => { control.disabled = currentList.length < 2; });

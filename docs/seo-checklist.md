@@ -1,17 +1,19 @@
 # Blog SEO and AI Search Checklist
 
+Use the [SCI discovery and GEO plan](./seo-geo.md) for the daily observation schedule and evidence rules.
+
 ## Every deployment
 
-- Run `npm run build` and resolve all Astro content-schema errors.
+- Run `npm run build` and resolve Astro content-schema and postbuild discovery errors.
 - Confirm canonical, Open Graph, Twitter, BlogPosting, FAQPage, and BreadcrumbList output.
 - Test representative posts in Google Rich Results Test.
 - Check that `/rss.xml`, `/sitemap-index.xml`, `/robots.txt`, and `/llms.txt` return successfully.
-- Verify new posts appear in the blog index, category page, tag pages, RSS feed, and sitemap.
+- Verify new posts appear in the blog index, category page, relevant topic pages, RSS feed and sitemap. Respect redirected tag aliases and intentionally excluded archives.
 
 ## Search discovery
 
-- Submit the sitemap to Google Search Console.
-- Submit the sitemap to Bing Webmaster Tools. Bing indexing is important for discovery by search products that depend on Bing's index, including some AI-search experiences.
+- Check the existing SCI sitemap in Google Search Console. Avoid submitting it again during routine publication.
+- Review Bing Webmaster Tools when authorised access is available.
 - Consider IndexNow after the publishing cadence justifies it.
 - Inspect indexing and canonical reports after important launches.
 

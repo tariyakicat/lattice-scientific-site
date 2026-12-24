@@ -7,6 +7,10 @@ export function portfolioSlug(project: PortfolioEntry) {
   return project.id.replace(/\.(md|mdx)$/i, "");
 }
 
+export function portfolioUrl(project: PortfolioEntry) {
+  return `/portfolio/work/${portfolioSlug(project)}/`;
+}
+
 export function sortPortfolio(projects: PortfolioEntry[]) {
   return [...projects].sort((a, b) => {
     const first = a.data.displayOrder ?? Number.MAX_SAFE_INTEGER;
@@ -23,6 +27,7 @@ export function categorySlugForProject(project: PortfolioEntry) {
   return getPortfolioCategoryByName(project.data.category)?.slug ?? "portfolio";
 }
 
-export function portfolioAlt(project: PortfolioEntry, view = "final scientific illustration") {
+export function portfolioAlt(project: PortfolioEntry, view?: string) {
+  if (!view) return project.data.summary;
   return `${project.data.title} — ${project.data.category}, ${project.data.field}, ${view}`;
 }

@@ -39,7 +39,7 @@ section[id], article[id] { scroll-margin-top: 7rem; }
 .portfolio-featured { padding-block: 3rem 5rem; border-top: 1px solid var(--color-line); }
 .portfolio-featured-list article:nth-child(even) { margin-top: 0; }
 .portfolio-filter-bar { flex-wrap: wrap; overflow: visible; gap: .5rem; }
-.portfolio-filter-bar button { min-height: 2.75rem; border-radius: 4px; font-weight: 500; }
+.portfolio-filter-bar a { min-height: 2.75rem; border-radius: 4px; font-weight: 500; }
 .portfolio-card-media { grid-template: minmax(0, 1fr) / minmax(0, 1fr); border-radius: 4px; background: #fff; box-shadow: none; border: 1px solid var(--color-line); }
 @media (min-width: 768px) { .portfolio-card-media img { padding: 1rem; } }
 .portfolio-card-caption :is(h2,h3) { font-family: var(--font-body); font-weight: 600; font-size: 1.2rem; }

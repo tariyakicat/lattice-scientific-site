@@ -46,8 +46,14 @@ export function blogTagSlug(tag: string) {
   return slugify(tag);
 }
 
+// Preserve search tokens on the blog index while grouping equivalent ePoster archives.
+export function archiveTagSlug(tag: string) {
+  const slug = blogTagSlug(tag);
+  return ["digital-research-poster", "eposter-design"].includes(slug) ? "electronic-scientific-poster" : slug;
+}
+
 export function allBlogTags(posts: BlogEntry[]) {
   const tags = new Map<string, string>();
-  posts.forEach((post) => post.data.tags.forEach((tag) => tags.set(blogTagSlug(tag), tag)));
+  posts.forEach((post) => post.data.tags.forEach((tag) => tags.set(archiveTagSlug(tag), archiveTagSlug(tag) === "electronic-scientific-poster" ? "Electronic scientific poster" : tag)));
   return [...tags].map(([slug, name]) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name));
 }

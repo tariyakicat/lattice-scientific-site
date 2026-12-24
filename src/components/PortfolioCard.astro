@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { PortfolioEntry } from "@/lib/portfolio";
-import { categorySlugForProject, portfolioAlt, portfolioSlug } from "@/lib/portfolio";
+import { categorySlugForProject, portfolioAlt, portfolioSlug, portfolioUrl } from "@/lib/portfolio";
 
 interface Props {
   project: PortfolioEntry;
@@ -28,9 +28,13 @@ const categorySlug = categorySlugForProject(project);
       />
       {project.data.draftImage && <span class="portfolio-compare-badge">Draft / Final</span>}
     </span>
-    <span class="portfolio-card-caption">
-      <span><Heading>{project.data.title}</Heading><small>{project.data.field}</small></span>
-      <span aria-hidden="true">↗</span>
-    </span>
   </button>
+  <a class="portfolio-card-caption" href={portfolioUrl(project)}>
+      <div><Heading>{project.data.title}</Heading><small>{project.data.field}</small></div>
+      <span aria-hidden="true">↗</span>
+  </a>
 </article>
+
+<style>
+  .portfolio-card-caption:is(:hover,:focus-visible) :is(h2,h3) { color: var(--color-blue); text-decoration: underline; text-underline-offset: .2em; }
+</style>

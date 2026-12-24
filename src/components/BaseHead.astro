@@ -27,6 +27,19 @@ const canonicalUrl = canonical
   ? new URL(canonical, Astro.site)
   : new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
+const root = new URL("/", Astro.site).href;
+const organization = {
+  "@context": "https://schema.org", "@type": "Organization", "@id": root + "#organization",
+  name: "Lattice Visual", url: root, email: "contact@latticevisual.com",
+  logo: new URL("/brand/lattice-visual-logo.png", Astro.site).href,
+  description: "Scientific illustration studio creating graphical abstracts, research figures, medical illustrations and presentations.",
+};
+const website = {
+  "@context": "https://schema.org", "@type": "WebSite", "@id": root + "#website",
+  name: "Lattice Visual", url: root, inLanguage: "en-GB", publisher: { "@id": organization["@id"] },
+};
+const entities = [organization, ...(canonicalUrl.pathname === "/" ? [website] : []),
+  ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
 ---
 
 <meta charset="utf-8" />
@@ -40,6 +53,7 @@ const imageUrl = new URL(image, Astro.site);
 {prev && <link rel="prev" href={new URL(prev, Astro.site)} />}
 {next && <link rel="next" href={new URL(next, Astro.site)} />}
 
+<meta property="og:locale" content="en_GB" />
 <meta property="og:type" content={type} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
@@ -53,4 +67,4 @@ const imageUrl = new URL(image, Astro.site);
 <meta name="twitter:image" content={imageUrl} />
 
 <title>{title}</title>
-{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+{!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(entities).replace(/</g, "\\u003c")} />}

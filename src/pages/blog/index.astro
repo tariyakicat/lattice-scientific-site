@@ -33,7 +33,7 @@ const jsonLd = [
 
 <StudioLayout
   mode="listPage"
-  title="Illustration & Visual Communication Blog | Lattice Visual"
+  title="Scientific Illustration Guides & Examples | Lattice Visual"
   description="Practical guides to graphical abstracts, scientific posters, medical illustration, and clearer research communication."
   canonical="/blog/"
   image={featured?.data.ogImage?.src ?? featured?.data.heroImage.src}
@@ -81,6 +81,9 @@ const jsonLd = [
           </a>
         )}
       </div>
+      <nav class="topicLinks" aria-label="Browse topic guides">
+        {Array.from(categories, ([slug, name]) => <a href={`/blog/category/${slug}/`}>{name} ↗</a>)}
+      </nav>
       <div class="archiveHeading between">
         <div class="mono cap"><b></b><span id="indexLabel">Article index</span></div>
         <span class="mono" id="blogCount" role="status">{posts.length} {posts.length === 1 ? "article" : "articles"}</span>
@@ -95,3 +98,8 @@ const jsonLd = [
     </div>
   </section>
 </StudioLayout>
+<style>
+  .topicLinks {display:flex;gap:10px 25px;flex-wrap:wrap;margin:24px 0 42px;font-size:15px;}
+  .topicLinks a {padding:6px 0;border-bottom:1px solid var(--rule);}
+  .topicLinks a:hover {color:var(--rust);border-color:currentColor;}
+</style>

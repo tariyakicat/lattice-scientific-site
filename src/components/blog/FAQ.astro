@@ -25,6 +25,6 @@ const faqJsonLd = {
         </details>
       ))}
     </div>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd).replace(/</g, "\\u003c")} />
   </section>
 )}

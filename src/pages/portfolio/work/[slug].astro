@@ -1,0 +1,134 @@
+---
+import { Image } from "astro:assets";
+import StudioLayout from "@/layouts/StudioLayout.astro";
+import { categorySlugForProject, getPublicPortfolio, portfolioUrl, portfolioSlug, type PortfolioEntry } from "@/lib/portfolio";
+import { readingNotes } from "@/lib/reading-notes";
+import { workEnquiryUrl, workFormat } from "@/lib/work-enquiry";
+import { blogSlug, blogUrl, getAllBlogPosts } from "@/lib/blog";
+
+export async function getStaticPaths() {
+  const projects = await getPublicPortfolio();
+  return projects.map(project => {
+    const slug = portfolioSlug(project);
+    const note = readingNotes[slug];
+    if (!note) throw new Error("Add a visual reading note for " + slug);
+    const related = projects.filter(item => note.compare.includes(portfolioSlug(item)));
+    return { params: { slug }, props: { project, related } };
+  });
+}
+
+interface Props { project: PortfolioEntry; related: PortfolioEntry[] }
+const { project, related } = Astro.props as Props;
+const { title, category, field, summary, finalImage: art } = project.data;
+const slug = portfolioSlug(project);
+const note = readingNotes[slug];
+const canonical = portfolioUrl(project);
+const full = (path: string) => new URL(path, Astro.site).href;
+const categoryUrl = `/portfolio/${categorySlugForProject(project)}/`;
+const enquiry = workEnquiryUrl(title, category, slug);
+const service = workFormat(slug, category).section;
+const panel = service === "multi-panel-figures";
+const medical = service === "scientific-illustration";
+const guide = medical ? "medical-illustration-alt-text" : category === "Slides" ? "scientific-presentation-design" :
+  category === "Posters" ? (slug === "climate-food-poster" ? "scientific-poster-design-checklist" : "electronic-scientific-poster-guide") :
+  panel ? (["alginate-bead-surfaces","hydrogel-microstructure","nanoparticle-characterisation"].includes(slug) ? "sem-images-eds-maps" : "scientific-data-visualization-guide") :
+  category === "Graphical Abstracts" ? "graphical-abstract-examples-layouts" : "how-to-design-a-graphical-abstract";
+const post = (await getAllBlogPosts()).find(item => blogSlug(item) === guide);
+const label = medical ? "Medical illustration" : panel ? "Multi-panel figure" :
+  ({ Posters:"Conference poster", Slides:"Presentation design", Infographics:"Scientific infographic", Figures:"Scientific figure", "Graphical Abstracts":"Graphical abstract" } as Record<string,string>)[category] ?? category;
+const creator = { "@id": full("/#organization") };
+const image = {
+  "@type": "ImageObject", "@id": full(canonical) + "#image", contentUrl: full(art.src),
+  width: art.width, height: art.height, caption: summary, name: title, creator,
+  creditText: "Lattice Visual",
+};
+const jsonLd = [
+  {
+    "@context":"https://schema.org", "@type":"VisualArtwork", "@id":full(canonical) + "#artwork",
+    name:title, url:full(canonical), image, creator, artform:label, description:summary,
+    about: { "@type":"Thing", name:field }, inLanguage:"en-GB", mainEntityOfPage:full(canonical),
+    isPartOf: { "@type":"CollectionPage", url:full(categoryUrl), name:category },
+  },
+  {
+    "@context":"https://schema.org", "@type":"BreadcrumbList",
+    itemListElement: [["Home","/"],["Portfolio","/portfolio/"],[category,categoryUrl],[title,canonical]].map(([name, path],i) =>
+      ({ "@type":"ListItem", position:i+1, name, item:full(path) })),
+  },
+];
+---
+<StudioLayout mode="singlePage" title={`${title} | ${label} | Lattice Visual`} description={summary} image={art.src} {canonical} {jsonLd}>
+  <article class="platePage wrap">
+    <nav aria-label="Breadcrumb" class="crumbs">
+      <a href="/">Home</a><span>/</span><a href="/portfolio/">Portfolio</a><span>/</span><a href={categoryUrl}>{category}</a>
+    </nav>
+    <div class="study">
+      <header>
+        <div class="mono cap"><b></b>{label}</div>
+        <h1>{title}</h1>
+        <p class="field">{field}</p>
+      </header>
+      <figure>
+        <a class="art" href={art.src} target="_blank" rel="noopener" aria-label={`Open full-size artwork — ${title}`}>
+          <Image src={art} alt={summary} widths={[520,840,1120,1440,1900].filter(w => w < art.width).concat(Math.min(art.width,2200))} sizes="(max-width: 880px) 90vw, min(53vw, 980px)" quality={86} loading="eager" fetchpriority="high" />
+        </a>
+        <figcaption><span>Lattice Visual · {art.width} × {art.height} px</span><a href={art.src} target="_blank" rel="noopener">Full size ↗</a></figcaption>
+      </figure>
+      <section class="note">
+        <p class="overview">{summary}</p>
+        <h2>{note.question}</h2>
+        <p>{note.detail}</p>
+        <div class="actions">
+          <a class="pill black" href={enquiry}>Discuss a similar project <i data-i="ArrowUpRight"></i></a>
+          <a href={`/services/#${service}`}>What to send us →</a>
+        </div>
+      </section>
+    </div>
+    {post && <aside><span class="mono cap"><b></b>Design guide</span><a href={blogUrl(post)}>{post.data.title} ↗</a></aside>}
+    {related.length > 0 && <section class="more">
+      <h2>Related work<span>.</span></h2>
+      <div>{related.map(item => <a href={portfolioUrl(item)}>
+        <Image src={item.data.finalImage} alt={item.data.summary} widths={[520,840,1120]} quality={86} sizes="(max-width: 580px) 88vw, 40vw" loading="lazy" />
+        <h3>{item.data.title} ↗</h3>
+      </a>)}</div>
+    </section>}
+  </article>
+</StudioLayout>
+<style>
+  .platePage { padding-block:clamp(24px,3.3vw,62px) 84px; }
+  .crumbs,figcaption,.actions,aside { display:flex; gap:.9em; flex-wrap:wrap; align-items:center; }
+  .crumbs,figcaption { font-size:14px; color:#505454; }
+  .crumbs { margin-bottom:clamp(24px,3.4vw,56px); }
+  .crumbs span { color:#aaa; }
+  .platePage a:not(.pill):hover { color:var(--rust); text-decoration:underline; text-underline-offset:.18em; }
+  .study { display:grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); grid-template-rows:auto 1fr; column-gap:clamp(32px,5vw,90px); }
+  figure { grid-row:1 / 3; align-self:start; }
+  .art,.more img { border:1px solid #dedfda; border-radius:7px; background:white; padding:clamp(8px,1.1vw,20px); }
+  .art { display:grid; cursor:zoom-in; }
+  img { width:100%; object-fit:contain; height:auto; }
+  .art img { max-height:72vh; }
+  figcaption { justify-content:space-between; margin-top:14px; font-size:13px; }
+  figcaption a,.actions a { font-weight:570; color:var(--ink); }
+  header .cap { color:var(--rust); }
+  .study h1 { color:var(--ink); line-height:1.06; font-size:clamp(38px,3.6vw,70px); margin:18px 0; text-wrap:pretty; overflow-wrap:anywhere; }
+  .field { font-size:15px; color:var(--note); }
+  .note { line-height:1.6; color:#444846; font-size:clamp(16px,1.08vw,20px); }
+  .overview { color:#202322; font-size:clamp(18px,1.33vw,25px); margin-top:24px; line-height:1.48; }
+  .note h2 { border-top:1px solid var(--rule); padding-top:26px; font-size:clamp(24px,1.8vw,34px); line-height:1.14; color:var(--ink); margin:28px 0 12px; }
+  .actions { margin-top:30px; gap:18px; font-size:15px; }
+  .actions .pill { background:var(--ink); color:#fff; min-height:48px; }
+  .actions .pill:hover { background:#ab3813; }
+  aside { border-block:1px solid var(--rule); margin:clamp(38px,5vw,90px) 0; padding:24px 0; justify-content:space-between; }
+  aside a { font-weight:520; font-size:clamp(20px,1.7vw,30px); letter-spacing:-.025em; }
+  .more h2 { font-size:clamp(36px,4vw,72px); margin-bottom:30px; }
+  .more div { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .more img { aspect-ratio:1.65; }
+  .more h3 { font-size:clamp(22px,1.7vw,32px); margin-top:16px; line-height:1.2; }
+  @media(max-width:880px) {
+    .study {display:flex;flex-direction:column;}
+    .study h1 {font-size:clamp(35px,7.5vw,52px);margin-block:12px;}
+    figure {margin-top:24px;width:100%;}
+    .art img {max-height:none;}
+    .more div {gap:22px;}
+  }
+  @media(max-width:580px){ .more div{grid-template-columns:1fr;gap:34px;} .crumbs,figcaption{font-size:12px;} }
+</style>

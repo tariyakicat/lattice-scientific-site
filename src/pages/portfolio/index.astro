@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PortfolioGrid from "@/components/PortfolioGrid.astro";
-import { getPublicPortfolio } from "@/lib/portfolio";
+import { getPublicPortfolio, portfolioUrl } from "@/lib/portfolio";
 
 const projects = await getPublicPortfolio();
 const canonical = "https://sci.latticevisual.com/portfolio/";
@@ -10,7 +10,7 @@ const itemList = projects.map((project, index) => ({
   position: index + 1,
   name: project.data.title,
   image: new URL(project.data.finalImage.src, Astro.site).href,
-  url: new URL(`?project=${project.id}`, canonical).href,
+  url: new URL(portfolioUrl(project), canonical).href,
 }));
 const jsonLd = [
   {
@@ -33,7 +33,7 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="Selected Scientific Illustration Work | Lattice Visual"
+  title="Scientific Illustration Portfolio & Research Figures | Lattice Visual"
   description="Explore selected graphical abstracts, scientific figures, infographics, slides and visual communication projects by Lattice Visual."
   canonical="/portfolio/"
   image={projects[0]?.data.finalImage.src}
@@ -41,12 +41,9 @@ const jsonLd = [
 >
   <header class="portfolio-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Portfolio</span></nav>
-    <h1>Selected work</h1>
-    <p>Scientific illustration, visual explanations and research stories. Explore the collection by format, or open a project for a closer look.</p>
-    <nav class="portfolio-collection-links" aria-label="Portfolio collections">
-      <a class="communication-case-link" href="/portfolio/multi-panel-figures/">Multi-panel research figures →</a>
-      <a class="communication-case-link" href="/portfolio/explain/">Graphical abstracts and mechanism diagrams →</a>
-    </nav>
+    <h1>Scientific illustration portfolio</h1>
+    <p>Explore {projects.length} illustrations, figures and presentation designs. Select an image to enlarge it or open its title for notes on how to read the work.</p>
+    <a class="communication-case-link" href="/portfolio/explain/">Mechanism diagrams & data stories →</a>
   </header>
 
   <section id="collection" class="portfolio-index" aria-labelledby="portfolio-grid-title">
@@ -60,3 +57,15 @@ const jsonLd = [
     <div><a href="/#contact">Start a project <span aria-hidden="true">→</span></a><a href="mailto:contact@latticevisual.com">Get a free quote</a></div>
   </section>
 </BaseLayout>
+
+<style>
+  .portfolio-hero {padding-bottom:1rem;}
+  .portfolio-hero .breadcrumbs {margin-bottom:clamp(1rem,2.5vw,2rem);}
+  .portfolio-hero h1 {font-size:clamp(2.15rem,5vw,5rem);text-wrap:balance;line-height:1.04;}
+  .portfolio-hero > p {margin-top:1rem;}
+  .portfolio-index {padding-top:1rem;}
+  @media (max-width:640px) {
+    .portfolio-hero {padding-top:6rem;}
+    .portfolio-hero > p {font-size:1rem;}
+  }
+</style>

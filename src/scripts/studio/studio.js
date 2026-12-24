@@ -53,31 +53,23 @@ function mark(){
 }
 addEventListener('scroll',mark,{passive:true});mark()
 $$('[data-brief]').forEach(b=>b.onclick=()=>window.startBrief())
-$$('[data-archive]').forEach(b=>b.onclick=()=>window.openArchive())
+$$('[data-archive], [data-examples]').forEach(b=>b.onclick=e=>{
+ if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!window.openArchive)return
+ e.preventDefault();window.openArchive(b.dataset.examples)
+})
 function appear(el){
  if(!reduced()&&el.animate)el.animate([{opacity:.25,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:430,easing:'cubic-bezier(.22,.72,.17,1)'})
 }
 const featured=['composite-fibre-interface','bone-repair-microspheres','hydrogel-bone-interface','biomaterials-mechanism'].map(by)
-const services=[
- ['Graphical abstracts','Connect your research question, approach and main finding in one composition that works at journal thumbnail size.','phototherapy-and-pyroptosis','Graphical Abstracts','Graphical abstract'],
- ['Mechanism diagrams','Map the sequence of events, from a molecular interaction to its effects across a tissue or system.','bioinspired-dressing','Mechanism Diagrams','Mechanism diagram'],
- ['Materials visualisation','Show how a material is made and how its structure affects performance. Combine fabrication steps, microscopy and test results in one figure.','acoustic-metasurface','Materials','Materials visualisation'],
- ['Scientific illustration','Reveal anatomy or cellular structures with a cutaway, a change of scale or a carefully chosen viewpoint.','wound-iron-homeostasis','Illustrations','Scientific illustration'],
- ['Multi-panel figures','Bring micrographs, plots and schematics into a clear reading order with consistent labels, scales and spacing.','hydrogel-microstructure','Multi-panel figures','Multi-panel figure'],
- ['Posters & slides','Build a clear argument for a conference wall or a lecture hall, with a visual hierarchy that reads at a distance.','antimicrobial-peptide-poster','Posters','Poster or slides']
-]
-const svcWorks=services.map(e=>by(e[2])),svcBox=$('#serviceList')
+const serviceRows=$$('#serviceList .serviceRow')
+const svcWorks=serviceRows.map(row=>by(row.dataset.sample))
 const proof=$('#services .proof'), small=matchMedia('(max-width: 760px)')
+const samples=$$('#samples .samplePlate')
 let active=0
-const panels=services.map(([,desc,,cat],i)=>{
- const row=document.createElement('div');row.className='serviceRow'
- row.innerHTML='<button aria-controls="detail'+i+'"></button><div class="serviceInfo" id="detail'+i+'"><p>'+desc+'</p><button class="textAction">View examples '+ic('ArrowUpRight')+'</button></div>'
- const plate=document.createElement('button');plate.className='samplePlate';plate.setAttribute('aria-label','Enlarge '+svcWorks[i].title)
- plate.innerHTML='<img loading="lazy" alt="" src="'+svcWorks[i].thumb+'" srcset="'+svcWorks[i].thumb+' 1x, '+svcWorks[i].full+' 2x">'
+const panels=serviceRows.map((row,i)=>{
+ const plate=samples[i], toggle=$('button',row)
  plate.onclick=()=>active===i?window.openWork(svcWorks[i].id,svcWorks):service(i)
- $('#samples').appendChild(plate);svcBox.appendChild(row)
- $('button',row).onclick=()=>service(i,active===i&&$('button',row).getAttribute('aria-expanded')==='true')
- $('.textAction',row).onclick=()=>window.openArchive(cat)
+ toggle.onclick=()=>service(i,active===i&&toggle.getAttribute('aria-expanded')==='true')
  return {row,plate}
 })
 function service(i,close=false){
@@ -85,7 +77,7 @@ function service(i,close=false){
  panels.forEach(({row,plate},j)=>{
   const on=i===j&&!close
   const b=$('button',row);b.setAttribute('aria-expanded',on)
-  b.innerHTML='<span class="mono">'+pad(j+1)+'</span>'+services[j][0]+ic(on?'Minus':'Plus')
+  $('.svg',b).outerHTML=ic(on?'Minus':'Plus')
   $('.serviceInfo',row).hidden=!on;if(on)appear($('.serviceInfo',row))
   plate.className='samplePlate'+(i===j?' front':'')
   plate.hidden=i!==j
@@ -93,6 +85,7 @@ function service(i,close=false){
  })
  $('#samples').classList.toggle('portrait',svcWorks[i].height>svcWorks[i].width)
  $('#proofLabel').textContent=svcWorks[i].title
+ $('#proofLabel').href=panels[i].plate.dataset.href
  if(small.matches){
    const detail=$('.serviceInfo',panels[i].row)
    detail.insertBefore(proof,$('.textAction',detail))

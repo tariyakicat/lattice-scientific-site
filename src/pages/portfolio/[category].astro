@@ -3,7 +3,7 @@ import type { GetStaticPaths } from "astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PortfolioGrid from "@/components/PortfolioGrid.astro";
 import { portfolioCategories } from "@/lib/portfolio-categories";
-import { getPublicPortfolio } from "@/lib/portfolio";
+import { getPublicPortfolio, portfolioUrl } from "@/lib/portfolio";
 
 export const getStaticPaths = (async () => portfolioCategories.map((category) => ({ params: { category: category.slug }, props: { category } }))) satisfies GetStaticPaths;
 
@@ -11,8 +11,8 @@ const { category } = Astro.props;
 const allProjects = await getPublicPortfolio();
 const projects = allProjects.filter((project) => project.data.category === category.name);
 const canonical = `https://sci.latticevisual.com/portfolio/${category.slug}/`;
-const title = `${category.heading} | Lattice Visual`;
-const description = `${category.intro} Explore selected ${category.name.toLowerCase()} by Lattice Visual.`;
+const title = `${projects.length ? category.heading : category.name + " enquiries"} | Lattice Visual`;
+const description = category.intro;
 const jsonLd = [
   {
     "@context": "https://schema.org",
@@ -27,7 +27,7 @@ const jsonLd = [
         position: index + 1,
         name: project.data.title,
         image: new URL(project.data.finalImage.src, Astro.site).href,
-        url: new URL(`?project=${project.id}`, canonical).href,
+        url: new URL(portfolioUrl(project), canonical).href,
       })),
     },
   },
@@ -43,11 +43,11 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout {title} {description} canonical={`/portfolio/${category.slug}/`} image={projects[0]?.data.finalImage.src} jsonLd={jsonLd}>
+<BaseLayout {title} {description} canonical={`/portfolio/${category.slug}/`} image={projects[0]?.data.finalImage.src} noindex={!projects.length} jsonLd={projects.length ? jsonLd : undefined}>
   <header class="portfolio-category-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/portfolio/">Portfolio</a><span aria-hidden="true">/</span><span aria-current="page">{category.name}</span></nav>
     <p class="section-label">{category.name}</p>
-    <h1>{category.heading}</h1>
+    <h1>{projects.length ? category.heading : `${category.name} enquiries`}</h1>
     <p>{category.intro}</p>
   </header>
 
@@ -57,7 +57,13 @@ const jsonLd = [
       lightboxId={`portfolio-${category.slug}`}
       imageSizes={category.slug === "multi-panel-figures" ? "(max-width: 767px) 100vw, (max-width: 1440px) 48vw, 660px" : undefined}
     /> : (
-      <div class="portfolio-category-empty"><h2>New work is being prepared.</h2><p>This category is part of the studio’s portfolio structure and will be populated as projects are cleared for public display.</p></div>
+      <div class="portfolio-category-empty">
+        <h2>{category.slug === "journal-covers" ? "Planning a journal cover?" : "Planning a research identity?"}</h2>
+        <p>{category.slug === "journal-covers" ? "Send the cover brief, journal dimensions and the finding you want to illustrate." : "Tell us about the research group, its audience and where the identity will appear."}</p>
+        <a class="communication-case-link" href="/services/">Explore illustration services →</a>
+      </div>
+      <h2>Related scientific illustrations</h2>
+      <PortfolioGrid projects={allProjects.filter(p => p.data.featured).slice(0,3)} />
     )}
   </section>
 

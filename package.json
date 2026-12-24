@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro check && astro build",
+    "postbuild": "node scripts/check-discovery.mjs",
     "preview": "astro preview --host 0.0.0.0",
     "check": "astro check"
   },

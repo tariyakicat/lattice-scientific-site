@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getPublicPortfolio, portfolioSlug, portfolioUrl } from "@/lib/portfolio";
 
 import graphicalNanovaccine from "@/assets/portfolio/explain/graphical-nanovaccine.webp";
 import graphicalResidualCancer from "@/assets/portfolio/explain/graphical-residual-cancer.webp";
@@ -248,6 +249,9 @@ const works = sections.flatMap((section) =>
   })),
 );
 
+const cleared = await getPublicPortfolio();
+const caseLinks = new Map(cleared.map(project => [project.data.finalImage.src, portfolioUrl(project)]));
+const enquiries = new Map(cleared.map(project => [project.data.finalImage.src, { slug: portfolioSlug(project), category: project.data.category }]));
 const canonical = "https://sci.latticevisual.com/portfolio/explain/";
 const description =
   "Explore graphical abstracts, scientific mechanism diagrams and research data visualizations created by Lattice Visual.";
@@ -265,7 +269,7 @@ const jsonLd = [
         position: index + 1,
         name: work.title,
         image: new URL(work.image.src, Astro.site).href,
-        url: `${canonical}#${work.id}`,
+        url: new URL(caseLinks.get(work.image.src) ?? `#${work.id}`, canonical).href,
       })),
     },
   },
@@ -367,6 +371,9 @@ const jsonLd = [
                     <span class="explain-expand" aria-hidden="true">↗</span>
                   </span>
                 </button>
+                <figcaption class="case-caption">{work.alt}
+                  {caseLinks.has(work.image.src) && <a href={caseLinks.get(work.image.src)}>Read project notes →</a>}
+                </figcaption>
               </figure>
             ))}
           </div>
@@ -408,6 +415,7 @@ const jsonLd = [
       set:html={JSON.stringify(
         works.map((work) => ({
           id: work.id,
+          enquiry: enquiries.get(work.image.src),
           title: work.title,
           category: work.category,
           alt: work.alt,
@@ -451,6 +459,7 @@ const jsonLd = [
   import { setViewerImage } from "@/lib/viewer-image";
   import { workEnquiryUrl } from "@/lib/work-enquiry";
   type ExplainWork = {
+    enquiry?: {slug: string; category: string};
     id: string;
     title: string;
     category: string;
@@ -483,7 +492,7 @@ const jsonLd = [
       if (image) setViewerImage(image, work.src, work.alt);
       if (category) category.textContent = work.category;
       if (title) title.textContent = work.title;
-      if (enquire) enquire.href = workEnquiryUrl(work.title, work.category);
+      if (enquire) enquire.href = workEnquiryUrl(work.title, work.enquiry?.category ?? work.category, work.enquiry?.slug);
       if (original) original.href = work.src;
       if (descriptor) descriptor.textContent = work.alt;
       if (position) position.textContent = `${activeIndex + 1} / ${works.length}`;
@@ -519,6 +528,8 @@ const jsonLd = [
 </script>
 
 <style>
+  .case-caption { font-size: 1rem; line-height: 1.6; margin-top: .8rem; color: #465469; max-width: 72ch; }
+  .case-caption a { display: block; margin-top: .35rem; font-weight: 600; color: #005bbc; }
   .explain-hero,
   .explain-section-inner,
   .explain-next {

@@ -1,197 +1,135 @@
 ---
-title: "Graphical Abstract Examples: 7 Clear Layouts"
-description: Explore seven graphical abstract layout examples and learn when to use each structure for mechanisms, workflows, comparisons, and research outcomes.
-heroAlt: Vitamin K graphical abstract using a structured evidence map to connect research questions, methods and clinical findings
-tldr: Strong graphical abstract examples use one clear reading path, a visible hierarchy, and only the evidence needed to explain the paper's main contribution. Choose a layout that matches the research logic, then test the image at thumbnail size. Examples should guide structure, not become artwork to copy.
+title: "Graphical Abstract Examples: 7 Illustrated Layouts"
+description: "Compare seven graphical abstract layouts using real examples, from a zinc electrode comparison to a blood vessel close-up. Learn where each arrow belongs."
+heroAlt: "The vitamin K family occupies the centre of a wheel, with physiological roles on the left and biosynthetic pathways on the right."
+tldr: "Choose the layout that makes the relationship in your paper easiest to see. A sequence needs a reading direction, a comparison needs aligned views and a magnified detail needs a visible point of origin. These seven examples show how a single arrow can change what readers infer."
 category: Graphical Abstracts
 tags: [graphical abstract examples, graphical abstract layout, graphical abstract design]
 author: lattice-visual-editorial-team
 datePublished: 2026-07-27
-dateModified: 2026-07-28
+dateModified: 2026-12-24
 heroImage: ../../assets/portfolio/explain/data-vitamin-k-map.webp
 ogImage: ../../assets/portfolio/explain/data-vitamin-k-map.webp
 faq:
-  - question: What should a good graphical abstract example show?
-    answer: A good example should reveal one main research story, use an obvious reading order, make the key relationship visible, and remain understandable when shown as a small online thumbnail.
-  - question: Which graphical abstract layout is best?
-    answer: The best layout depends on the research logic. Workflows suit sequential studies, central-mechanism layouts suit causal stories, and comparison layouts suit before-and-after or treatment-control results.
-  - question: Can I copy the layout of a published graphical abstract?
-    answer: You can study common structural patterns, but you should create an original composition and original artwork that accurately reflects your own paper and respects copyright.
-  - question: How many panels should a graphical abstract contain?
-    answer: Use the fewest panels needed to explain the main message. One to three connected stages are often clearer than a compressed multi-panel paper figure.
+  - question: "How many panels does a graphical abstract need?"
+    answer: "Use one panel if the important relationship is visible in a single view. Add a second when readers need a reference condition, a different time point or a closer look at a specific feature."
+  - question: "When should I use a circular layout?"
+    answer: "A circle can group related topics around a central subject. Add a return arrow only when the process really does return to an earlier state. The circle alone can organise a review."
+  - question: "Can I adapt a layout from another paper?"
+    answer: "Start by sketching the relationship in your own words. Draw your own artwork and check the publication rights and attribution requirements for any material you plan to reuse."
 featured: false
 draft: false
-relatedSlugs: [how-to-design-a-graphical-abstract, graphical-abstract-template-powerpoint, visual-abstract-vs-graphical-abstract]
+relatedSlugs: [how-to-design-a-graphical-abstract, graphical-abstract-template-powerpoint, elsevier-graphical-abstract-requirements]
 ---
 
-import ComparisonTable from "@/components/blog/ComparisonTable.astro";
-import Callout from "@/components/blog/Callout.astro";
 import { Image } from "astro:assets";
-import linearWorkflowExample from "../../assets/blog/graphical-abstract-examples/linear-workflow-epidemiology.png";
+import workflow from "../../assets/blog/graphical-abstract-examples/linear-workflow-epidemiology.png";
+import foam from "../../assets/portfolio/poster-collection/epoxy-foam-process.webp";
+import membrane from "../../assets/homepage/scientific-visual-anf-cnf-membrane.png";
+import vessel from "../../assets/portfolio/explain/mechanism-neurovascular-unit.webp";
+import plant from "../../assets/portfolio/explain/mechanism-plant-lineage.webp";
 
-## What makes a graphical abstract example effective?
+Put two pictures of electrodes next to each other and readers will compare them. Add an arrow between them and readers may decide the first electrode turned into the second. That small decision can change the claim of a paper.
 
-An effective graphical abstract example makes the paper's central relationship understandable before the reader studies the caption. It is selective, directional, and designed for the small display sizes used in journal listings and search results.
+Here are seven ways to organise a graphical abstract, drawn from our studio’s scientific illustrations. One example borrows a sequence from a larger results figure. The captions point out what to keep when adapting each idea to a journal’s smaller canvas.
 
-Elsevier's [graphical abstract guidance](https://www.elsevier.com/en-gb/researcher/author/tools-and-resources/graphical-abstract) describes the format as a concise, pictorial summary intended to appeal to an interdisciplinary audience. Its examples vary in visual style, but they share a common discipline: each one reduces a full article to a limited visual argument.
+## 1. When does a linear workflow help?
 
-When reviewing an example, look beyond colour and rendering style. Ask:
-
-- Where does the eye enter the composition?
-- What is the main scientific object or comparison?
-- Which arrow, boundary, or spatial relationship carries the argument?
-- What detail has been deliberately removed?
-- Can the conclusion be stated after a ten-second scan?
-
-Our [selected graphical abstract cases](/portfolio/explain/) show how the same principles can work across clinical evidence, biomaterials, treatment mechanisms, and experimental workflows.
-
-## Which seven graphical abstract layouts work well?
-
-Seven reusable layout patterns cover most journal graphical abstract needs. They are not templates in the sense of fixed artwork; they are information structures that can be adapted to a paper's logic.
-
-### 1. Linear workflow
-
-A linear workflow moves from input to method to outcome. It works well for synthesis, fabrication, experimental protocols, treatment sequences, and computational pipelines.
-
-Use three to five stages with one consistent direction. Keep secondary conditions below the main path so the reader does not confuse them with core steps.
+Use a linear workflow when the reader needs to follow the order of an investigation.
 
 <figure class="blog-example-figure">
-  <Image
-    src={linearWorkflowExample}
-    alt="Graphical abstract connecting an epidemiological study, multiomics analysis and experimental validation of the lung-gut axis"
-    widths={[720, 1080, 1440]}
-    sizes="(max-width: 900px) 100vw, 760px"
-    loading="lazy"
-  />
-  <figcaption>
-    A three-part evidence workflow: population observations establish the question, multiomics analysis explains the lung-gut relationship, and experimental models test the proposed response.
-  </figcaption>
+  <Image src={workflow} alt="Three columns show a population study on the left, a lung and gut diagram in the centre and an experimental study on the right." widths={[640, 1022]} sizes="(max-width: 880px) 89vw, min(61vw, 830px)" loading="lazy" />
+  <figcaption>The three headings establish the reading order. <a href={workflow.src}>Open the complete lung and gut study illustration</a>.</figcaption>
 </figure>
 
-### 2. Central mechanism
+Read just the top row. The viewer moves from epidemiology through multiomics to experimental work. Now look at the two arrowheads between the lung and gut in the middle column. They carry a different meaning from the left-to-right ordering of the studies.
 
-A central mechanism places the principal cell, organ, material, device, or molecular interaction at the centre. Inputs approach from one side and consequences leave from another.
+In a similar drawing, try leaving the gutters between study stages empty. That reserves the arrows for relationships inside each stage and avoids suggesting that the population study caused the events in the experimental model.
 
-This structure suits papers where the contribution is a causal explanation. It is less effective when the study is mainly comparative or when several independent mechanisms compete for attention.
+## 2. Where should the mechanism sit?
 
-### 3. Before and after
+Give the mechanism the central position when the reader needs to understand how a material behaves.
 
-A before-and-after layout separates baseline and changed states. It is useful for treatment response, material modification, disease progression, environmental intervention, and design optimisation.
+<figure class="blog-example-figure">
+  <Image src={foam} alt="A foam preparation sequence wraps around an enlarged porous structure with zigzag paths for incident, reflected and internally reflected waves." widths={[640, 1000, 1660]} sizes="(max-width: 880px) 89vw, min(61vw, 830px)" loading="lazy" />
+  <figcaption>In the <a href="/portfolio/work/epoxy-foam-process/">silver-plated epoxy foam illustration</a>, the cutaway in the middle explains the wave paths. The surrounding images describe the material.</figcaption>
+</figure>
 
-Hold viewpoint and scale constant whenever possible. If the two halves change camera angle, colour meaning, and object scale at the same time, readers may interpret visual differences that are not supported by the study.
+Follow a broad turquoise arrow around the outside, then follow a fine zigzag inside the foam. The first links stages of preparation. The second traces a wave. If both lines looked alike, the transition from making the foam to explaining its behaviour would be much harder to spot.
 
-### 4. Side-by-side comparison
+For a paper about wave reflection, try sketching the central cutaway first. Give the preparation route only the space it needs to identify the sample.
 
-A side-by-side comparison evaluates two or more conditions using aligned evidence. It works for control versus treatment, method A versus method B, healthy versus diseased, and conventional versus proposed systems.
+## 3. How do you show a change over time?
 
-Use the same visual grammar for both sides. Matching scales, labels, and object positions make the scientific difference easier to see.
+Use a before-and-after layout when successive images record a change in the same subject.
 
-### 5. Multiscale zoom
+<figure style="margin:1.6em 0">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;margin-bottom:12px">
+    <svg viewBox="809 1248 200 227" width="100%" overflow="hidden" role="img" aria-label="The Cut photograph in panel q shows four discs separated into halves.">
+      <image href="/studio/art/hydrogel-microstructure.webp" width="1036" height="1790" />
+    </svg>
+    <svg viewBox="809 1475 200 259" width="100%" overflow="hidden" role="img" aria-label="The next photograph shows four rejoined discs below an arrow labelled 10 to 15 minutes.">
+      <image href="/studio/art/hydrogel-microstructure.webp" width="1036" height="1790" />
+    </svg>
+  </div>
+  <figcaption>Two details from panel q of the <a href="/portfolio/work/hydrogel-microstructure/">full hydrogel figure</a>. The original links these photographs vertically and marks the interval as 10–15 minutes.</figcaption>
+</figure>
 
-A multiscale zoom travels from an organism or device into tissue, cell, molecular, or material detail. It is valuable when the paper connects effects across levels.
+The repeated circular dish gives the viewer a fixed frame of reference. The first image shows separated halves. In the later view, two discs contain both colours. Keep the interval and the change in arrangement visible if you adapt the pair for a graphical abstract.
 
-Limit the number of zooms and make each transition explicit. Decorative magnification circles without a clear source region can weaken spatial accuracy.
+A photograph can show the pieces together again. A claim about how much strength the material recovered would need its own measurement.
 
-### 6. Evidence map
+## 4. How do you compare two conditions?
 
-An evidence map organises several findings around one research question. It suits reviews, clinical evidence summaries, multi-cohort studies, and papers whose contribution comes from combining several data types.
+For a comparison, align the two views and give each condition a label. A connecting arrow can imply a time course.
 
-The hierarchy must distinguish primary evidence from modifiers, methods, and context. Avoid giving every box the same size and colour.
+<figure class="blog-example-figure">
+  <Image src={membrane} alt="The lower row contrasts irregular zinc deposits on the left with a uniform layer beneath a nanofibre membrane on the right." widths={[640, 902]} sizes="(max-width: 880px) 89vw, min(61vw, 830px)" loading="lazy" />
+  <figcaption>The two zinc surfaces share a baseline in this <a href="/portfolio/work/zinc-membrane/">nanofibre membrane example</a>. Compare the pointed shapes on the left with the regular rows on the right.</figcaption>
+</figure>
 
-### 7. Cyclical pathway
+The arrow from the blue and green sheet leads to one of the two views. This tells us where the membrane belongs. No arrow joins the lower pair. That gap is what distinguishes this arrangement from the preceding hydrogel example.
 
-A cyclical pathway shows feedback, regeneration, repeating biological processes, or circular material systems. Use it only when the process genuinely returns to an earlier state.
+The [graphical abstract design walkthrough](/blog/how-to-design-a-graphical-abstract/) shows how to sketch this comparison from a written brief.
 
-Do not force a linear study into a circle for visual interest. A circular arrow implies recurrence, so it must match the science.
+## 5. How do you connect different scales?
 
-<ComparisonTable
-  caption="Graphical abstract layout examples and suitable research stories"
-  columns={[{ key: "layout", label: "Layout" }, { key: "best", label: "Best for" }, { key: "risk", label: "Common risk" }]}
-  rows={[
-    { layout: "Linear workflow", best: "Processes and protocols", risk: "Too many procedural steps" },
-    { layout: "Central mechanism", best: "Causal and pathway studies", risk: "Crowded centre" },
-    { layout: "Before and after", best: "Intervention and change", risk: "Inconsistent viewpoints" },
-    { layout: "Side-by-side", best: "Controlled comparisons", risk: "Unequal visual treatment" },
-    { layout: "Multiscale zoom", best: "Cross-scale biology and materials", risk: "Unclear spatial origin" },
-    { layout: "Evidence map", best: "Reviews and multi-source findings", risk: "Weak hierarchy" },
-    { layout: "Cyclical pathway", best: "Feedback and repeated systems", risk: "False implication of recurrence" },
-  ]}
-/>
+Use a marked region and an enlarged view when readers need to locate a detail within a larger structure.
 
-## How do you choose the right layout?
+<figure class="blog-example-figure">
+  <Image src={vessel} alt="Shaded boxes on the vessel wall locate a neurovascular unit and the junction between two adjacent cells. A detail on the right separates tight and adherens junctions." widths={[640, 1000, 1660]} sizes="(max-width: 880px) 89vw, min(61vw, 830px)" loading="lazy" />
+  <figcaption>Follow the right-hand box on the vessel wall to the gap between the blue cell outlines. <a href="/studio/art/neurovascular-unit.webp">Inspect the junction labels at full size</a>.</figcaption>
+</figure>
 
-Choose the layout by writing the paper's main relationship as a short sentence. The verbs in that sentence often reveal the structure.
+The broad shaded connector answers a spatial question. Where in the vessel wall would we find those junctions? A pointed arrow along the same path could look like movement out of the vessel.
 
-- "A becomes B through C" suggests a linear workflow.
-- "A activates B, which changes C" suggests a central mechanism.
-- "Treatment changes the system from A to B" suggests before and after.
-- "Method A outperforms method B" suggests side-by-side comparison.
-- "A tissue-level effect arises from a cellular mechanism" suggests multiscale zoom.
+For a microscopy image, confirm that the inset really comes from the marked field and retain the relevant scale bars. A schematic like this one can explain spatial relationships without claiming a measured magnification.
 
-Do not begin with the number of figures in the manuscript. Begin with the claim the graphical abstract must help the reader understand.
+## 6. How do you organise a review?
 
-<Callout title="One image, one communication job">
-  A graphical abstract is not required to preserve the manuscript's section order. Its job is to make the central contribution visible, not to reproduce the paper page by page.
-</Callout>
+Build a topic map around the shared subject when several lines of evidence can be read independently.
 
-## How much detail should an example include?
+Look again at the [vitamin K illustration at the top of this page](/studio/art/vitamin-k-map.webp). The central wheel names members of the vitamin K family. The left side groups physiological roles, while the right side contains a pathway diagram with its own arrows.
 
-Include enough detail to make relationships scientifically defensible, but remove detail that does not change interpretation. Labels, objects, and data should earn their place by answering a reader question.
+Try reading the left and right sections in reverse order. The subject is still clear. Now try reversing a single arrow inside the pathway. That could change the meaning. This is why a circular arrangement of topics and a biological cycle need different visual treatment.
 
-Essential details may include:
+## 7. When should a diagram branch?
 
-- the studied system or population;
-- the intervention, condition, or comparison;
-- the main mechanism or analytical step;
-- the principal result;
-- units, scale, or direction where interpretation depends on them.
+Draw branches when several routes share an origin and the reader needs to trace each route separately.
 
-Details that often move to the caption include full reagent lists, minor experimental branches, secondary endpoints, exhaustive statistical values, and long definitions.
+<figure class="blog-example-figure">
+  <Image src={plant} alt="Two bands of plant tissue branch into five columns showing glandular trichomes, secretory cavities, pigment glands, resin ducts and laticifers." widths={[640, 1000, 1660]} sizes="(max-width: 880px) 89vw, min(61vw, 830px)" loading="lazy" />
+  <figcaption>The <a href="/portfolio/work/plant-protein-workflow/">plant secretory structures diagram</a> groups three endpoints beneath the epidermis and two beneath the parenchyma heading.</figcaption>
+</figure>
 
-The [graphical abstract design guide](/blog/how-to-design-a-graphical-abstract/) explains how to move from a manuscript to this reduced content architecture.
+Start at the pine illustration and trace its branch upwards from the resin duct. The neighbouring column ends in laticifers. A horizontal line of arrows between those columns would wrongly suggest that one structure develops into the next.
 
-## How should you use published examples without copying?
+To check a branching draft, cover the headings and ask a colleague to trace each endpoint back to its origin. If two paths seem equally plausible, move the split or change the spacing.
 
-Use published examples to identify structural decisions, not to reproduce their artwork, visual identity, or distinctive composition. Copyright and scientific accuracy both require an original result.
+## How do you choose between two plausible layouts?
 
-A responsible reference process is:
+Sketch both and ask a reader to describe the relationship in each version without seeing your title.
 
-1. collect examples from the target journal and related disciplines;
-2. label the information structure used by each example;
-3. note what creates the reading order;
-4. sketch your own study using simple boxes and arrows;
-5. develop original objects, labels, and composition from the sketch;
-6. retain source records for any licensed or adapted material.
+Listen for words such as *then*, *compared with*, *inside* and *also*. If you hear “then” when your paper compares two groups, revisit the gap between them. If you hear “inside” when the second panel shows an independent sample, remove the magnification connector.
 
-The target journal's own examples are especially useful because they reveal expected detail, dimensions, and visual density. Always confirm those observations against the current Guide for Authors.
-
-## What mistakes make graphical abstract examples difficult to read?
-
-The most common problems are not artistic. They are information-design failures.
-
-- **No clear start:** the reader cannot find the entry point.
-- **Equal emphasis:** every object, label, and panel appears equally important.
-- **Decorative arrows:** arrows show movement without defining what moves or changes.
-- **Tiny text:** labels work in the design file but fail at thumbnail size.
-- **Mixed perspectives:** objects change scale or viewpoint without explanation.
-- **Unsupported certainty:** visual cause-and-effect is stronger than the evidence.
-- **Copied paper figures:** axes, legends, and panel labels remain too dense for the new format.
-
-Review at the final journal dimensions, then review again at the approximate size used in an online contents list.
-
-## How do you evaluate a final graphical abstract?
-
-Evaluate comprehension, scientific fidelity, legibility, and originality in separate passes. A visually polished image can still fail if it changes the meaning of the paper.
-
-Use this final test:
-
-1. Ask a colleague to state the main message after ten seconds.
-2. Reduce the image to thumbnail size and inspect every essential label.
-3. Follow every arrow and verify what relationship it encodes.
-4. Compare each claim with the manuscript and source data.
-5. Check colour in grayscale and with a colour-vision simulator.
-6. Confirm dimensions, resolution, file type, and submission rules.
-
-For a reusable starting structure, read the [graphical abstract template guide](/blog/graphical-abstract-template-powerpoint/). For journal-specific technical requirements, use the [Elsevier graphical abstract checklist](/blog/elsevier-graphical-abstract-requirements/).
-
-When the study needs a custom visual system rather than a pre-set layout, [start a graphical abstract project](/#contact) with the manuscript, target journal, and deadline.
+Check the [target journal’s display dimensions](/blog/elsevier-graphical-abstract-requirements/) before adding the smallest labels. For more finished compositions, browse the [graphical abstract collection](/portfolio/graphical-abstracts/).

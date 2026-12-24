@@ -1263,7 +1263,7 @@ img {
 
 .portfolio-home-entry a:focus-visible,
 .portfolio-card-open:focus-visible,
-.portfolio-filter-bar button:focus-visible,
+.portfolio-filter-bar a:focus-visible,
 .portfolio-lightbox button:focus-visible,
 .portfolio-category-links a:focus-visible,
 .portfolio-bottom-cta a:focus-visible {
@@ -1516,7 +1516,9 @@ img {
 
 .portfolio-filter-bar::-webkit-scrollbar { display: none; }
 
-.portfolio-filter-bar button {
+.portfolio-filter-bar a {
+  display: inline-flex;
+  align-items: center;
   flex: 0 0 auto;
   border: 1px solid #d7e0e8;
   border-radius: 999px;
@@ -1530,8 +1532,8 @@ img {
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
-.portfolio-filter-bar button:hover { transform: translateY(-1px); border-color: #9fc6e2; color: var(--color-blue); }
-.portfolio-filter-bar button.is-active { border-color: var(--color-blue); background: var(--color-blue); color: white; }
+.portfolio-filter-bar a:hover { transform: translateY(-1px); border-color: #9fc6e2; color: var(--color-blue); }
+.portfolio-filter-bar a.is-active { border-color: var(--color-blue); background: var(--color-blue); color: white; }
 
 .portfolio-results-line {
   margin: 0 0 1.5rem;

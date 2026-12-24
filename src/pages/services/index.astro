@@ -1,0 +1,165 @@
+---
+import StudioLayout from '@/layouts/StudioLayout.astro';
+import { getPublicPortfolio, portfolioSlug } from '@/lib/portfolio';
+import { studioWorks } from '@/scripts/studio/gallery-data.js';
+import { projectPath } from '@/scripts/studio/prints.js';
+import { services } from '@/scripts/studio/services';
+
+const title = 'Scientific Illustration Services for Researchers | Lattice Visual';
+const description = 'Commission a graphical abstract, mechanism diagram or scientific figure. Compare six formats, explore original examples and prepare a brief for Lattice Visual.';
+const url = new URL('/services/', Astro.site).href;
+const provider = { '@id': new URL('/#organization', Astro.site).href };
+const cleared = new Set((await getPublicPortfolio()).map(portfolioSlug));
+const example = (id: string) => {
+  const art = studioWorks.find(item => item.id === id);
+  if (!art || !cleared.has(id)) throw new Error('Check publication permission for service example: ' + id);
+  return { ...art, href: projectPath(id) };
+};
+const cover = example('composite-fibre-interface');
+const formats = services.map(format => ({ ...format, art: example(format.work) }));
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Scientific illustration services for researchers',
+    provider, url, description,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog', name: 'Scientific illustration services',
+      itemListElement: formats.map(format => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service', name: format.commission, provider,
+          url: url + '#' + format.id, description: format.use,
+          subjectOf: { '@type': 'WebPage', name: format.art.title, url: new URL(format.art.href, Astro.site).href },
+        },
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: url },
+    ],
+  },
+];
+---
+<StudioLayout mode="singlePage" {title} {description} image={cover.full} {jsonLd}>
+  <header class="commission">
+    <div class="wrap introGrid">
+      <div class="statement">
+        <div class="mono cap"><b></b>Lattice Visual / Commissions</div>
+        <h1>Scientific illustration services<span>.</span></h1>
+        <p>Lattice Visual designs figures for research papers and conferences. Tell us what your reader needs to understand and where the work will appear. A sketch and a draft caption are enough to start the conversation.</p>
+        <div class="actions">
+          <button class="pill orange" data-brief>Request a quote <i data-i="ArrowUpRight"></i></button>
+          <a class="textAction" href="#brief">Prepare your brief <i data-i="ArrowDown"></i></a>
+        </div>
+      </div>
+      <a class="case" href={cover.href}>
+        <img width={cover.width} height={cover.height} src={cover.thumb} srcset={cover.thumb+' 1x, '+cover.full+' 2x'} alt={cover.summary} fetchpriority="high" />
+        <span>{cover.title} <i data-i="ArrowUpRight"></i></span>
+      </a>
+    </div>
+  </header>
+
+  <section class="wrap formats" aria-labelledby="choose">
+    <div class="mono cap"><b></b>Work by format</div>
+    <h2 id="choose">Which figure fits your brief?</h2>
+    <nav aria-label="Illustration formats">
+      {formats.map(format => <a href={'#' + format.id}>{format.name}</a>)}
+    </nav>
+    {formats.map(({ id, commission, art, use, send, guide }, i) => (
+      <article id={id}>
+        <div class="number mono">{String(i + 1).padStart(2, '0')}</div>
+        <div class="formatCopy">
+          <h3>{commission}</h3>
+          <p>{use}</p>
+          <p><strong>For your brief</strong> {send}</p>
+          <div class="links">
+            <a href={guide[1]}>{guide[0]} <i data-i="ArrowUpRight"></i></a>
+            {id === 'graphical-abstracts' && <a href="/blog/how-to-design-a-graphical-abstract/">Plan a graphical abstract <i data-i="ArrowUpRight"></i></a>}
+            {id === 'posters-and-slides' && <>
+              <a href="/blog/scientific-poster-design-checklist/">Check a print poster <i data-i="ArrowUpRight"></i></a>
+              <a href="/blog/scientific-presentation-design/">Plan a research talk <i data-i="ArrowUpRight"></i></a>
+            </>}
+          </div>
+        </div>
+        <a class="case" href={art.href}>
+          <img loading="lazy" decoding="async" width={art.width} height={art.height} src={art.thumb} alt={art.summary} />
+          <span>{art.title} <i data-i="ArrowUpRight"></i></span>
+        </a>
+      </article>
+    ))}
+  </section>
+
+  <section id="brief" aria-labelledby="briefTitle">
+    <div class="wrap briefGrid">
+      <div>
+        <div class="mono cap"><b></b>Project enquiry</div>
+        <h2 id="briefTitle">How do I request a quote?</h2>
+        <p>Include the number of figures or panels, where they will appear and your deadline. If you need editable files, more than one layout or permission to reuse the artwork in another setting, mention that in the brief.</p>
+        <p>Leave out patient identifiers and any material you do not have permission to share.</p>
+        <div class="actions">
+          <button class="pill orange" data-brief>Start a project <i data-i="ArrowUpRight"></i></button>
+          <a class="textAction" href="mailto:contact@latticevisual.com">contact@latticevisual.com</a>
+        </div>
+      </div>
+      <div class="sample">
+        <div class="mono">Example brief / Biomaterials</div>
+        <blockquote>“We need one graphical abstract for a paper on bone repair. Please show how vesicles attach to the fibres, then show the scaffold at the bone surface. We have a sketch and the journal’s specifications. Could you also quote for a slide version with larger labels?”</blockquote>
+        <a class="textAction" href={cover.href}>See the fibre illustration <i data-i="ArrowUpRight"></i></a>
+      </div>
+    </div>
+  </section>
+</StudioLayout>
+
+<style>
+  .commission {background:#090b0c;color:var(--mist)}
+  .introGrid,.briefGrid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:6vw;align-items:center;padding-block:clamp(50px,6vw,110px)}
+  .commission h1 {color:var(--mist);font-size:clamp(48px,5.75vw,106px);font-weight:495;text-wrap:balance;line-height:1.01;letter-spacing:-.055em;margin:24px 0 0}
+  p {line-height:1.55;font-size:clamp(16px,1.28vw,21px);font-weight:405;max-width:55ch;margin-top:1em;letter-spacing:-.012em}
+  .commission p {color:#c4c8c9}
+  .actions,.links {display:flex;gap:22px 28px;align-items:center;flex-wrap:wrap;margin-top:32px}
+  .commission .textAction:hover {color:#ff875e}
+  .case {display:block;min-width:0}
+  .case img {width:100%;height:auto;object-fit:contain;aspect-ratio:1.38;background:#fff;border-radius:5px}
+  .case span,.links a {display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:clamp(15px,1.2vw,20px);font-weight:490;letter-spacing:-.02em}
+  .case span {margin-top:14px}
+  .case:hover span,.links a:hover {color:var(--rust)}
+  .commission .case:hover span {color:#ff875e}
+  .formats {padding-block:clamp(48px,6vw,105px) clamp(18px,3vw,48px)}
+  .formats .cap,#brief .cap {color:var(--note)}
+  h2 {font-size:clamp(36px,4.3vw,80px);text-wrap:balance;letter-spacing:-.046em}
+  .formats nav {display:flex;flex-wrap:wrap;gap:10px 26px;margin:28px 0 36px}
+  .formats nav a {padding-block:6px;border-bottom:1px solid var(--rule);font-size:clamp(15px,1.12vw,18px)}
+  .formats nav a:hover {color:var(--rust);border-color:currentColor}
+  article {display:grid;grid-template-columns:4% minmax(0,1fr) 39%;gap:4%;align-items:start;border-top:1px solid var(--rule);padding-block:clamp(36px,4.1vw,76px)}
+  .number {font-size:15px;color:var(--rust);margin-top:.5em}
+  article h3 {font-size:clamp(30px,2.85vw,52px);text-wrap:balance;line-height:1.11}
+  article p {color:#444844}
+  article strong {display:block;font-weight:560;color:var(--ink)}
+  .links {margin-top:22px;gap:12px 24px}
+  .links a {font-size:clamp(14px,1.06vw,17px);padding-block:5px;border-bottom:1px solid currentColor}
+  article .case img {border:1px solid #1516181a}
+  #brief {background:#edece7}
+  .sample {padding:clamp(24px,3.8vw,64px);background:#fff}
+  .sample .mono {color:var(--rust)}
+  blockquote {margin:24px 0 32px;font-size:clamp(22px,1.9vw,35px);letter-spacing:-.027em;line-height:1.34}
+  @media(max-width:880px) {
+    .introGrid,.briefGrid {grid-template-columns:1fr;gap:40px}
+    .commission h1 {font-size:clamp(44px,9.8vw,77px)}
+    article {grid-template-columns:1fr;gap:14px}
+    .number {margin:0}
+    article .case {margin-top:14px}
+    .formats nav {gap:8px 19px;margin:22px 0 30px}
+    .actions {gap:22px}
+    .actions .pill {font-size:14px;gap:12px;padding-inline:17px}
+    .actions .textAction {font-size:14px;gap:8px}
+  }
+  @media(max-width:380px) {
+    .commission h1 {font-size:11.7vw}
+    .sample .textAction {font-size:14px;white-space:normal;text-align:left}
+  }
+</style>

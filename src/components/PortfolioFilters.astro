@@ -6,17 +6,17 @@ const { projects } = Astro.props;
 const categories = portfolioCategories.filter((category) => projects.some((project) => project.data.category === category.name));
 ---
 
-<div class="portfolio-filter-bar" aria-label="Filter portfolio by project type" data-portfolio-filters>
-  <button type="button" class="is-active" data-portfolio-filter="all" aria-pressed="true">All</button>
+<nav class="portfolio-filter-bar" aria-label="Filter portfolio by project type" data-portfolio-filters>
+  <a href="/portfolio/" class="is-active" data-portfolio-filter="all" aria-current="true">All</a>
   {categories.map((category) => (
-    <button type="button" data-portfolio-filter={category.slug} aria-pressed="false">{category.name}</button>
+    <a href={`/portfolio/${category.slug}/`} data-portfolio-filter={category.slug}>{category.name}</a>
   ))}
-</div>
+</nav>
 
 <script>
   const scope = document.querySelector<HTMLElement>("[data-portfolio-hub]");
   if (scope) {
-    const buttons = [...scope.querySelectorAll<HTMLButtonElement>("[data-portfolio-filter]")];
+    const buttons = [...scope.querySelectorAll<HTMLAnchorElement>("[data-portfolio-filter]")];
     const cards = [...scope.querySelectorAll<HTMLElement>("[data-portfolio-card]")];
     const count = scope.querySelector<HTMLElement>("[data-portfolio-count]");
     const empty = scope.querySelector<HTMLElement>("[data-portfolio-empty]");
@@ -34,7 +34,7 @@ const categories = portfolioCategories.filter((category) => projects.some((proje
       buttons.forEach((button) => {
         const selected = button.dataset.portfolioFilter === active;
         button.classList.toggle("is-active", selected);
-        button.setAttribute("aria-pressed", String(selected));
+        button.setAttribute("aria-current", String(selected));
       });
       if (count) count.textContent = String(visible);
       if (empty) empty.hidden = visible !== 0;
@@ -44,7 +44,9 @@ const categories = portfolioCategories.filter((category) => projects.some((proje
       window.dispatchEvent(new CustomEvent("portfolio:filterchange"));
     };
 
-    buttons.forEach((button) => button.addEventListener("click", () => {
+    buttons.forEach((button) => button.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.altKey || event.shiftKey || event.ctrlKey) return;
+      event.preventDefault();
       active = button.dataset.portfolioFilter ?? "all";
       applyFilter();
     }));
