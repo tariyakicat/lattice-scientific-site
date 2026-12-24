@@ -1,0 +1,108 @@
+---
+title: "How to Write Alt Text for Medical Illustrations"
+description: "Write alt text for medical illustrations with two worked examples. Describe an eye cutaway and explain why four numbered knee diagrams show alternatives."
+heroAlt: "A cutaway of the eye shows the lens behind the iris and a network of vessels branching across the retina at the back."
+tldr: "Name the anatomical view and describe the relationship the reader needs to understand. For a numbered diagram, say whether the panels show alternatives or successive stages. Put essential detail that would make the alt text unwieldy in a longer description beside the figure."
+category: Medical Illustration
+tags: [medical illustration, alt text, accessible figures]
+author: lattice-visual-editorial-team
+datePublished: 2026-12-24
+dateModified: 2026-12-24
+heroImage: ../../assets/portfolio/poster-collection/anatomical-eye.webp
+faq:
+  - question: "How long should alt text for a medical figure be?"
+    answer: "Follow the target journal’s limit. Try one sentence for the view and a second for the key comparison. If a reader needs a panel-by-panel explanation, provide it in accessible text alongside the figure."
+  - question: "Should I describe the colours in an anatomical diagram?"
+    answer: "Include colour when it helps a reader follow a reference or interpret a key. Name the structure or category as well. Check the legend before assigning a meaning to any colour."
+  - question: "Can I reuse the same alt text in a journal article and a conference slide?"
+    answer: "Yes, if the image, the surrounding explanation and the reader’s task are unchanged. If the slide shows a cropped detail, describe the visible detail and check that the wording still makes sense without the article caption."
+featured: false
+draft: false
+relatedSlugs: [medical-illustration-guide, how-to-design-a-graphical-abstract]
+---
+
+import Callout from "@/components/blog/Callout.astro";
+import { Image } from "astro:assets";
+import knee from "../../assets/portfolio/collection/knee-cartilage-repair.webp";
+
+“An illustration of the eye” tells a reader the subject. “The lens sits just behind the iris” gives them a way to picture it.
+
+That small edit is a good place to start when writing alternative text, or alt text, for a medical illustration. Pick the question the drawing answers. Then find the words that carry the answer when the drawing is out of sight.
+
+## What should alt text for an anatomical illustration include?
+
+Identify the view, name the relevant structures and explain how they relate to one another.
+
+Take the [eye cutaway at the top of this article](/studio/art/anatomical-eye.webp). The same drawing could appear in two different sections of a textbook. Here is how we would describe it in each.
+
+**In a section on the position of the lens**
+
+> A cutaway of the eye shows the lens immediately behind the iris, aligned with the opening of the pupil.
+
+**In a section on retinal vessels**
+
+> In a cutaway of the eye, larger blood vessels near the optic nerve divide into finer branches across the retina.
+
+Try swapping the two descriptions. A student looking for the lens would learn about the vessels and still have to ask where the lens sits.
+
+This dependence on context also appears in [research by Kreiss and colleagues](https://aclanthology.org/2022.emnlp-main.309/). In their study of images in Wikipedia articles, relevance to the surrounding article strongly influenced how blind, low-vision and sighted participants rated the descriptions.
+
+## Should alt text repeat the figure caption?
+
+Use the caption to frame the figure and the alt text to supply the visual information a reader would otherwise miss.
+
+Consider a paper whose caption reads “Four approaches to knee cartilage repair”. Copying that line into the alt text leaves a question open. Do the four numbered drawings show a sequence of events or four different approaches to the same problem?
+
+<figure class="blog-example-figure">
+  <Image
+    src={knee}
+    alt="Arrows branch from damaged knee cartilage to four alternative repair approaches. The fourth shows cells on a honeycomb scaffold. Panel descriptions follow."
+    widths={[640, 960, 1280, 1707]}
+    sizes="(max-width: 880px) 89vw, min(61vw, 830px)"
+    loading="eager"
+  />
+  <figcaption>Four approaches to knee cartilage repair. <a href="/studio/art/knee-cartilage-repair.webp">Open the full illustration</a> to follow the arrows from the damaged area.</figcaption>
+</figure>
+
+The diagram gives us a useful verb. The arrows **branch**. Trace one to the drawing marked 2. There is no arrow leading on from 2 to 3. Describing the panels as “four steps” would introduce a sequence that the illustrator never drew.
+
+<Callout title="Alt text for the knee figure">
+  Arrows branch from damaged knee cartilage to four alternative repair approaches. The fourth shows cells on a honeycomb scaffold. Panel descriptions follow.
+</Callout>
+
+The [W3C guidance on informative images](https://www.w3.org/WAI/tutorials/images/informative/) offers a useful test for that verb. Ask what information the arrows convey. A count of the arrows gives the reader less than a description of where they lead.
+
+## How do you describe a figure with several labelled panels?
+
+Give the reader the overall comparison first, then use a longer description to explain the distinguishing feature of each panel.
+
+The [W3C tutorial on complex images](https://www.w3.org/WAI/tutorials/images/complex/) shows how a short description can direct readers to a fuller text equivalent on the page. Here is a longer description for the knee illustration, following its printed numbers.
+
+1. **Mosaicplasty.** A cluster of pale, rounded plugs fills the illustrated defect.
+2. **Microfracture.** A circular inset enlarges the area beneath the cartilage. A pointed instrument sits above a row of small openings.
+3. **Autologous chondrocyte implantation (ACI).** An arrow leads from a group of cartilage cells to the area shown in the third view.
+4. **MACI.** The drawing places the cells on a scaffold of adjoining hexagons. The same pattern appears at the defect in the fourth view.
+
+Notice what the last two descriptions let a reader compare. Both refer to cells. Only the fourth drawing shows them on a scaffold. The text describes the distinction visible on the page without drawing conclusions about clinical outcomes.
+
+## Where should you put alt text in a manuscript?
+
+Follow the instructions for the journal you are submitting to. For example, [Taylor & Francis asks authors to supply alt text with the figure captions](https://authorservices.taylorandfrancis.com/publishing-your-research/writing-your-paper/how-to-make-your-research-accessible/an-authors-guide-to-writing-good-alt-text/). Its guide gives examples of separately labelled entries.
+
+A practical way to prepare the handover is to keep the figure number, caption, alt text and any longer description together while the artwork is under review. If the illustrator changes the order of the panels, you can update all four in one pass.
+
+When you [brief a medical illustrator](/blog/medical-illustration-guide/), include the sentence in the paper that first refers to the figure. That sentence often settles which feature belongs in the short description.
+
+## How can you check the description before submission?
+
+Hide the artwork and ask a colleague to sketch the relationships using only the text that will accompany the figure.
+
+For the knee example, start with a blank sheet and ask where the fourth drawing belongs. If the sketch puts it at the end of a chain, look for words such as “then”, “next” or “finally” in the draft. Replace them with a verb that matches the arrows.
+
+Before you send the final file, check three details.
+
+- **Orientation.** Does “left” refer to the page or to the patient? Use an anatomical side only when the source confirms it.
+- **Labels.** Can the reader match each numbered description to the final artwork? Check again after any panel moves.
+- **Meaning.** Can the reader explain the comparison without guessing what a colour, line or arrow means?
+
+Repeat the check if the drawing becomes part of a [graphical abstract](/blog/how-to-design-a-graphical-abstract/). A crop that retains only the scaffold has lost the four-way comparison. Its alt text should change with it.
