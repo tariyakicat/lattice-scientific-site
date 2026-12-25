@@ -1,0 +1,94 @@
+---
+title: "What Do Arrows Mean in a Signalling Pathway Diagram?"
+description: "Read three marks in a cell signalling diagram. Learn when to name a comparison, label an arrow with a verb or specify what a T-bar inhibits."
+heroAlt: "Two upward arrows sit beside senescence labels. A curved arrow follows CCL11 towards neutrophils, and a second curve ends in a bar below the T cell label."
+tldr: "In a signalling diagram, an up arrow beside a measurement needs a reference group. A connector between objects needs a verb. A T-bar used for inhibition needs a named target activity. Read each mark as a sentence and check that the evidence supports the verb you chose."
+category: Graphical Abstracts
+tags: [graphical abstract, scientific figures, visual hierarchy]
+author: lattice-visual-editorial-team
+datePublished: 2026-12-25
+dateModified: 2026-12-25
+heroImage: ../../assets/portfolio/collection/cell-senescence.webp
+faq:
+  - question: "Can I use the same arrow for movement and activation?"
+    answer: "Give each meaning a distinct visual cue. For example, draw a route through the space between cells and label the activating connection with a verb. Explain both in the key and check that they remain distinguishable in greyscale."
+  - question: "Does an up arrow mean a statistically significant increase?"
+    answer: "An up arrow alone tells you only the direction of a change if the key defines it that way. State the comparison and report any statistical evidence with the underlying data."
+  - question: "Where should I explain the arrows in a graphical abstract?"
+    answer: "Put short verbs beside connectors where they are easy to follow. Use a key inside the artwork for recurring symbols if readers will see the abstract without its caption."
+featured: false
+draft: false
+relatedSlugs: [graphical-abstract-design-rules, graphical-abstract-examples-layouts, medical-illustration-alt-text]
+---
+
+import Callout from "@/components/blog/Callout.astro";
+import drawing from "../../assets/portfolio/collection/cell-senescence.webp";
+
+In a signalling pathway diagram, start with the two ends of the line. An arrow beside a label can mean “higher”. An arrow between cells might trace a route or indicate activation. A line ending in a short crossbar often means inhibition. The figure key settles which reading applies.
+
+Try covering the word **CCL11** in the [cell senescence illustration](/portfolio/work/cell-senescence/) above. Follow the black arrow from the pink cell towards the blue cells. Now uncover the label. You have gained a noun. Can you supply the verb?
+
+## What does an up arrow beside a marker mean?
+
+An up arrow beside a marker usually signals an increase, but you need a comparison to say what has increased and relative to what.
+
+<figure style="margin:1.6em 0">
+  <svg viewBox="72 14 770 340" width="100%" style="display:block;max-width:390px;margin:0 auto" overflow="hidden" role="img" aria-label="Upward arrows follow the lines Cell senescence and p21, p16, β-gal. Neither line names a reference group.">
+    <image href={drawing.src} width="2800" height="2240" />
+  </svg>
+  <figcaption style="margin-top:0.8em">Upper left of the drawing. One arrow serves all three labels on the second line.</figcaption>
+</figure>
+
+Here the lower arrow sits next to **p21, p16, β-gal**. If you were preparing the figure for submission, you might be tempted to add “expression” to the whole line. First, find the measurement for each marker in the results. Does that word describe all three? Do they share a reference group?
+
+If only one label refers to an activity measurement, give it its own line. If all three share a comparator, name it once in the key. A useful form for the author to complete is **“↑ indicates higher [measured quantity] in [group] than in [reference group].”** The artwork alone cannot fill those gaps.
+
+[Jambor and Bornhäuser’s examples in Figure 6](https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1011789#pcbi-1011789-g006) show why placement matters. Move the same upward arrow from the end of a label to a cell membrane and a reader could see movement across the membrane.
+
+## Does an arrow between two cells mean activation?
+
+A pointed connector can trace a path between cells without specifying what happens in the receiving cell.
+
+<figure style="margin:1.6em 0">
+  <svg viewBox="545 554 1510 645" width="100%" style="display:block" overflow="hidden" role="img" aria-label="A dashed box frames part of the pink cell. A curved arrow runs alongside orange dots labelled CCL11 and ends just before a blue cell.">
+    <image href={drawing.src} width="2800" height="2240" />
+  </svg>
+  <figcaption style="margin-top:0.8em">Central detail. The arrowhead stops short of the blue cell. The dashed rectangle locates the area enlarged in the lower inset of the <a href={drawing.src}>full drawing</a>.</figcaption>
+</figure>
+
+Look at the orange dots. Their position along the curve makes it easy to follow CCL11 across the page. If you write “CCL11 directly activates neutrophils” in the caption, you have added two claims. One concerns activation. The other concerns whether anything intervenes.
+
+For a description of the artwork, we would write **“The arrow follows CCL11 from the pink cell towards the neutrophils.”** To make a claim about a response, find the result that identifies it and put the supported verb next to the relevant part of the drawing.
+
+<Callout title="A quick test for the figure proof">
+  Ask a colleague to complete “The pink cell …” and then “The neutrophil …”. If they can describe the route but have to guess the response, check whether the figure is meant to show both. Sometimes the route is the whole point.
+</Callout>
+
+## Where should an inhibition line end?
+
+Place the flat end of an inhibition line beside the activity that decreases, as close as possible to its label.
+
+<figure style="margin:1.6em 0">
+  <svg viewBox="2030 100 650 965" width="100%" style="display:block;max-width:208px;margin:0 auto" overflow="hidden" role="img" aria-label="Two green cells sit above the label T cell. A black curve from below ends in a horizontal bar just beneath that label.">
+    <image href={drawing.src} width="2800" height="2240" />
+  </svg>
+  <figcaption style="margin-top:0.8em">Upper right detail. The bar points the reader to a cell type. Which T-cell activity does the author mean?</figcaption>
+</figure>
+
+Imagine the author’s reply was “proliferation”. You could keep **T cell** beside the green cells and place **proliferation** immediately above the bar. A reader could then tell which process the line concerns. That edit is conditional. The cell label in this illustration gives us no basis for choosing proliferation over another activity.
+
+## Should a dashed arrow mean an indirect or a proposed effect?
+
+Choose one meaning for a dashed arrow and spell it out in the key. An indirect effect can be well supported. A proposed effect can be direct.
+
+For example, the [KEGG pathway notation guide](https://www.kegg.jp/kegg/xml/docs/) uses a dotted arrow for an indirect effect without molecular detail. It distinguishes this from a pointed activation arrow and a blunt inhibition line. If you adopt that convention and also need to show uncertainty, write “proposed” beside the relevant connection.
+
+## How can I check the arrows at publication size?
+
+Reduce the diagram to its intended display width, hide the caption and read each connection aloud.
+
+1. **Check the ends.** Can you distinguish the crossbar from an arrowhead? If the bar merges with text, move the label away or shorten the line.
+2. **Check the key in greyscale.** For web figures, [W3C guidance on colour](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) calls for an additional visual cue when colour conveys meaning. Greyscale is a useful studio check. Keep the different shapes and the verbs visible.
+3. **Check the sentences against the results.** Underline words such as “directly”, “increases” and “inhibits”. For each one, identify the comparison or observation that earns its place.
+
+Send those sentences with your [mechanism diagram brief](/services/#mechanism-diagrams). They give the illustrator a practical way to check every arrow, even when a [different layout](/blog/graphical-abstract-examples-layouts/) moves the cells to opposite sides of the page.
