@@ -1,0 +1,112 @@
+---
+title: "How to Test ePoster Readability on a Laptop"
+description: "Simulate a conference TV at your desk with a ruler. Check whether a visitor can tell a 200 nm scale bar from a 20 nm one before you upload."
+heroAlt: "Nanoparticle characterisation figure with three rows of plots and micrographs. Panel g carries a 200 nm scale bar and panel h a 20 nm bar."
+tldr: "Measure the width of the poster as it appears on your laptop. Divide it by the expected poster width on the conference screen, then multiply by the visitor’s viewing distance. Sit that far back and ask someone to read the smallest label that could change their interpretation."
+category: Scientific Posters
+tags: [electronic scientific poster, conference poster, scientific figures]
+author: lattice-visual-editorial-team
+datePublished: 2026-12-26
+dateModified: 2026-12-26
+heroImage: ../../assets/portfolio/panels/nanoparticle-characterisation.webp
+faq:
+  - question: "Can I test a portrait ePoster on a landscape laptop?"
+    answer: "Yes. Fit the whole page on screen and measure the portrait page itself, excluding the blank margins. If that makes the calculated distance impractically short, use a taller monitor or a larger print of the full page."
+  - question: "What if the conference only gives me pixel dimensions?"
+    answer: "Ask how wide the poster will appear and where visitors can stand. Until you know, try a range of plausible widths and distances, record your assumptions and repeat the check when the organiser confirms the display."
+  - question: "Does passing this test guarantee that the audience can read the poster?"
+    answer: "No. It approximates the apparent size of the artwork for a viewer facing the screen. Glare, image quality, eyesight and the conference viewer can all change what people can read. Check the uploaded version and the venue screen when possible."
+featured: false
+draft: false
+relatedSlugs: [electronic-scientific-poster-guide, scientific-poster-design-checklist, scientific-presentation-design]
+---
+
+import Callout from "@/components/blog/Callout.astro";
+import panel from "../../assets/portfolio/panels/nanoparticle-characterisation.webp";
+
+To test ePoster readability on a laptop, scale the viewing distance by the same fraction as the poster width. If your preview is a quarter as wide as the poster on the conference TV, sit a quarter of the expected distance away. Then ask a colleague to read the figure without zooming in.
+
+For the [nanoparticle figure above](/portfolio/work/nanoparticle-characterisation/), one missing zero would change the length a scale bar represents by a factor of ten. That gives us a much more useful question than “Does the text look big enough?”
+
+## How far from the laptop should I sit?
+
+Sit **50 cm** from a 30 cm wide preview to simulate a visitor standing **2 m** from a poster displayed 120 cm wide. These are example measurements. You can substitute your own with a ruler and a calculator.
+
+<Callout title="Viewing distance at your desk">
+  Multiply the visitor’s distance by the width of your preview and divide by the width of the displayed poster. Use the same units for both widths.
+</Callout>
+
+1. Open the final export. Fit the whole page in the window and measure the visible page from edge to edge. Leave out the bezel, sidebars and empty space outside the page.
+2. Find out how much of the venue screen the poster will occupy. Ask for the width of the displayed page. A TV advertised by its diagonal still leaves that question open.
+3. Choose a position where a visitor could stand. For our example, convert 2 m to 200 cm. The calculation is **200 × 30 ÷ 120 = 50 cm**. Measure from the screen to your eyes.
+
+<figure style="margin:1.6em 0">
+  <svg viewBox="0 0 440 238" width="100%" role="img" aria-label="Plan view. From a common viewing point, the near screen is 30 cm wide at 50 cm. The far screen is 120 cm wide at 200 cm. Both fit between the same two sight lines." style="display:block;background:#eff2f0">
+    <path d="M42 111 L352 18 L352 204 Z" fill="#dae9ed"/>
+    <path d="M42 111 L352 18 M42 111 L352 204" fill="none" stroke="#256681" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <path d="M42 111 H352" stroke="#80999d" stroke-width="1"/>
+    <path d="M119.5 87.75 V134.25 M352 18 V204" stroke="#143949" stroke-width="6"/>
+    <circle cx="42" cy="111" r="5" fill="#143949"/>
+    <g font-size="17" font-weight="550" fill="#143949" text-anchor="middle">
+      <text x="42" y="90">Eye</text>
+      <text x="119.5" y="67">30 cm</text>
+      <text x="395" y="117">120 cm</text>
+      <text x="81" y="163">50 cm</text>
+      <text x="197" y="224">200 cm</text>
+    </g>
+    <path d="M42 176 H119.5 M42 171 V181 M119.5 171 V181 M42 219 H149 M245 219 H352 M42 214 V224 M352 214 V224" fill="none" stroke="#143949" stroke-width="1.3"/>
+  </svg>
+  <figcaption style="margin-top:0.8em">Looking down on two alternative setups. The dark vertical strokes represent the widths of the displayed pages. Both fill the same angle at the eye.</figcaption>
+</figure>
+
+This works because the apparent size of the page depends on its **visual angle**. [Emory University’s interactive demonstration](https://faculty.college.emory.edu/sites/wyttenbach/psycog/vis/field/angle/angle.html) lets you vary distance and size together. [John Foley’s diagram on page 3](https://www.cns.nyu.edu/~david/courses/perceptionLab/Handouts/visualstimulus.pdf) shows the geometry for a flat object centred in front of you. Keeping the width-to-distance ratio constant preserves that angle.
+
+## Which labels should I ask someone to read?
+
+Choose a label whose misreading would change the comparison. In this figure, try the scale bars in **g** and **h** before you try the title.
+
+Place the whole figure in your poster at the size you intend to use. Ask a colleague to read both values aloud, including the units. Keep the answers below out of sight until they have finished.
+
+<figure style="margin:1.6em 0">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,258px),1fr));gap:14px">
+    <svg viewBox="12 856 322 262" width="100%" overflow="hidden" role="img" aria-label="Detail g. The white scale bar on the micrograph reads 200 nm." style="display:block">
+      <image href={panel.src} width="1036" height="1416" />
+    </svg>
+    <svg viewBox="356 856 322 262" width="100%" overflow="hidden" role="img" aria-label="Detail h. The white scale bar on the micrograph reads 20 nm." style="display:block">
+      <image href={panel.src} width="1036" height="1416" />
+    </svg>
+  </div>
+  <figcaption style="margin-top:0.8em">Answer key from the <a href={panel.src}>complete figure</a>. The scale bar in g represents 200 nm. In h it represents 20 nm. These enlarged details are for checking the answer after the test.</figcaption>
+</figure>
+
+Now try the three plots under **Thermal stability**. Ask which plot has a vertical axis labelled in steps of 20 percentage points. You can see the steep orange line from a distance. Can you also tell how its scale differs from the other two?
+
+<figure style="margin:1.6em 0">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;background:white">
+    <svg viewBox="9 444 331 320" width="100%" overflow="hidden" role="img" aria-label="Panel d. The weight axis labels run from 80 to 100 per cent in steps of five." style="display:block">
+      <image href={panel.src} width="1036" height="1416" />
+    </svg>
+    <svg viewBox="353 444 331 320" width="100%" overflow="hidden" role="img" aria-label="Panel e. The labelled weight ticks run from 20 to 100 per cent in steps of twenty." style="display:block">
+      <image href={panel.src} width="1036" height="1416" />
+    </svg>
+  </div>
+  <figcaption style="margin-top:0.8em">Panel e has the wider interval. The lowest labelled tick is 20% in e and 80% in d. Comparing the lines by their height on the page would miss the different scales.</figcaption>
+</figure>
+
+## What should I change if a label fails?
+
+Give the failed comparison more space, then repeat the same reading task at the same distance.
+
+If a reader says “20 nm” twice, try placing the two micrographs across the width of the poster. Keep each scale bar attached to its own image as you resize it. If the labels are already blurred in the export, return to the original artwork before enlarging anything.
+
+If the reader can see the curves but misses the tick intervals, keep the vertical axes beside their plots. Remove a secondary panel from the main poster view if the conference format permits. Leave the full figure available for close inspection. For a spoken presentation, you can also [give one comparison its own slide](/blog/scientific-presentation-design/).
+
+## How do I check the uploaded ePoster?
+
+Repeat the measurement in the conference viewer with its controls visible. A toolbar or a sidebar can change the displayed width even when the uploaded file is correct.
+
+Suppose the viewer leaves only 100 cm for the poster on the same TV. At a viewing distance of 2 m, a 30 cm laptop preview now calls for **60 cm** between your eyes and the screen. Try the two scale bars again from that position.
+
+The event’s file rules still apply. For example, the [SRT 2026 instructions](https://www.thesrt.co.uk/poster-guidelines) specified a landscape 16:9 poster and a high-resolution PNG, with 1920 × 1080 pixels recommended. Those dimensions describe the file. The distance test depends on the physical width the viewer gives it.
+
+Use the [conference screen layout guide](/blog/electronic-scientific-poster-guide/) if the page is facing the wrong way. Once it fits, save a short proof note with the file name, displayed width, viewing distance and the labels your reader could identify. That gives you a repeatable check after the last round of edits.
