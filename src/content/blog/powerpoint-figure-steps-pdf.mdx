@@ -1,0 +1,111 @@
+---
+title: "How to Show Each PowerPoint Animation Step in a PDF"
+description: "Turn a figure reveal into two static slides. See why the first graph needs to stay in place when the second appears in a conference PDF."
+heroAlt: "Water treatment figure with six cycles across the top and four time courses below. Panels b and c plot COD and TOC removal over six days."
+tldr: "To show each step of a PowerPoint figure animation in a PDF, make a separate slide for each step. Keep the first graph in place when you add the second. Export one slide per page, then open the PDF at the last page to check that the comparison still makes sense."
+category: Research Presentations
+tags: [research slides, scientific presentation, scientific figures]
+author: lattice-visual-editorial-team
+datePublished: 2026-12-27
+dateModified: 2026-12-27
+heroImage: ../../assets/portfolio/panels/water-treatment-cycles.webp
+faq:
+  - question: "Can I make a PowerPoint animation play on click in a PDF?"
+    answer: "PowerPoint’s standard PDF export leaves out the animation. For a talk that depends on the order of appearance, put each step on a separate slide and advance through the PDF one page at a time."
+  - question: "Do I need a separate PDF page for every click?"
+    answer: "Keep a page for each step the audience needs to interpret the figure. You can omit a decorative entrance or a pause. A handout can often use just the final comparison with a written explanation."
+  - question: "What if two charts cover each other when I export?"
+    answer: "Work in a copy of the deck. Remove overlapping objects from the pages where they should be absent. If the reader needs both charts to judge a difference, give them separate space on the same page."
+featured: false
+draft: false
+relatedSlugs: [scientific-presentation-design, scientific-data-visualization-guide, eposter-readability-test]
+---
+
+import panel from "../../assets/portfolio/panels/water-treatment-cycles.webp";
+
+If a conference asks for a PDF of your talk, give each essential step of a figure reveal its own slide before you export. [PowerPoint’s standard PDF export leaves out animations](https://citl.illinois.edu/powerpoint-accessibility-guide). A reader who advances one page should see what your audience would have seen after one click.
+
+Try it with the [water treatment figure](/portfolio/work/water-treatment-cycles/) above. Find the last orange circle and blue square in panel **b**. Which sits higher? Now look at **c**. If you replace the first graph with the second, your audience has to remember the answer.
+
+## Which animation steps need their own PDF page?
+
+Keep a separate page each time the audience needs to answer a new question about the figure.
+
+In a live talk, a speaker can bring in one piece of evidence at a time. [MIT’s AeroAstro Communication Lab](https://mitcommlab.mit.edu/aeroastro/2022/08/22/less-is-more-how-to-animate-powerpoint-effectively/) shows how a sequence of appearances can guide attention across a complex slide. For a PDF, write down the question you want a reader to answer at each pause.
+
+For these graphs, we need two pauses. First, find the two markers at day six. Then check whether their order stays the same when the quantity on the vertical axis changes. A fade between the two adds no evidence, so it needs no page of its own.
+
+## How do you turn one animated figure into two slides?
+
+Make the complete comparison first, duplicate it, then remove the second graph from the earlier slide.
+
+1. **Work in a copy of the deck.** Take the relevant panels from your source figure. Place them side by side as static images with their panel letters, axes, legends and error bars intact. Remove any animation effects on this slide.
+2. **Duplicate the finished slide.** In the thumbnail pane, right-click its thumbnail and choose [Duplicate Slide](https://support.microsoft.com/en-gb/powerpoint/training/add-rearrange-duplicate-and-delete-slides-in-powerpoint). The copy follows the original.
+3. **Edit the earlier slide.** Delete the right-hand graph and put a short question or cue in its place. Leave the left-hand graph exactly where it is.
+4. **Give the two slides distinct titles.** Read the titles in sequence. The first should invite the comparison and the second should say what the reader can see.
+
+<figure style="margin:1.6em 0">
+  <svg viewBox="0 0 800 450" width="100%" role="img" aria-label="First PDF page. Panel b shows the MA circle above the PC square on day six." style="display:block">
+    <rect width="800" height="450" fill="#102d3a"/>
+    <text x="26" y="48" fill="#ffffff" font-size="32" font-weight="600">Which point is higher on day 6?</text>
+    <text x="772" y="46" text-anchor="end" fill="#9fede0" font-size="24">1 / 2</text>
+    <rect x="24" y="72" width="360" height="320" rx="5" fill="white"/>
+    <svg x="88" y="77" width="232" height="310" viewBox="85 1410 806 1070" overflow="hidden">
+      <image href={panel.src} width="3400" height="2540" />
+    </svg>
+    <text x="204" y="430" font-size="26" text-anchor="middle" fill="#9fede0">b · COD removal</text>
+    <text x="436" y="161" font-size="26" fill="#9fede0">Find the last pair</text>
+    <circle cx="454" cy="222" r="12" fill="#ffb456"/>
+    <text x="488" y="232" font-size="30" fill="white">MA circle</text>
+    <rect x="442" y="269" width="24" height="24" fill="#83b8d4"/>
+    <text x="488" y="292" font-size="30" fill="white">PC square</text>
+  </svg>
+  <figcaption>Page 1. Read the rightmost points in panel b. The circle is above the square. The prompt on the right gives the reader a task before the next page.</figcaption>
+</figure>
+
+<figure style="margin:1.6em 0">
+  <svg viewBox="0 0 800 450" width="100%" role="img" aria-label="Second PDF page. Panel b stays on the left. In panel c on the right the PC square is higher than the MA circle on day six." style="display:block">
+    <rect width="800" height="450" fill="#102d3a"/>
+    <text x="26" y="48" fill="#ffffff" font-size="32" font-weight="600">The order changes on day 6</text>
+    <text x="772" y="46" text-anchor="end" fill="#9fede0" font-size="24">2 / 2</text>
+    <rect x="24" y="72" width="360" height="320" rx="5" fill="white"/>
+    <svg x="88" y="77" width="232" height="310" viewBox="85 1410 806 1070" overflow="hidden">
+      <image href={panel.src} width="3400" height="2540" />
+    </svg>
+    <text x="204" y="430" font-size="26" text-anchor="middle" fill="#9fede0">b · COD removal</text>
+    <rect x="416" y="72" width="360" height="320" rx="5" fill="white"/>
+    <svg x="480" y="77" width="232" height="310" viewBox="888 1410 806 1070" overflow="hidden">
+      <image href={panel.src} width="3400" height="2540" />
+    </svg>
+    <text x="596" y="430" font-size="26" text-anchor="middle" fill="#9fede0">c · TOC removal</text>
+  </svg>
+  <figcaption>Page 2. Panel c takes the place of the prompt. Both graphs run from day 0 to day 6 and from 0 to 100%. Compare the order of the two markers within each graph.</figcaption>
+</figure>
+
+The two panels come from the bottom row of the <a href={panel.src}>full-resolution figure</a>. The **6** at the foot of each graph means **day six**. The **Cycle 6** heading at the top of the original belongs to panel **a**. Cropping away the time labels would make those two readings easy to confuse.
+
+## What could a reader misinterpret on the second page?
+
+The switch in marker order compares two measures at the same time point. It tells us nothing about which series crossed the other over time.
+
+Panel **b** shows chemical oxygen demand (COD) removal. At day six, the MA circle sits above the PC square. Panel **c** shows total organic carbon (TOC) removal. At day six, the PC square sits above the MA circle. The downward triangle sits highest in both.
+
+Try saying this aloud as you change pages.
+
+> Keep your eye on day six. On the left, the circle is higher. On the right, the square is higher. What changed between the graphs was the measure on the vertical axis.
+
+“PC overtook MA” would suggest a change over time. Here we have moved between measurements. The marker positions alone also cannot tell us what the error bars or red letters mean. Check the original study legend before interpreting either. For a research talk, include the source credit and explain the treatment codes on the slide.
+
+If the two plots are too small together, [choose the panels for your conference slide](/blog/scientific-presentation-design/) before deciding how to reveal them. For this comparison, dropping the other three panels leaves room to keep both vertical axis titles.
+
+## How do you check the exported PowerPoint PDF?
+
+Export one slide per page and open the comparison page first, without the benefit of your spoken introduction.
+
+On Windows, use **File → Export → Create PDF/XPS Document** and choose **Create PDF/XPS**. In **Options**, publish slides and check the slide range. On a Mac, choose **File → Export** and select **PDF** as the file format. [Microsoft’s PDF export instructions](https://support.microsoft.com/en-gb/powerpoint/training/save-powerpoint-presentations-as-pdf-files) cover the options for each version.
+
+- **Start on page 2.** Ask a colleague which graph shows TOC and what changed between the graphs. If they say “the time point”, make the vertical axis titles more prominent.
+- **Step back to page 1 and forward again.** Watch the left-hand vertical axis. If it jumps, restore the position and size of the first graph from the duplicate.
+- **Check the file you will send.** Look for a stray prompt over the second graph, a clipped unit or a missing page. Compare both plots with the original at a readable size.
+
+If the organiser wants a handout and the first page only sets up a spoken question, the comparison page may be enough. Give it a self-contained caption such as “On day six the MA point lies above PC for COD removal and below PC for TOC removal.” A reader can check every part of that sentence on one page.
