@@ -6,6 +6,7 @@ interface Props {
   title: string;
   description: string;
   mode?: 'listPage' | 'singlePage';
+  noindex?: boolean;
   image?: string;
   canonical?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
@@ -29,7 +30,7 @@ const styles = mode
     <link rel="stylesheet" href="/studio/brand.css" />
     <script is:inline src="/studio/assets/marks.js"></script>
     <script defer is:inline src="/studio/brief.js"></script>
-    {mode && <script defer is:inline src="/studio/journal.js"></script>}
+    {mode && <script defer is:inline src="/studio/journal.js?v=20261227"></script>}
   </head>
   <body id="top" class:list={[mode && "journalPage",mode]}>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">

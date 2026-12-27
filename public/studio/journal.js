@@ -36,15 +36,27 @@
         .normalize("NFKD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, " ")
+        // Keep “e-poster” together so a bare “e” cannot match print guides.
+        .replace(/\be ?posters?\b/g, "eposter")
         .trim();
+    const posterTerms = (text) =>
+      text
+        .replace(/\b(?:digital|electronic) (?:(?:research|scientific) )?posters?\b/g, "eposter")
+        .replace(/\btelevisions?\b/g, "tv")
+        .replace(/\b(poster|screen|tv)s\b/g, "$1")
+        .replace(/\b(e?poster) (?:presentations? )?(?:in|on) (?=tv\b|screen\b)/g, "$1 ");
     const search = $("#blogQuery");
     const topic = $("#blogTopic");
     const lead = $("#leadPost");
-    const rows = [...list.children].map((row) => ({
-      row,
-      keywords: normalize(row.dataset.keywords),
-      tags: row.dataset.tags.split(" "),
-    }));
+    const rows = [...list.children].map((row) => {
+      const keywords = normalize(row.dataset.keywords);
+      return {
+        row,
+        title: normalize($("strong", row).textContent),
+        keywords: keywords + " " + posterTerms(keywords),
+        tags: row.dataset.tags.split(" "),
+      };
+    });
     // Old topic and tag URLs remain usable. A tag shows up in the search field
     // so visitors can remove it without having to edit the URL.
     const params = new URL(location.href).searchParams;
@@ -59,7 +71,11 @@
     else if (params.has("q")) search.value = params.get("q");
 
     function filter() {
-      const terms = normalize(search.value).split(" ");
+      const query = normalize(search.value);
+      // An exact title takes precedence over broader topic synonyms.
+      const terms = rows.some((item) => item.title === query)
+        ? [query]
+        : posterTerms(query).split(" ");
       const specific = !!(topic.value || search.value.trim());
       let count = 0;
       lead.hidden = specific;

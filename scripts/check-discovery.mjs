@@ -56,4 +56,24 @@ for (const path of readdirSync("dist", { recursive: true })) {
 }
 assert(expected.size > 0 && images > 0);
 assert.deepEqual(new Set(entries.keys()), expected);
+// A screen search can land on a topic, a category or a portfolio collection.
+// Keep both decisions one ordinary, crawlable link away on every route.
+const screenTopic = "/blog/tag/electronic-scientific-poster/";
+const screenGuide = "/blog/electronic-scientific-poster-guide/";
+const legibility = "/blog/eposter-readability-test/";
+for (const path of [screenTopic, "/blog/category/scientific-posters/", "/blog/tag/conference-poster/", "/portfolio/posters/"]) {
+  const page = read(path.slice(1) + "index.html");
+  const tasks = page.match(/<nav class="(?:tasks|poster-guides)"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+  for (const href of [screenGuide, legibility]) {
+    assert(entries.has(new URL(href, root).href) && tasks?.includes(`href="${href}"`), `Missing poster guide ${path} → ${href}`);
+  }
+}
+const redirects = read("_redirects").split(/\r?\n/);
+for (const alias of ["digital-research-poster", "eposter-design"]) {
+  for (const suffix of ["", "/"]) {
+    const path = "/blog/tag/" + alias + suffix;
+    assert(redirects.includes(`${path} ${screenTopic} 301`), "Missing ePoster redirect " + path);
+    assert(!entries.has(new URL(path, root).href), "Alias in sitemap " + path);
+  }
+}
 console.log("Discovery checks passed for " + expected.size + " pages and " + images + " article and project images.");

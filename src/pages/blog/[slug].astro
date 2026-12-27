@@ -153,6 +153,12 @@ const jsonLd = [
     </div>
     <nav class="guideLinks" aria-label="Studio work and services">
       <a href={gallery}>{format} ↗</a>
+      {category === "scientific-posters" && (
+        <a href="/blog/tag/electronic-scientific-poster/">Preview the same poster on two screens ↗</a>
+      )}
+      {blogSlug(post) === "electronic-scientific-poster-guide" && (
+        <a href="/blog/eposter-readability-test/">Test ePoster readability on a laptop ↗</a>
+      )}
       <a href="/services/">Commission a scientific illustration →</a>
     </nav>
     {related.length > 0 && (
