@@ -1,0 +1,98 @@
+---
+title: "ACS TOC Graphic Size and Font Size After Scaling"
+description: "Compare the ACS rectangle with the Chemical Reviews square. Work out whether a 10 pt label will still meet the 6 pt minimum in your final graphic."
+heroAlt: "Eucommia leaves lead to a crude extract, three purification columns and a powder labelled EULPS2-2. The same code appears beside cells in the lower panel."
+tldr: "Check your journal first. The general ACS limit is 3.25 × 1.75 inches, while Chemical Reviews specifies a 5 × 5 cm square. Divide each permitted dimension by the corresponding artwork dimension and use the smaller factor to scale the lettering. Aim for 8 pt and keep every label at least 6 pt."
+category: Graphical Abstracts
+tags: [graphical abstract dimensions, graphical abstract requirements, journal submission]
+author: lattice-visual-editorial-team
+datePublished: 2026-12-28
+dateModified: 2026-12-28
+heroImage: ../../assets/portfolio/collection/leaf-polysaccharides.webp
+faq:
+  - question: "Does an ACS TOC graphic have to fill the entire rectangle?"
+    answer: "The general ACS instructions give a maximum area. A smaller graphic can fit within it. Check that your journal allows the shape you have chosen and that the lettering is legible at the size you submit."
+  - question: "How many pixels is an ACS TOC graphic at 300 dpi?"
+    answer: "A colour TIFF covering the full 3.25 × 1.75 inch rectangle at 300 dpi measures 975 × 525 pixels. A graphic that occupies less space will have different pixel dimensions at the same resolution."
+  - question: "Will exporting at a higher resolution make the labels bigger?"
+    answer: "No. If you keep the printed dimensions fixed, the characters occupy the same space. Increase the type size in the editable artwork or simplify the drawing to make room."
+featured: false
+draft: false
+relatedSlugs: [elsevier-graphical-abstract-requirements, graphical-abstract-examples-layouts, how-to-design-a-graphical-abstract]
+---
+
+import leaf from "../../assets/portfolio/collection/leaf-polysaccharides.webp";
+
+For a table of contents (TOC) graphic, the [general ACS guide](https://pubsapp.acs.org/paragonplus/submission/toc_abstract_graphics_guidelines.pdf) sets a maximum of **3.25 × 1.75 inches**. Check the journal before you draw. [Chemical Reviews](https://researcher-resources.acs.org/publish/author_guidelines?coden=chreay) specifies **5 × 5 cm**. Both guides favour 8 pt sans serif lettering and set a 6 pt minimum at final size.
+
+A 10 pt label can fall below that minimum even when the artwork looks almost exactly the right shape. The height alone can do it.
+
+## Which ACS TOC graphic size should I use?
+
+Use the dimensions in your journal’s TOC instructions. Look for the section on the table of contents graphic, since the same page may give quite different widths for figures in the paper.
+
+Take the [leaf polysaccharide illustration](/portfolio/work/leaf-polysaccharides/) above. The web image is **2,750 × 1,500 pixels**, a ratio of 11 to 6. Here is what happens if you keep the whole composition and fit it into each space.
+
+<figure style="margin:1.7em 0">
+  <svg viewBox="0 0 580 260" width="100%" role="img" aria-label="At the same scale the leaf illustration almost fills the general ACS rectangle. Inside the Chemical Reviews square it occupies just over half the height." style="display:block">
+    <g fill="#dae5e3">
+      <rect x="8" y="50" width="330.2" height="177.8"/>
+      <rect x="370" y="38.9" width="200" height="200"/>
+    </g>
+    <image href={leaf.src} x="8" y="50" width="330.2" height="177.8" preserveAspectRatio="xMidYMid meet"/>
+    <image href={leaf.src} x="370" y="38.9" width="200" height="200" preserveAspectRatio="xMidYMid meet"/>
+    <g fill="none" stroke="#356360" stroke-width="1.6">
+      <rect x="8" y="50" width="330.2" height="177.8"/>
+      <rect x="370" y="38.9" width="200" height="200"/>
+    </g>
+    <g font-family="system-ui,sans-serif" font-size="21" font-weight="600" fill="#184d49" text-anchor="middle">
+      <text x="173" y="28">3.25 × 1.75 in</text>
+      <text x="470" y="28">5 × 5 cm</text>
+    </g>
+  </svg>
+  <figcaption>Both frames use the same scale. The shaded bands show unused space. The preview changes size with your screen. <a href={leaf.src}>Open the full illustration</a> to inspect the labels.</figcaption>
+</figure>
+
+In the rectangle the artwork reaches the top and bottom first. It fills **3.21 × 1.75 inches**, rounded to two decimal places. In the square it reaches the sides first, leaving a drawing only **2.73 cm** high. Stretching it to fill the square would change the shapes of the leaves and cells.
+
+This is a layout exercise using public portfolio art. The ACS guide calls for original, unpublished artwork by a co-author. Use your own drawing for submission.
+
+## What happens to a 10 pt label when I resize the graphic?
+
+A 10 pt label ends up at **5.83 pt** if you reduce a 5.5 × 3 inch drawing proportionally to fit the general ACS rectangle.
+
+Suppose you have an editable drawing with the same proportions as the leaf illustration. The starting dimensions and type sizes below are examples. You cannot recover the original font settings from the web image alone.
+
+1. **Check the width.** Dividing 3.25 by 5.5 gives a scale of 59.09%.
+2. **Check the height.** Dividing 1.75 by 3 gives 58.33%. This is the smaller factor, so it sets the size of the whole drawing.
+3. **Check the type.** If text scales with the artwork, multiply the original point size by 1.75 ÷ 3. A 10 pt label becomes 5.83 pt. A 14 pt label becomes 8.17 pt.
+
+If your software keeps the text size fixed when you resize a group, inspect the type directly and check for overlapping labels. The simplest way to avoid the calculation is to start on a final-size page.
+
+## Which label should I check first?
+
+Start with the shortest label that connects two parts of the story. In this example, ask a colleague to find the powder at the end of the top row and write down its code. Then ask them to find it again in the bottom row.
+
+<figure style="margin:1.7em 0">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <svg viewBox="2335 245 365 390" width="100%" role="img" aria-label="Detail from the upper right. The purified powder is labelled EULPS2-2." style="display:block;overflow:hidden">
+      <image href={leaf.src} width="2750" height="1500"/>
+    </svg>
+    <svg viewBox="515 865 365 390" width="100%" role="img" aria-label="Detail from the lower row. EULPS2-2 appears again above the curved arrow." style="display:block;overflow:hidden">
+      <image href={leaf.src} width="2750" height="1500"/>
+    </svg>
+  </div>
+  <figcaption>Enlarged details from panels 2 and 3. The final digit after the hyphen is a 2 in both places. The earlier purple powder in panel 1 carries a different label, “Crude EULP”.</figcaption>
+</figure>
+
+If readers can see two dishes of powder but cannot match **EULPS2-2** across the rows, they may follow the wrong material into the last panel. Try making the purified fraction the point where the two rows meet.
+
+For a square version, sketch the leaves and extraction across the top. Put one labelled dish in the centre, with the cells below it. If the paper focuses on the fraction, move the individual column names into the manuscript figure. If the separation itself is the subject, keep the columns and give the cell work less space. Our [graphical abstract layout examples](/blog/graphical-abstract-examples-layouts/) show how to choose which comparison gets the room.
+
+## How do I proof the final size before submission?
+
+Print a copy at the intended dimensions and measure the frame before judging the lettering. The [ACS checklist](https://pubsapp.acs.org/paragonplus/submission/toc_abstract_graphics_guidelines.pdf) recommends a print check. A temporary frame makes accidental scaling easy to spot.
+
+On a separate proof page, draw a fine frame at the journal’s maximum dimensions and place the finished artwork inside it at submission size. Leave enough paper around the frame for the printer margins. In Acrobat, select **Actual size** under Size. [Adobe explains how the print options work](https://helpx.adobe.com/acrobat/desktop/print-documents/set-up-and-print-pdfs/page-size.html). The Fit setting can change the scale of the entire page.
+
+Measure the frame with a ruler, then repeat the powder test without the enlarged details. If a reader still loses the last digit, give that label more space and print again. Leave the proof frame out of the submission file.
