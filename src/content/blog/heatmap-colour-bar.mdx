@@ -1,0 +1,85 @@
+---
+title: "Can Two Heatmaps Share a Colour Bar?"
+description: "Compare a Pearson correlation matrix with a row z-score heatmap. See why blue can mean a positive value and how to label each scale before submission."
+heroAlt: "Nine-panel research figure with a Pearson correlation matrix in b, a row z-score heatmap in e and clustered heatmaps with sample group strips in h and i."
+tldr: "Share a colour bar only when the same colour represents the same value of the same quantity in both heatmaps. Check the units, transformation, limits and midpoint. In this figure, blue marks a positive correlation in one panel and a negative row z-score in another. Each needs its own key."
+category: Data Visualization
+tags: [scientific figures, publication figures, scientific data visualization]
+author: lattice-visual-editorial-team
+datePublished: 2026-12-29
+dateModified: 2026-12-29
+heroImage: ../../assets/portfolio/panels/community-expression-atlas.webp
+faq:
+  - question: "Can I share a colour bar if both heatmaps run from −2 to 2?"
+    answer: "Matching limits are only one check. Confirm that both panels show the same quantity, use the same transformation and assign the same colour to every value in the interval. State how you calculated any standardised scores."
+  - question: "Does a white square in a heatmap mean the value is missing?"
+    answer: "Check the key. White can represent an ordinary value such as a row mean. If the figure contains missing observations, give them a distinct mark and explain it beside the scale."
+  - question: "Can I compare two genes using a row z-score heatmap?"
+    answer: "You can compare how the two rows vary across samples relative to their own means. To compare expression levels directly, look at the underlying values in comparable units."
+featured: false
+draft: false
+relatedSlugs: [scientific-data-visualization-guide, sem-images-eds-maps, scientific-presentation-design]
+---
+
+import atlas from "../../assets/portfolio/panels/community-expression-atlas.webp";
+
+Two heatmaps can share a colour bar if they show the same quantity and map every value to the same colour. Keep the bars separate for **b** and **h** in this [nine-panel figure](/portfolio/work/community-expression-atlas/). A blue square in **b** can represent a positive correlation. In **h**, blue in the matrix means a value below the mean for that row.
+
+Here is a quick way to catch the difference before you delete a key to make room. Cover the numbers beside each colour bar. What number would you put next to white?
+
+## Why is a positive correlation blue?
+
+Blue marks the low end of the displayed range in **b**, where the lowest labelled value is **0.50**. Every number on that bar is positive.
+
+<figure style="margin:1.7em 0">
+  <svg viewBox="1165 64 1108 829" width="100%" overflow="hidden" role="img" aria-label="Panel b. A six-by-six correlation matrix with a vertical Pearson r scale. Blue is at 0.50, white at 0.75 and orange at 1.00." style="display:block;background:white">
+    <image href={atlas.src} width="3400" height="3400"/>
+  </svg>
+  <figcaption>Panel b from the <a href={atlas.src}>complete figure</a>. Follow the top row to its third square. It is dark blue. Now trace that shade to the lower end of the bar on the right.</figcaption>
+</figure>
+
+[Pearson’s correlation coefficient](https://numpy.org/doc/stable/reference/generated/numpy.corrcoef.html) can range from −1 to +1. The author of a figure can display a smaller interval. In this matrix, white falls halfway between 0.50 and 1.00, at **0.75**. A reader who takes white to mean zero would misread every blue square.
+
+If the point of your figure is to distinguish positive correlations from negative ones, give zero a visible place on the scale. If you want to show differences within a positive range, try a light-to-dark sequence and label both ends. Check the values in the source matrix before choosing the limits.
+
+## What does blue mean in a row z-score heatmap?
+
+A blue cell in **h** falls below its own row mean. The zero on this bar stands for the mean of the values used to standardise that row.
+
+<figure style="margin:1.7em 0">
+  <div style="display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:12px;align-items:center;max-width:640px;margin:auto">
+    <svg viewBox="1254 2045 816 1326" width="100%" overflow="hidden" role="img" aria-label="Panel h. A grey, turquoise and blue group strip runs above the clustered matrix. The two middle cells in the first row are blue." style="display:block;background:white">
+      <image href={atlas.src} width="3400" height="3400"/>
+    </svg>
+    <svg viewBox="2069 2386 206 636" width="100%" overflow="hidden" role="img" aria-label="The two keys in h. The blue square in the Group key marks cdiGMP. The continuous row z-score bar below runs from red through white at zero to blue." style="display:block;background:white">
+      <image href={atlas.src} width="3400" height="3400"/>
+    </svg>
+  </div>
+  <figcaption>Two details from panel h. Read the strip at the top with the three group swatches. Read the cells beneath it with the numbered bar. Even within this panel, blue has two jobs.</figcaption>
+</figure>
+
+For a row z-score, subtract the row mean from a value and divide by the row standard deviation. The [seaborn documentation](https://seaborn.pydata.org/generated/seaborn.clustermap.html) distinguishes this calculation from standardising down each column.
+
+Consider two illustrative rows with values in the same units. A value of **12** in a row with mean 10 and standard deviation 2 gives a score of +1. A value of **120** in a row with mean 100 and standard deviation 20 also gives +1. The two cells would have identical colours on the same scale, although one underlying value is ten times the other.
+
+That distinction matters when you label the bar. **Row z-score** tells the reader which comparison to make. A label such as “Expression” leaves them guessing whether they can rank the rows by amount.
+
+## When can I remove a duplicate colour bar?
+
+You can remove a duplicate once you have checked the plotted values and the colour settings in both source plots. Panels **h** and **i** are candidates. Both display a row z-score key with ticks from −2 to 2. The exported image alone cannot tell you how the plotting software handles values beyond those ticks.
+
+Use these three checks before combining the keys.
+
+1. **Read the quantity aloud.** Confirm the units, the transformation and which samples define the reference for each row. A correlation and a z-score need separate explanations even though both are unitless.
+2. **Test the middle as well as the ends.** Choose a value on either side of the centre, then check the centre itself. The [Matplotlib guide to colour normalisation](https://matplotlib.org/stable/users/explain/colors/colormapnorms.html) shows how a change of centre can move the same value to a different part of the palette.
+3. **Check the plotting settings.** Compare the full colour map, direction, limits, intervals, missing values and out-of-range treatment. In the [Matplotlib shared colour bar example](https://matplotlib.org/stable/gallery/images_contours_and_fields/multi_image.html), each image uses the same mapping. Selecting the same palette while letting each plot choose its own limits can give different results.
+
+If the settings match, place one bar beside the pair and label it with both panel letters. Keep the sample group swatches separate. If the journal may display the panels individually, a small key on each can still be useful.
+
+## What should the figure caption say?
+
+Name the quantity in each panel and explain the point where a reader might change interpretation. For the two details above, a caption could read as follows.
+
+> **b**, Pairwise sample correlations. The Pearson *r* scale runs from 0.50 to 1.00, with white at 0.75. **h**, The strip above the heatmap identifies sample groups. Matrix colours show row z-scores, with white at the row mean and blue below it.
+
+At the intended publication width, ask a colleague to tell you what white means in each panel and what the blue strip identifies. If they need to find the methods section to answer, move the labels closer to the cells. Our [guide to multi-panel scientific figures](/blog/scientific-data-visualization-guide/) covers how to group the remaining plots around the comparison.
