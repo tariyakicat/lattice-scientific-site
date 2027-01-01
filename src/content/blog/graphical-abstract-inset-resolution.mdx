@@ -1,0 +1,84 @@
+---
+title: "Why Is a Graphical Abstract Inset Blurry at 300 dpi?"
+description: "Compare two crops of one hydrogel illustration. Calculate the pixels each inset needs at its printed width and decide which detail to export again."
+heroAlt: "Circular hydrogel illustration with particle drawings at the top right and three bending angles above a magnet in the lower right quadrant."
+tldr: "A 300 dpi export can contain a blurry inset if the original crop has too few pixels for its printed width. Divide the crop width in pixels by its width in inches on the page. If the result falls below the journal’s target, reduce the inset or return to the original artwork."
+category: Graphical Abstracts
+tags: [graphical abstract dimensions, journal submission, scientific figures]
+author: lattice-visual-editorial-team
+datePublished: 2027-01-01
+dateModified: 2027-01-01
+heroImage: ../../assets/portfolio/collection/magnetic-wound-hydrogel.webp
+faq:
+  - question: "Does cropping a figure reduce its resolution?"
+    answer: "Cropping alone removes pixels outside the selected area. If you keep the remaining detail at the same physical scale, its pixel density stays the same. Enlarging that detail to fill the old frame lowers its effective resolution."
+  - question: "Can I fix a blurry inset by changing 72 dpi to 300 dpi?"
+    answer: "With resampling off, changing the resolution setting alters the suggested print size while preserving the pixels. If you place the crop at the same width as before, the effective resolution is unchanged."
+  - question: "Does the calculation apply to a vector diagram?"
+    answer: "Apply it to raster elements such as a photograph or a rendered surface. Paths and live lettering can scale independently until the software converts them to pixels. Check the exported file as well as the editable design."
+featured: false
+draft: false
+relatedSlugs: [acs-toc-graphic-size, elsevier-graphical-abstract-requirements, graphical-abstract-template-powerpoint]
+---
+
+import hydrogel from "../../assets/portfolio/collection/magnetic-wound-hydrogel.webp";
+
+A graphical abstract can pass a 300 dpi file check and still have a blurry inset. A detail that starts with **360 pixels** across supplies only **240 pixels per inch** when you enlarge it to **1.5 inches** on the page. The export can fill in the missing pixels, but it cannot recover the original linework.
+
+Look at the pale green quarter of the [hydrogel illustration](/portfolio/work/magnetic-wound-hydrogel/). Just above the magnet, three views show a sheet at different angles. Suppose an editor asks you to put the bending sequence and the magnet side by side at the same width. Which one needs a new render?
+
+## How many pixels does each inset need?
+
+At 1.5 inches wide, each inset needs **450 pixels across** to supply 300 pixels per inch (ppi). Multiply the intended width in inches by the target ppi. If you work in millimetres, divide the width by 25.4 first.
+
+Here the width is a layout choice. The [American Chemical Society’s general guidance for table of contents graphics](https://pubsapp.acs.org/paragonplus/submission/toc_abstract_graphics_guidelines.pdf) specifies 300 dpi for colour TIFF files and 1,200 dpi for black and white TIFF files. We use the colour setting for this calculation. Check your own journal’s instructions before choosing a target.
+
+The complete illustration is **1,440 × 1,440 pixels**. Count only the pixels inside each proposed crop. The two details below come from the same file and use the same display width. Their size on your screen will vary.
+
+<figure style="margin:1.6em 0">
+  <svg viewBox="726 936 540 224" width="100%" overflow="hidden" role="img" aria-label="A 540-pixel-wide detail labelled Bendability shows three views marked 0 degrees, 90 degrees and 360 degrees." style="display:block;max-width:500px;margin:0 auto">
+    <image href={hydrogel.src} width="1440" height="1440" />
+  </svg>
+  <figcaption>First crop, 540 × 224 pixels. At 1.5 inches wide the three views supply 360 ppi. Look for the small degree sign after each number.</figcaption>
+</figure>
+
+<figure style="margin:1.6em 0">
+  <svg viewBox="728 1164 360 160" width="100%" overflow="hidden" role="img" aria-label="A 360-pixel-wide detail labelled Magnetic response shows a red and blue magnet, a curved arrow and a translucent disc." style="display:block;max-width:500px;margin:0 auto">
+    <image href={hydrogel.src} width="1440" height="1440" />
+  </svg>
+  <figcaption>Second crop, 360 × 160 pixels. At the same width the magnet supplies 240 ppi. Trace the fine lines inside the disc in the <a href={hydrogel.src}>complete original</a>.</figcaption>
+</figure>
+
+The **magnet** falls short by 90 pixels. The strip above it has 90 pixels to spare. You cannot transfer that spare detail from one image to the other by increasing the export resolution.
+
+## How wide can I make the magnet without a new render?
+
+Keep this crop at **1.2 inches (30.48 mm) or narrower** for a 300 ppi target. Divide the 360 available pixels by 300 to find that maximum width.
+
+If you want the two insets to match, try placing both at 1.2 inches. Check the degree signs on a print at the intended size. If you can no longer tell 90° from 90, making the pair smaller has solved one problem and introduced another.
+
+For a fixed 1.5-inch slot, ask for a fresh export from the editable artwork. Here is a note you can send to the illustrator.
+
+> Please export the magnet, arrow and disc together, keeping the same framing. I need at least 450 pixels across the illustration for a 38.1 mm inset. Please keep the heading editable so I can match it to the neighbouring panel.
+
+Adding blank space to the sides can bring the file up to 450 pixels while leaving the magnet exactly as it was. Measure the width occupied by the same content in both versions.
+
+## Why does the finished file still say 300 dpi?
+
+The file reports the pixel density of the finished page. It cannot tell you how many pixels the magnet had before you placed it.
+
+With resampling enabled, software can interpolate extra pixels to fill a larger area. With resampling disabled, changing the resolution changes the suggested print size. [Adobe’s guide to image size and resampling](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html) explains how these settings interact.
+
+There is a useful distinction when you crop inside a layout. If a frame hides part of a picture, divide the **visible pixels** by the **visible width**. You can also use the full pixel count and the full placed width, including the hidden part. Mixing the full image count with the narrow frame width gives an inflated answer.
+
+## How can I tell whether only the preview is blurry?
+
+Compare the exported file with the high-quality layout preview and a print at submission size.
+
+1. **Check the placed image.** In InDesign, select the frame and open **Window → Links**. Look for **Effective PPI** in Link Info. [Adobe’s display troubleshooting guide](https://helpx.adobe.com/indesign/desktop/troubleshoot/file-and-output-issues/pixelated-graphics.html) also shows how to switch to **View → Display Performance → High Quality Display**.
+2. **Check the export.** Open the submission file separately. If the heading is sharp but the disc has lost its fine lines, compare the placed image with its source and check whether export settings reduced the pixel count.
+3. **Check the smallest meaningful mark.** Print at the [journal’s intended dimensions](/blog/acs-toc-graphic-size/). If every line is crisp but the degree signs are tiny, enlarge the lettering or simplify the composition.
+
+For an online thumbnail, check the [publisher’s actual preview dimensions](/blog/elsevier-graphical-abstract-requirements/) as well. A densely labelled image can meet the print target and still be hard to read when the publisher displays it in a small space.
+
+This example uses a public portfolio illustration to demonstrate cropping. The ACS guide calls for original, unpublished work by a co-author. Use your own eligible artwork for submission.
