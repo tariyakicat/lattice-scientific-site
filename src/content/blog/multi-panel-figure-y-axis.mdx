@@ -1,0 +1,82 @@
+---
+title: "Should Multi-Panel Figures Use the Same Y-Axis Scale?"
+description: "Find the 80% tick on two thermal curves. See when to share a scale, when to add a detail view and how to check the exported figure."
+heroAlt: "Nanoparticle characterisation figure with three thermal curves in panels d to f, above electron micrographs and elemental maps."
+tldr: "Use the same y-axis scale when readers need to compare the size of changes across panels. If a shared range hides a small feature, show the comparison first and add a labelled detail view. Check that the same value sits at the same height in each aligned plot."
+category: Data Visualization
+tags: [scientific figures, publication figures, scientific data visualization]
+author: lattice-visual-editorial-team
+datePublished: 2027-01-02
+dateModified: 2027-01-02
+heroImage: ../../assets/portfolio/panels/nanoparticle-characterisation.webp
+faq:
+  - question: "Can I show the y-axis numbers on the left panel only?"
+    answer: "Yes, if the plots are aligned, share a scale and will stay together. Repeat the numbers if a panel may appear on its own. Give every detail view with different limits its own labels."
+  - question: "Must every line chart start at zero?"
+    answer: "No. A narrower range can reveal a small change. If readers need to compare the size of that change across several line charts, use the same range and plotting height across the comparison."
+  - question: "Can I fix different scales by changing the tick labels in the artwork?"
+    answer: "Return to the plotting file and redraw the curves against the new limits. Editing the numbers alone changes the values a reader would assign to the existing lines."
+featured: false
+draft: false
+relatedSlugs: [heatmap-colour-bar, scientific-data-visualization-guide, sem-images-eds-maps]
+---
+
+import nanoparticles from "../../assets/portfolio/panels/nanoparticle-characterisation.webp";
+
+Use the same y-axis scale for panels that ask readers to compare **how much** a quantity changes. In the middle row of this [nanoparticle figure](/portfolio/work/nanoparticle-characterisation/), all three lines fall by almost the full height of their frames. In the left plot, a fall from 100% to 80% takes four tick intervals. In the centre plot, it takes one.
+
+## How can I spot different scales in a multi-panel figure?
+
+Find the same numbered tick in two panels and check where it sits relative to the top of each frame. Try **80%** on these two plots before looking at the curves.
+
+<figure style="margin:1.6em 0">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:12px">
+    <svg viewBox="10 444 338 319" width="100%" overflow="hidden" role="img" aria-label="Panel d. The weight axis runs from a labelled 80 near the bottom to 100 at the top in steps of five percentage points.">
+      <image href={nanoparticles.src} width="1036" height="1416" />
+    </svg>
+    <svg viewBox="355 444 338 319" width="100%" overflow="hidden" role="img" aria-label="Panel e. The weight axis shows 20, 40, 60, 80 and 100. The 80 tick is just below 100.">
+      <image href={nanoparticles.src} width="1036" height="1416" />
+    </svg>
+  </div>
+  <figcaption>Panels d and e from the <a href={nanoparticles.src}>complete original</a>. Both horizontal axes show temperature in °C. On the vertical axes, 80 is the lowest labelled tick in d and the second from the top in e.</figcaption>
+</figure>
+
+In **d**, move down one tick from 100 and you reach 95. In **e**, the next tick is 80. The gaps on the page are nearly equal, yet one represents five percentage points and the other represents twenty. In the full figure, **f** returns to five-point steps.
+
+That difference matters if a reviewer asks which sample lost more weight. You can read the values from each axis, but a quick comparison of the vertical distances gives a false impression. [Claus Wilke’s figures 21.3 and 21.4](https://clauswilke.com/dataviz/multi-panel-figures.html) show how the same set of curves looks when each panel gets its own range and when all panels share one.
+
+## Which panels should share axes?
+
+Share axes within the group that answers a single comparison question. The [Office for National Statistics guidance on small multiples](https://service-manual.ons.gov.uk/data-visualisation/chart-types/small-multiple-charts) recommends a common scale on both axes. For the thermal row, that means checking the temperature range as well as the weight range.
+
+Before changing the drawing, ask the author what **100%** means in each trace. Check that the reference weights and measurement conditions support the intended comparison. The artwork alone cannot settle that question.
+
+If the aim is to compare the size of the falls, redraw **d**, **e** and **f** from the source data with the same limits, scale type and plot dimensions. Keep every measured point in view. Align the rectangles inside the axes. Equal image widths can still leave unequal plotting areas if one image has a wider margin for its labels.
+
+Leave the plots above them alone. Panel **a** uses angle on its horizontal axis, **b** uses wavenumber and **c** uses binding energy. Lining up those three sets of tick marks would serve no useful comparison.
+
+## What if a common scale hides a small change?
+
+Keep the shared row for comparing magnitudes and give the small feature a separate, labelled detail view. In panel **f**, look near the right end of the blue line. On a full percentage scale, the slight turn there would be easy to miss.
+
+If that turn matters to the paper, mark the selected region on the overview. Show the detail beside it with its own temperature and weight ticks. Ask the author whether the feature warrants discussion before drawing attention to it.
+
+A line chart can use a restricted range to show a trend. The [ONS guidance on axis limits](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines) distinguishes this use from a bar chart, where the length of the bar encodes the value. Here the reason to widen the range is to let readers compare three traces directly.
+
+## How do I share the y-axis in Matplotlib?
+
+Create the comparison row with `fig, axes = plt.subplots(1, 3, sharex=True, sharey=True)` after importing `matplotlib.pyplot as plt`. Plot the original series on those three axes, then check that the limits include all the data.
+
+[Matplotlib’s subplots documentation](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html) explains why only the first plot in a shared row gets y-axis tick labels by default. If the panels may be separated for a talk, use `ax.tick_params(labelleft=True)` on each axis to restore the numbers.
+
+Create a magnified view on an independent axis. If it shares the overview’s y-axis, changing its limits will change the overview too.
+
+## What should I check in the exported PDF?
+
+Place a straight edge across the aligned plots at a labelled value, then repeat the test at a second value. The top ticks at 100% already look aligned in the original. The second check at 80% catches the difference.
+
+If you retain the independent scales to show the shape of each trace, keep every panel’s numbers and tell the reader how to read the row. For the original layout, a caption could say this.
+
+> **Thermal stability, panels d–f.** Weight (%) is plotted against temperature (°C). The vertical tick interval is 5 percentage points in d and f and 20 percentage points in e. Read each curve against its own weight axis.
+
+Try the same check on the proof at publication size. If the numbers are too small to read, give the row more space before removing any labels. For a related decision about colour, see [when two heatmaps can share a colour bar](/blog/heatmap-colour-bar/).
